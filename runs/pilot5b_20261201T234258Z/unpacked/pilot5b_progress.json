@@ -1,0 +1,11 @@
+{
+  "completed_wave": 5,
+  "max_turns": 5,
+  "processed_this_wave": 169,
+  "unique_gpu_this_wave": 169,
+  "replayed_this_wave": 0,
+  "distinct_steering_signatures": 48,
+  "still_open_games": 0,
+  "total_batch_calls": 248,
+  "elapsed_sec": 3207.98
+}

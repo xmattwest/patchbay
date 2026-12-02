@@ -1,0 +1,10 @@
+{
+  "completed_wave": 4,
+  "max_turns": 5,
+  "processed_this_wave": 288,
+  "unique_gpu_this_wave": 288,
+  "replayed_this_wave": 0,
+  "still_open_games": 233,
+  "total_batch_calls": 108,
+  "elapsed_sec": 1965.6
+}

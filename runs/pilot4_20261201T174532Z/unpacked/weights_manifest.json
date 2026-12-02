@@ -1,0 +1,15 @@
+{
+  "models": {
+    "Qwen/Qwen3-14B": {
+      "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+      "pinned_revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+      "resolved_snapshot": "/models/hf_cache/hub/models--Qwen--Qwen3-14B/snapshots/40c069824f4251a91eefaf281ebe4c544efd3e18",
+      "resolved_commit": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+      "files": 18,
+      "safetensors_shards": 8,
+      "bytes": 29552613776
+    }
+  },
+  "total_files": 18,
+  "total_bytes": 29552613776
+}

@@ -1,0 +1,37 @@
+{
+  "exit_code": 0,
+  "file_count": 6,
+  "files": {
+    "pilot5a_cells.json": {
+      "bytes": 72210,
+      "sha256": "442749138eda85f8f4061b4f63764284d956ec1abbbb152715af5355fb389a7e"
+    },
+    "pilot5a_games.jsonl.gz": {
+      "bytes": 121431,
+      "sha256": "021f534d470600a629f293d884f3d5e19eb92c33ae5a8acc110fd55b3a4d8681"
+    },
+    "pilot5a_progress.json": {
+      "bytes": 209,
+      "sha256": "eca6e14b3e48cb7e0407992c521b4d1fd33e1acdc337d81295d4b253fc9e3f9e"
+    },
+    "pilot5a_stage0_geometry_kl.json": {
+      "bytes": 22127,
+      "sha256": "cf1202791ebe412ddc11086364fe1c4d62acb7b47e9b944abf602b2640c66b92"
+    },
+    "summary.json": {
+      "bytes": 64465,
+      "sha256": "72102a83e2b07c65f9d4acb744ce157de9a594b194f736350878de616fb20f13"
+    },
+    "weights_manifest.json": {
+      "bytes": 506,
+      "sha256": "f73c4427bfd57ca57d52b3ebf53d4c29a9a84b9a3dfb21b51e913870f6e94201"
+    }
+  },
+  "model": "Qwen/Qwen3-14B",
+  "phase": "pilot5a",
+  "project": "patchbay",
+  "run_prefix": "patchbay/runs/pilot5a_20261201T234209Z",
+  "schema_version": 1,
+  "succeeded": true,
+  "updated_utc": "2026-12-02T00:15:45Z"
+}

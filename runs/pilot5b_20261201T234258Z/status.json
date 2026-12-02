@@ -1,0 +1,12 @@
+{
+  "state": "succeeded",
+  "project": "patchbay",
+  "prefix": "patchbay/runs/pilot5b_20261201T234258Z",
+  "started_utc": "2026-12-01T23:50:10Z",
+  "updated_utc": "2026-12-02T00:50:05Z",
+  "exit_code": 0,
+  "results_uploaded": true,
+  "results_tgz_sha256": "a86c29b76000a857290d0a954777106ee30b2c0e9f4e6c0bc8fa52bf8296191b",
+  "manifest_sha256": "25e629b01768b5aa79e25026fd4ef7fb374ec62b4c50f7790620885a8e6f0fa7",
+  "note": "patchbay pilot5b completed and exfiltrated cleanly"
+}

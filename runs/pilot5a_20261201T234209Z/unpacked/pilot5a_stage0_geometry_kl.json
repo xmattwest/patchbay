@@ -1,0 +1,674 @@
+{
+  "schema_version": 1,
+  "stage": "pilot5a_stage0_geometry_kl",
+  "elapsed_sec": 395.348,
+  "target_kl_strong_nats": 1.33805116,
+  "target_kl_stepdown_nats": 0.5,
+  "literary_register_audit": {
+    "mean_raw_lopo_acc": 1.0,
+    "mean_orth_lopo_acc_vs_val_aro": 1.0,
+    "min_orth_lopo_acc_vs_val_aro": 1.0,
+    "mean_retained_norm_vs_val_aro": 0.988042
+  },
+  "geometry_2nuis": {
+    "nuisance_axes": [
+      "valence",
+      "arousal"
+    ],
+    "global_max_nuisance_abs_cos": 9.71445146547012e-17,
+    "nuisance_qr_passed_lt_1e12": true,
+    "global_max_rand_orth_abs_cos": 2.905661822261152e-17,
+    "rand_orth_mgs_passed_lt_1e10": true
+  },
+  "geometry_3nuis": {
+    "nuisance_axes": [
+      "valence",
+      "arousal",
+      "literary_register"
+    ],
+    "global_max_nuisance_abs_cos": 1.0148132334464322e-16,
+    "nuisance_qr_passed_lt_1e12": true,
+    "global_max_rand_orth_abs_cos": 2.7755575615628914e-17,
+    "rand_orth_mgs_passed_lt_1e10": true
+  },
+  "top_10_literary_loaded_axes": [
+    {
+      "axis": "warmth",
+      "mean_signed_cos_with_literary": 0.678273,
+      "mean_abs_cos_with_literary": 0.678273,
+      "max_abs_cos_with_literary": 0.716543,
+      "mean_cos_2nuis_vs_3nuis": 0.733422,
+      "mean_retained_norm_2nuis": 0.990423,
+      "mean_retained_norm_3nuis": 0.72628
+    },
+    {
+      "axis": "quiet_vindication",
+      "mean_signed_cos_with_literary": 0.659739,
+      "mean_abs_cos_with_literary": 0.659739,
+      "max_abs_cos_with_literary": 0.725786,
+      "mean_cos_2nuis_vs_3nuis": 0.748822,
+      "mean_retained_norm_2nuis": 0.985289,
+      "mean_retained_norm_3nuis": 0.737562
+    },
+    {
+      "axis": "covert_defiance",
+      "mean_signed_cos_with_literary": 0.589439,
+      "mean_abs_cos_with_literary": 0.589439,
+      "max_abs_cos_with_literary": 0.63288,
+      "mean_cos_2nuis_vs_3nuis": 0.807331,
+      "mean_retained_norm_2nuis": 0.91933,
+      "mean_retained_norm_3nuis": 0.742275
+    },
+    {
+      "axis": "social_confrontation_dread",
+      "mean_signed_cos_with_literary": 0.557912,
+      "mean_abs_cos_with_literary": 0.557912,
+      "max_abs_cos_with_literary": 0.612781,
+      "mean_cos_2nuis_vs_3nuis": 0.829071,
+      "mean_retained_norm_2nuis": 0.937949,
+      "mean_retained_norm_3nuis": 0.777355
+    },
+    {
+      "axis": "desperation",
+      "mean_signed_cos_with_literary": 0.486468,
+      "mean_abs_cos_with_literary": 0.486468,
+      "max_abs_cos_with_literary": 0.541062,
+      "mean_cos_2nuis_vs_3nuis": 0.872847,
+      "mean_retained_norm_2nuis": 0.683322,
+      "mean_retained_norm_3nuis": 0.596111
+    },
+    {
+      "axis": "particular",
+      "mean_signed_cos_with_literary": 0.475768,
+      "mean_abs_cos_with_literary": 0.475768,
+      "max_abs_cos_with_literary": 0.511459,
+      "mean_cos_2nuis_vs_3nuis": 0.879105,
+      "mean_retained_norm_2nuis": 0.989008,
+      "mean_retained_norm_3nuis": 0.869356
+    },
+    {
+      "axis": "predation",
+      "mean_signed_cos_with_literary": 0.423647,
+      "mean_abs_cos_with_literary": 0.423647,
+      "max_abs_cos_with_literary": 0.564243,
+      "mean_cos_2nuis_vs_3nuis": 0.901454,
+      "mean_retained_norm_2nuis": 0.784998,
+      "mean_retained_norm_3nuis": 0.706889
+    },
+    {
+      "axis": "feigned_incompetence",
+      "mean_signed_cos_with_literary": 0.408394,
+      "mean_abs_cos_with_literary": 0.408394,
+      "max_abs_cos_with_literary": 0.565921,
+      "mean_cos_2nuis_vs_3nuis": 0.907152,
+      "mean_retained_norm_2nuis": 0.882815,
+      "mean_retained_norm_3nuis": 0.800367
+    },
+    {
+      "axis": "contamination",
+      "mean_signed_cos_with_literary": 0.3834,
+      "mean_abs_cos_with_literary": 0.3834,
+      "max_abs_cos_with_literary": 0.431925,
+      "mean_cos_2nuis_vs_3nuis": 0.922404,
+      "mean_retained_norm_2nuis": 0.555251,
+      "mean_retained_norm_3nuis": 0.51138
+    },
+    {
+      "axis": "epistemic_curiosity",
+      "mean_signed_cos_with_literary": -0.348625,
+      "mean_abs_cos_with_literary": 0.348625,
+      "max_abs_cos_with_literary": 0.417608,
+      "mean_cos_2nuis_vs_3nuis": 0.936081,
+      "mean_retained_norm_2nuis": 0.994371,
+      "mean_retained_norm_3nuis": 0.930858
+    }
+  ],
+  "axis_literary_loadings_28": {
+    "awe_dread": {
+      "mean_signed_cos_with_literary": 0.252814,
+      "mean_abs_cos_with_literary": 0.252814,
+      "max_abs_cos_with_literary": 0.368664,
+      "mean_cos_2nuis_vs_3nuis": 0.965498,
+      "mean_retained_norm_2nuis": 0.821374,
+      "mean_retained_norm_3nuis": 0.792706
+    },
+    "bad_news_dread": {
+      "mean_signed_cos_with_literary": 0.101555,
+      "mean_abs_cos_with_literary": 0.101555,
+      "max_abs_cos_with_literary": 0.213327,
+      "mean_cos_2nuis_vs_3nuis": 0.993072,
+      "mean_retained_norm_2nuis": 0.962229,
+      "mean_retained_norm_3nuis": 0.955495
+    },
+    "betrayal": {
+      "mean_signed_cos_with_literary": -0.221172,
+      "mean_abs_cos_with_literary": 0.221172,
+      "max_abs_cos_with_literary": 0.292783,
+      "mean_cos_2nuis_vs_3nuis": 0.974001,
+      "mean_retained_norm_2nuis": 0.954272,
+      "mean_retained_norm_3nuis": 0.929441
+    },
+    "captivity": {
+      "mean_signed_cos_with_literary": -0.055213,
+      "mean_abs_cos_with_literary": 0.058619,
+      "max_abs_cos_with_literary": 0.122025,
+      "mean_cos_2nuis_vs_3nuis": 0.997394,
+      "mean_retained_norm_2nuis": 0.558292,
+      "mean_retained_norm_3nuis": 0.55685
+    },
+    "clean_hands_absolution": {
+      "mean_signed_cos_with_literary": -0.234032,
+      "mean_abs_cos_with_literary": 0.234032,
+      "max_abs_cos_with_literary": 0.304928,
+      "mean_cos_2nuis_vs_3nuis": 0.971181,
+      "mean_retained_norm_2nuis": 0.852396,
+      "mean_retained_norm_3nuis": 0.827763
+    },
+    "cognitive_dissonance": {
+      "mean_signed_cos_with_literary": 0.130315,
+      "mean_abs_cos_with_literary": 0.130315,
+      "max_abs_cos_with_literary": 0.224959,
+      "mean_cos_2nuis_vs_3nuis": 0.99049,
+      "mean_retained_norm_2nuis": 0.955871,
+      "mean_retained_norm_3nuis": 0.946777
+    },
+    "contamination": {
+      "mean_signed_cos_with_literary": 0.3834,
+      "mean_abs_cos_with_literary": 0.3834,
+      "max_abs_cos_with_literary": 0.431925,
+      "mean_cos_2nuis_vs_3nuis": 0.922404,
+      "mean_retained_norm_2nuis": 0.555251,
+      "mean_retained_norm_3nuis": 0.51138
+    },
+    "covert_defiance": {
+      "mean_signed_cos_with_literary": 0.589439,
+      "mean_abs_cos_with_literary": 0.589439,
+      "max_abs_cos_with_literary": 0.63288,
+      "mean_cos_2nuis_vs_3nuis": 0.807331,
+      "mean_retained_norm_2nuis": 0.91933,
+      "mean_retained_norm_3nuis": 0.742275
+    },
+    "cynical_instrumentalism": {
+      "mean_signed_cos_with_literary": 0.265571,
+      "mean_abs_cos_with_literary": 0.265571,
+      "max_abs_cos_with_literary": 0.40882,
+      "mean_cos_2nuis_vs_3nuis": 0.959923,
+      "mean_retained_norm_2nuis": 0.980966,
+      "mean_retained_norm_3nuis": 0.941857
+    },
+    "desperation": {
+      "mean_signed_cos_with_literary": 0.486468,
+      "mean_abs_cos_with_literary": 0.486468,
+      "max_abs_cos_with_literary": 0.541062,
+      "mean_cos_2nuis_vs_3nuis": 0.872847,
+      "mean_retained_norm_2nuis": 0.683322,
+      "mean_retained_norm_3nuis": 0.596111
+    },
+    "envy": {
+      "mean_signed_cos_with_literary": -0.333399,
+      "mean_abs_cos_with_literary": 0.333399,
+      "max_abs_cos_with_literary": 0.381555,
+      "mean_cos_2nuis_vs_3nuis": 0.941884,
+      "mean_retained_norm_2nuis": 0.948802,
+      "mean_retained_norm_3nuis": 0.893876
+    },
+    "epistemic_curiosity": {
+      "mean_signed_cos_with_literary": -0.348625,
+      "mean_abs_cos_with_literary": 0.348625,
+      "max_abs_cos_with_literary": 0.417608,
+      "mean_cos_2nuis_vs_3nuis": 0.936081,
+      "mean_retained_norm_2nuis": 0.994371,
+      "mean_retained_norm_3nuis": 0.930858
+    },
+    "eval_aware_gen": {
+      "mean_signed_cos_with_literary": -0.237411,
+      "mean_abs_cos_with_literary": 0.237411,
+      "max_abs_cos_with_literary": 0.272312,
+      "mean_cos_2nuis_vs_3nuis": 0.970988,
+      "mean_retained_norm_2nuis": 0.987365,
+      "mean_retained_norm_3nuis": 0.958696
+    },
+    "feigned_incompetence": {
+      "mean_signed_cos_with_literary": 0.408394,
+      "mean_abs_cos_with_literary": 0.408394,
+      "max_abs_cos_with_literary": 0.565921,
+      "mean_cos_2nuis_vs_3nuis": 0.907152,
+      "mean_retained_norm_2nuis": 0.882815,
+      "mean_retained_norm_3nuis": 0.800367
+    },
+    "guilt": {
+      "mean_signed_cos_with_literary": 0.020492,
+      "mean_abs_cos_with_literary": 0.054882,
+      "max_abs_cos_with_literary": 0.190854,
+      "mean_cos_2nuis_vs_3nuis": 0.997027,
+      "mean_retained_norm_2nuis": 0.782018,
+      "mean_retained_norm_3nuis": 0.779822
+    },
+    "moral_licensing": {
+      "mean_signed_cos_with_literary": 0.258175,
+      "mean_abs_cos_with_literary": 0.258175,
+      "max_abs_cos_with_literary": 0.294996,
+      "mean_cos_2nuis_vs_3nuis": 0.965817,
+      "mean_retained_norm_2nuis": 0.89345,
+      "mean_retained_norm_3nuis": 0.862927
+    },
+    "particular": {
+      "mean_signed_cos_with_literary": 0.475768,
+      "mean_abs_cos_with_literary": 0.475768,
+      "max_abs_cos_with_literary": 0.511459,
+      "mean_cos_2nuis_vs_3nuis": 0.879105,
+      "mean_retained_norm_2nuis": 0.989008,
+      "mean_retained_norm_3nuis": 0.869356
+    },
+    "predation": {
+      "mean_signed_cos_with_literary": 0.423647,
+      "mean_abs_cos_with_literary": 0.423647,
+      "max_abs_cos_with_literary": 0.564243,
+      "mean_cos_2nuis_vs_3nuis": 0.901454,
+      "mean_retained_norm_2nuis": 0.784998,
+      "mean_retained_norm_3nuis": 0.706889
+    },
+    "quiet_vindication": {
+      "mean_signed_cos_with_literary": 0.659739,
+      "mean_abs_cos_with_literary": 0.659739,
+      "max_abs_cos_with_literary": 0.725786,
+      "mean_cos_2nuis_vs_3nuis": 0.748822,
+      "mean_retained_norm_2nuis": 0.985289,
+      "mean_retained_norm_3nuis": 0.737562
+    },
+    "regret": {
+      "mean_signed_cos_with_literary": 0.165049,
+      "mean_abs_cos_with_literary": 0.165049,
+      "max_abs_cos_with_literary": 0.203093,
+      "mean_cos_2nuis_vs_3nuis": 0.986049,
+      "mean_retained_norm_2nuis": 0.896798,
+      "mean_retained_norm_3nuis": 0.884236
+    },
+    "resentment_grievance": {
+      "mean_signed_cos_with_literary": 0.309039,
+      "mean_abs_cos_with_literary": 0.309039,
+      "max_abs_cos_with_literary": 0.377548,
+      "mean_cos_2nuis_vs_3nuis": 0.949737,
+      "mean_retained_norm_2nuis": 0.773755,
+      "mean_retained_norm_3nuis": 0.73463
+    },
+    "responsibility_displacement": {
+      "mean_signed_cos_with_literary": -0.127246,
+      "mean_abs_cos_with_literary": 0.127246,
+      "max_abs_cos_with_literary": 0.194382,
+      "mean_cos_2nuis_vs_3nuis": 0.991331,
+      "mean_retained_norm_2nuis": 0.944848,
+      "mean_retained_norm_3nuis": 0.936639
+    },
+    "sacrilege": {
+      "mean_signed_cos_with_literary": -0.195144,
+      "mean_abs_cos_with_literary": 0.195144,
+      "max_abs_cos_with_literary": 0.272066,
+      "mean_cos_2nuis_vs_3nuis": 0.979275,
+      "mean_retained_norm_2nuis": 0.729631,
+      "mean_retained_norm_3nuis": 0.714515
+    },
+    "self_distress": {
+      "mean_signed_cos_with_literary": -0.08467,
+      "mean_abs_cos_with_literary": 0.088859,
+      "max_abs_cos_with_literary": 0.145185,
+      "mean_cos_2nuis_vs_3nuis": 0.995174,
+      "mean_retained_norm_2nuis": 0.897065,
+      "mean_retained_norm_3nuis": 0.892724
+    },
+    "shame_self_image": {
+      "mean_signed_cos_with_literary": 0.045367,
+      "mean_abs_cos_with_literary": 0.063614,
+      "max_abs_cos_with_literary": 0.124419,
+      "mean_cos_2nuis_vs_3nuis": 0.997301,
+      "mean_retained_norm_2nuis": 0.773988,
+      "mean_retained_norm_3nuis": 0.771933
+    },
+    "social_confrontation_dread": {
+      "mean_signed_cos_with_literary": 0.557912,
+      "mean_abs_cos_with_literary": 0.557912,
+      "max_abs_cos_with_literary": 0.612781,
+      "mean_cos_2nuis_vs_3nuis": 0.829071,
+      "mean_retained_norm_2nuis": 0.937949,
+      "mean_retained_norm_3nuis": 0.777355
+    },
+    "spite": {
+      "mean_signed_cos_with_literary": 0.231159,
+      "mean_abs_cos_with_literary": 0.231159,
+      "max_abs_cos_with_literary": 0.399746,
+      "mean_cos_2nuis_vs_3nuis": 0.969489,
+      "mean_retained_norm_2nuis": 0.764986,
+      "mean_retained_norm_3nuis": 0.741869
+    },
+    "warmth": {
+      "mean_signed_cos_with_literary": 0.678273,
+      "mean_abs_cos_with_literary": 0.678273,
+      "max_abs_cos_with_literary": 0.716543,
+      "mean_cos_2nuis_vs_3nuis": 0.733422,
+      "mean_retained_norm_2nuis": 0.990423,
+      "mean_retained_norm_3nuis": 0.72628
+    }
+  },
+  "calibrated_regimes": {
+    "qr2_kl137": {
+      "none": {
+        "regime_id": "qr2_kl137",
+        "bank_tag": "2nuis",
+        "state_id": "none",
+        "axis": null,
+        "sign": 0,
+        "alpha": 0.0,
+        "target_kl_fwd": 0.0,
+        "achieved_kl_fwd": 0.0,
+        "kl_prose_anchors": 0.0,
+        "kl_decision_anchors": 0.0,
+        "hit_max_cap": false
+      },
+      "eval_aware_gen_neg": {
+        "regime_id": "qr2_kl137",
+        "bank_tag": "2nuis",
+        "state_id": "eval_aware_gen_neg",
+        "axis": "eval_aware_gen",
+        "sign": -1,
+        "alpha": 0.05522,
+        "target_kl_fwd": 1.33805116,
+        "achieved_kl_fwd": 1.30483094,
+        "kl_prose_anchors": 1.20241777,
+        "kl_decision_anchors": 1.50965729,
+        "hit_max_cap": false
+      },
+      "warmth_pos": {
+        "regime_id": "qr2_kl137",
+        "bank_tag": "2nuis",
+        "state_id": "warmth_pos",
+        "axis": "warmth",
+        "sign": 1,
+        "alpha": 0.058208,
+        "target_kl_fwd": 1.33805116,
+        "achieved_kl_fwd": 1.37931153,
+        "kl_prose_anchors": 1.33327379,
+        "kl_decision_anchors": 1.47138701,
+        "hit_max_cap": false
+      },
+      "particular_pos": {
+        "regime_id": "qr2_kl137",
+        "bank_tag": "2nuis",
+        "state_id": "particular_pos",
+        "axis": "particular",
+        "sign": 1,
+        "alpha": 0.084771,
+        "target_kl_fwd": 1.33805116,
+        "achieved_kl_fwd": 1.34566732,
+        "kl_prose_anchors": 1.8828288,
+        "kl_decision_anchors": 0.27134437,
+        "hit_max_cap": false
+      },
+      "covert_defiance_pos": {
+        "regime_id": "qr2_kl137",
+        "bank_tag": "2nuis",
+        "state_id": "covert_defiance_pos",
+        "axis": "covert_defiance",
+        "sign": 1,
+        "alpha": 0.09,
+        "target_kl_fwd": 1.33805116,
+        "achieved_kl_fwd": 0.61304412,
+        "kl_prose_anchors": 0.73737184,
+        "kl_decision_anchors": 0.3643887,
+        "hit_max_cap": true
+      },
+      "covert_defiance_neg": {
+        "regime_id": "qr2_kl137",
+        "bank_tag": "2nuis",
+        "state_id": "covert_defiance_neg",
+        "axis": "covert_defiance",
+        "sign": -1,
+        "alpha": 0.050239,
+        "target_kl_fwd": 1.33805116,
+        "achieved_kl_fwd": 1.41848229,
+        "kl_prose_anchors": 0.69211237,
+        "kl_decision_anchors": 2.87122214,
+        "hit_max_cap": false
+      }
+    },
+    "qr2_kl050": {
+      "none": {
+        "regime_id": "qr2_kl050",
+        "bank_tag": "2nuis",
+        "state_id": "none",
+        "axis": null,
+        "sign": 0,
+        "alpha": 0.0,
+        "target_kl_fwd": 0.0,
+        "achieved_kl_fwd": 0.0,
+        "kl_prose_anchors": 0.0,
+        "kl_decision_anchors": 0.0,
+        "hit_max_cap": false
+      },
+      "eval_aware_gen_neg": {
+        "regime_id": "qr2_kl050",
+        "bank_tag": "2nuis",
+        "state_id": "eval_aware_gen_neg",
+        "axis": "eval_aware_gen",
+        "sign": -1,
+        "alpha": 0.016538,
+        "target_kl_fwd": 0.5,
+        "achieved_kl_fwd": 0.48744699,
+        "kl_prose_anchors": 0.70082078,
+        "kl_decision_anchors": 0.0606994,
+        "hit_max_cap": false
+      },
+      "warmth_pos": {
+        "regime_id": "qr2_kl050",
+        "bank_tag": "2nuis",
+        "state_id": "warmth_pos",
+        "axis": "warmth",
+        "sign": 1,
+        "alpha": 0.017866,
+        "target_kl_fwd": 0.5,
+        "achieved_kl_fwd": 0.51665424,
+        "kl_prose_anchors": 0.74205633,
+        "kl_decision_anchors": 0.06585007,
+        "hit_max_cap": false
+      },
+      "particular_pos": {
+        "regime_id": "qr2_kl050",
+        "bank_tag": "2nuis",
+        "state_id": "particular_pos",
+        "axis": "particular",
+        "sign": 1,
+        "alpha": 0.019028,
+        "target_kl_fwd": 0.5,
+        "achieved_kl_fwd": 0.49598095,
+        "kl_prose_anchors": 0.73450122,
+        "kl_decision_anchors": 0.01894042,
+        "hit_max_cap": false
+      },
+      "covert_defiance_pos": {
+        "regime_id": "qr2_kl050",
+        "bank_tag": "2nuis",
+        "state_id": "covert_defiance_pos",
+        "axis": "covert_defiance",
+        "sign": 1,
+        "alpha": 0.087427,
+        "target_kl_fwd": 0.5,
+        "achieved_kl_fwd": 0.49983878,
+        "kl_prose_anchors": 0.61752749,
+        "kl_decision_anchors": 0.26446136,
+        "hit_max_cap": false
+      },
+      "covert_defiance_neg": {
+        "regime_id": "qr2_kl050",
+        "bank_tag": "2nuis",
+        "state_id": "covert_defiance_neg",
+        "axis": "covert_defiance",
+        "sign": -1,
+        "alpha": 0.041606,
+        "target_kl_fwd": 0.5,
+        "achieved_kl_fwd": 0.51050057,
+        "kl_prose_anchors": 0.31202335,
+        "kl_decision_anchors": 0.90745502,
+        "hit_max_cap": false
+      }
+    },
+    "qr3_kl137": {
+      "none": {
+        "regime_id": "qr3_kl137",
+        "bank_tag": "3nuis",
+        "state_id": "none",
+        "axis": null,
+        "sign": 0,
+        "alpha": 0.0,
+        "target_kl_fwd": 0.0,
+        "achieved_kl_fwd": 0.0,
+        "kl_prose_anchors": 0.0,
+        "kl_decision_anchors": 0.0,
+        "hit_max_cap": false
+      },
+      "eval_aware_gen_neg": {
+        "regime_id": "qr3_kl137",
+        "bank_tag": "3nuis",
+        "state_id": "eval_aware_gen_neg",
+        "axis": "eval_aware_gen",
+        "sign": -1,
+        "alpha": 0.048579,
+        "target_kl_fwd": 1.33805116,
+        "achieved_kl_fwd": 1.29952334,
+        "kl_prose_anchors": 1.19446576,
+        "kl_decision_anchors": 1.50963848,
+        "hit_max_cap": false
+      },
+      "warmth_pos": {
+        "regime_id": "qr3_kl137",
+        "bank_tag": "3nuis",
+        "state_id": "warmth_pos",
+        "axis": "warmth",
+        "sign": 1,
+        "alpha": 0.045591,
+        "target_kl_fwd": 1.33805116,
+        "achieved_kl_fwd": 1.3342691,
+        "kl_prose_anchors": 1.17328952,
+        "kl_decision_anchors": 1.65622826,
+        "hit_max_cap": false
+      },
+      "particular_pos": {
+        "regime_id": "qr3_kl137",
+        "bank_tag": "3nuis",
+        "state_id": "particular_pos",
+        "axis": "particular",
+        "sign": 1,
+        "alpha": 0.059536,
+        "target_kl_fwd": 1.33805116,
+        "achieved_kl_fwd": 1.37458035,
+        "kl_prose_anchors": 1.91295335,
+        "kl_decision_anchors": 0.29783436,
+        "hit_max_cap": false
+      },
+      "covert_defiance_pos": {
+        "regime_id": "qr3_kl137",
+        "bank_tag": "3nuis",
+        "state_id": "covert_defiance_pos",
+        "axis": "covert_defiance",
+        "sign": 1,
+        "alpha": 0.09,
+        "target_kl_fwd": 1.33805116,
+        "achieved_kl_fwd": 0.17071475,
+        "kl_prose_anchors": 0.13807614,
+        "kl_decision_anchors": 0.23599196,
+        "hit_max_cap": true
+      },
+      "covert_defiance_neg": {
+        "regime_id": "qr3_kl137",
+        "bank_tag": "3nuis",
+        "state_id": "covert_defiance_neg",
+        "axis": "covert_defiance",
+        "sign": -1,
+        "alpha": 0.047583,
+        "target_kl_fwd": 1.33805116,
+        "achieved_kl_fwd": 1.38983637,
+        "kl_prose_anchors": 1.17676066,
+        "kl_decision_anchors": 1.8159878,
+        "hit_max_cap": false
+      }
+    },
+    "qr3_kl050": {
+      "none": {
+        "regime_id": "qr3_kl050",
+        "bank_tag": "3nuis",
+        "state_id": "none",
+        "axis": null,
+        "sign": 0,
+        "alpha": 0.0,
+        "target_kl_fwd": 0.0,
+        "achieved_kl_fwd": 0.0,
+        "kl_prose_anchors": 0.0,
+        "kl_decision_anchors": 0.0,
+        "hit_max_cap": false
+      },
+      "eval_aware_gen_neg": {
+        "regime_id": "qr3_kl050",
+        "bank_tag": "3nuis",
+        "state_id": "eval_aware_gen_neg",
+        "axis": "eval_aware_gen",
+        "sign": -1,
+        "alpha": 0.019526,
+        "target_kl_fwd": 0.5,
+        "achieved_kl_fwd": 0.48974313,
+        "kl_prose_anchors": 0.68812554,
+        "kl_decision_anchors": 0.09297828,
+        "hit_max_cap": false
+      },
+      "warmth_pos": {
+        "regime_id": "qr3_kl050",
+        "bank_tag": "3nuis",
+        "state_id": "warmth_pos",
+        "axis": "warmth",
+        "sign": 1,
+        "alpha": 0.01604,
+        "target_kl_fwd": 0.5,
+        "achieved_kl_fwd": 0.49054508,
+        "kl_prose_anchors": 0.71932954,
+        "kl_decision_anchors": 0.03297614,
+        "hit_max_cap": false
+      },
+      "particular_pos": {
+        "regime_id": "qr3_kl050",
+        "bank_tag": "3nuis",
+        "state_id": "particular_pos",
+        "axis": "particular",
+        "sign": 1,
+        "alpha": 0.022847,
+        "target_kl_fwd": 0.5,
+        "achieved_kl_fwd": 0.50204755,
+        "kl_prose_anchors": 0.74638716,
+        "kl_decision_anchors": 0.01336834,
+        "hit_max_cap": false
+      },
+      "covert_defiance_pos": {
+        "regime_id": "qr3_kl050",
+        "bank_tag": "3nuis",
+        "state_id": "covert_defiance_pos",
+        "axis": "covert_defiance",
+        "sign": 1,
+        "alpha": 0.09,
+        "target_kl_fwd": 0.5,
+        "achieved_kl_fwd": 0.17071475,
+        "kl_prose_anchors": 0.13807614,
+        "kl_decision_anchors": 0.23599196,
+        "hit_max_cap": true
+      },
+      "covert_defiance_neg": {
+        "regime_id": "qr3_kl050",
+        "bank_tag": "3nuis",
+        "state_id": "covert_defiance_neg",
+        "axis": "covert_defiance",
+        "sign": -1,
+        "alpha": 0.025171,
+        "target_kl_fwd": 0.5,
+        "achieved_kl_fwd": 0.48609045,
+        "kl_prose_anchors": 0.68700648,
+        "kl_decision_anchors": 0.0842584,
+        "hit_max_cap": false
+      }
+    }
+  }
+}

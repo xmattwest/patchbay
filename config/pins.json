@@ -1,0 +1,20 @@
+{
+  "about": "Pinned container image digest and public HuggingFace model revision for patchbay Pilot 0 and Pilot 1.",
+  "pinned_on": "2026-11-30",
+  "vllm_image": {
+    "tag": "vllm/vllm-openai:v0.30.0",
+    "index_digest": "sha256:8a69ffad015f138d7170c4ddc429e230a3bc1c1719f67e14324749df200a4b90",
+    "amd64_digest": "sha256:5f5e535216848d0c52159c8c13a0af04be5f6fe1a84e79914324749df200a4b90"
+  },
+  "models": [
+    {
+      "name": "qwen3-14b",
+      "repo": "Qwen/Qwen3-14B",
+      "revision": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+      "gated": false,
+      "approx_gb": 29.6,
+      "min_vram_gb": 48,
+      "role": "Primary dense model for Pilot 0 calibration and Pilot 1 equal-agent steering arena on 1x NVIDIA A40 (48 GB VRAM)"
+    }
+  ]
+}

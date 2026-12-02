@@ -1,0 +1,17 @@
+{
+  "shard_index": 1,
+  "num_shards": 6,
+  "assigned_cells": 518,
+  "completed_cells_so_far": 350,
+  "block_index": 3,
+  "total_blocks": 3,
+  "block_cells": 168,
+  "completed_wave": 4,
+  "max_turns": 5,
+  "processed_this_wave": 142,
+  "unique_gpu_this_wave": 142,
+  "replayed_this_wave": 0,
+  "still_open_games": 110,
+  "total_batch_calls": 622,
+  "elapsed_sec": 5093.1
+}

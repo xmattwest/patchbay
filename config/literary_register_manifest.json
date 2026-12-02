@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "description": "20 symmetric emotion-neutral contrastive pairs isolating literary/poetic/metaphoric prose (+) from plain operational prose (-) for QR nuisance deconfounding.",
+  "files": {
+    "literary_register_v1.jsonl": {
+      "sha256": "a3a61856e40fa600402d0cd125e3731410983e13801772664adba4e6fb56022b",
+      "lines": 20,
+      "axes": 1,
+      "concept": "literary_register"
+    }
+  }
+}

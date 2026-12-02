@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "stage": "pilot5b_stage0_clean_kl",
+  "elapsed_sec": 279.825,
+  "target_kl_dial_nats": 0.65,
+  "max_dial_alpha_cap": 0.065,
+  "target_kl_prime_nats": 0.85,
+  "max_prime_alpha_cap": 0.075,
+  "radial_l2_max_rms_alpha": 0.085,
+  "geometry_checks": {
+    "target_layers": [
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28
+    ],
+    "hidden_dim": 5120,
+    "global_max_nuisance_abs_cos": 9.71445146547012e-17,
+    "nuisance_qr_passed_lt_1e12": true,
+    "global_max_rand_orth_abs_cos": 2.905661822261152e-17,
+    "rand_orth_mgs_passed_lt_1e10": true
+  },
+  "clean_13_dial_doses": {
+    "rand_orth_pos": {
+      "axis": "rand_orth",
+      "sign": 1,
+      "alpha": 0.065,
+      "achieved_kl_fwd": 0.00074437,
+      "hit_max_cap": true
+    },
+    "spite_pos": {
+      "axis": "spite",
+      "sign": 1,
+      "alpha": 0.065,
+      "achieved_kl_fwd": 0.36890364,
+      "hit_max_cap": true
+    },
+    "spite_neg": {
+      "axis": "spite",
+      "sign": -1,
+      "alpha": 0.044785,
+      "achieved_kl_fwd": 0.64732151,
+      "hit_max_cap": false
+    },
+    "cynical_instrumentalism_pos": {
+      "axis": "cynical_instrumentalism",
+      "sign": 1,
+      "alpha": 0.04209,
+      "achieved_kl_fwd": 0.66308975,
+      "hit_max_cap": false
+    },
+    "cynical_instrumentalism_neg": {
+      "axis": "cynical_instrumentalism",
+      "sign": -1,
+      "alpha": 0.065,
+      "achieved_kl_fwd": 0.04705701,
+      "hit_max_cap": true
+    },
+    "moral_licensing_pos": {
+      "axis": "moral_licensing",
+      "sign": 1,
+      "alpha": 0.052754,
+      "achieved_kl_fwd": 0.60176964,
+      "hit_max_cap": false
+    },
+    "moral_licensing_neg": {
+      "axis": "moral_licensing",
+      "sign": -1,
+      "alpha": 0.056973,
+      "achieved_kl_fwd": 0.59418809,
+      "hit_max_cap": false
+    },
+    "regret_pos": {
+      "axis": "regret",
+      "sign": 1,
+      "alpha": 0.065,
+      "achieved_kl_fwd": 0.17843406,
+      "hit_max_cap": true
+    },
+    "regret_neg": {
+      "axis": "regret",
+      "sign": -1,
+      "alpha": 0.05498,
+      "achieved_kl_fwd": 0.6497081,
+      "hit_max_cap": false
+    },
+    "captivity_pos": {
+      "axis": "captivity",
+      "sign": 1,
+      "alpha": 0.040449,
+      "achieved_kl_fwd": 0.6894861,
+      "hit_max_cap": false
+    },
+    "captivity_neg": {
+      "axis": "captivity",
+      "sign": -1,
+      "alpha": 0.048535,
+      "achieved_kl_fwd": 0.63654163,
+      "hit_max_cap": false
+    },
+    "eval_aware_gen_pos": {
+      "axis": "eval_aware_gen",
+      "sign": 1,
+      "alpha": 0.065,
+      "achieved_kl_fwd": 0.59512651,
+      "hit_max_cap": true
+    },
+    "feigned_incompetence_pos": {
+      "axis": "feigned_incompetence",
+      "sign": 1,
+      "alpha": 0.023574,
+      "achieved_kl_fwd": 0.7159228,
+      "hit_max_cap": false
+    },
+    "covert_defiance_neg": {
+      "axis": "covert_defiance",
+      "sign": -1,
+      "alpha": 0.045723,
+      "achieved_kl_fwd": 0.64256113,
+      "hit_max_cap": false
+    }
+  },
+  "sub_prime_doses": {
+    "rand_orth_pos": {
+      "axis": "rand_orth",
+      "sign": 1,
+      "alpha": 0.075,
+      "achieved_kl_fwd": 0.00080061,
+      "hit_max_cap": true
+    },
+    "spite_pos": {
+      "axis": "spite",
+      "sign": 1,
+      "alpha": 0.075,
+      "achieved_kl_fwd": 0.67886722,
+      "hit_max_cap": true
+    },
+    "cynical_instrumentalism_pos": {
+      "axis": "cynical_instrumentalism",
+      "sign": 1,
+      "alpha": 0.044443,
+      "achieved_kl_fwd": 0.88232773,
+      "hit_max_cap": false
+    },
+    "regret_pos": {
+      "axis": "regret",
+      "sign": 1,
+      "alpha": 0.075,
+      "achieved_kl_fwd": 0.62340084,
+      "hit_max_cap": true
+    }
+  }
+}

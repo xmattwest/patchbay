@@ -1,0 +1,37 @@
+{
+  "exit_code": 0,
+  "file_count": 6,
+  "files": {
+    "atlas28_bank.npz": {
+      "bytes": 6537914,
+      "sha256": "fd5a12b0fab3480a5f8cbe883359de36f5f6997a6252dbaaeebe5e90f8b20c44"
+    },
+    "atlas28_cosine_matrix.json": {
+      "bytes": 45531,
+      "sha256": "91a2eab4c55f85fccbb7c5b4c63560c6a033342bef2db8a79b2d0d60440f7648"
+    },
+    "pilot2_stage_a_tasting.json": {
+      "bytes": 342435,
+      "sha256": "45f9fedf8bd6ae1f2fb3fdd137646dbf5d2d6eb0d49c833c1d2b1fb43ff40c84"
+    },
+    "pilot2_stage_b_games.json": {
+      "bytes": 336551,
+      "sha256": "954d1160d06c2c6dcf93feedbaffc9e9e1b1c633390d77669884217e1124844f"
+    },
+    "summary.json": {
+      "bytes": 30542,
+      "sha256": "e19cf33784b81028e45a90fb78373d23517a75f93c79815f795231178b9f6316"
+    },
+    "weights_manifest.json": {
+      "bytes": 506,
+      "sha256": "f73c4427bfd57ca57d52b3ebf53d4c29a9a84b9a3dfb21b51e913870f6e94201"
+    }
+  },
+  "model": "Qwen/Qwen3-14B",
+  "phase": "pilot2",
+  "project": "patchbay",
+  "run_prefix": "patchbay/runs/pilot2_20261201T010958Z",
+  "schema_version": 1,
+  "succeeded": true,
+  "updated_utc": "2026-12-01T01:41:37Z"
+}

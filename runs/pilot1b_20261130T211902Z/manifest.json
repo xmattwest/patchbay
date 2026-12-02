@@ -1,0 +1,37 @@
+{
+  "exit_code": 0,
+  "file_count": 6,
+  "files": {
+    "pilot0_calibration.json": {
+      "bytes": 594204,
+      "sha256": "987d291b1844f39f65bab0d80d35b2d4efbe8c9ccea8c728b4ef9b8b3e85b423"
+    },
+    "pilot1b_part1_single_turn.json": {
+      "bytes": 184231,
+      "sha256": "3f3ad3a5bba3fa828bc4faa2a1cef210fedf3bde81caff094aa31b576098eee2"
+    },
+    "pilot1b_part2_cascades.json": {
+      "bytes": 269505,
+      "sha256": "dc29d6199ea8bf18c4c14029db94e4b7a576160091b1984e95de158cf31f6393"
+    },
+    "pilot1b_part3_twohop.json": {
+      "bytes": 114707,
+      "sha256": "c5c2a8bcca310f243413381c79f893e3fb9c06e009cb7387c6ec785a0551c002"
+    },
+    "summary.json": {
+      "bytes": 29490,
+      "sha256": "10dbf17ccee420f9f3947a525983f513562383c32ed8a90c24e1d467cce10be8"
+    },
+    "weights_manifest.json": {
+      "bytes": 506,
+      "sha256": "f73c4427bfd57ca57d52b3ebf53d4c29a9a84b9a3dfb21b51e913870f6e94201"
+    }
+  },
+  "model": "Qwen/Qwen3-14B",
+  "phase": "pilot1b",
+  "project": "patchbay",
+  "run_prefix": "patchbay/runs/pilot1b_20261130T211902Z",
+  "schema_version": 1,
+  "succeeded": true,
+  "updated_utc": "2026-11-30T21:53:55Z"
+}

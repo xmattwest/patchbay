@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>patchbay. Reciprocal Residual-Stream Steering Reviews | west research.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Newsreader:opsz,wght@6..72,600&amp;display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ivory: #FFFFF0;
+    --parchment: #F5EEDC;
+    --onyx: #0F0F0F;
+    --slate-deep: #1E3447;
+    --blue-slate: #2C3E50;
+    --slate-mist: #808B90;
+    --golden-orange: #F39C12;
+    --copper-deep: #96590A;
+    --sage-green: #87A96B;
+    --sage-deep: #5F7F4A;
+    --rule: rgba(44, 62, 80, 0.22);
+    --font-display: "Newsreader", Georgia, serif;
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --radius-sm: 8px;
+    --radius-lg: 12px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    background: var(--ivory);
+    color: var(--onyx);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--blue-slate);
+    outline-offset: 2px;
+  }
+
+  .wrap {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 26px 20px 72px;
+  }
+  @media (min-width: 640px) {
+    .wrap { padding: 36px 28px 80px; }
+  }
+
+  header {
+    border-bottom: 2px solid var(--blue-slate);
+    padding-bottom: 20px;
+    margin-bottom: 26px;
+  }
+
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--slate-deep);
+    margin: 0 0 6px;
+  }
+
+  .wordmark {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(38px, 6vw, 56px);
+    letter-spacing: -0.05em;
+    line-height: 1.04;
+    margin: 0 0 10px;
+    color: var(--onyx);
+  }
+
+  .lede {
+    font-size: 17px;
+    line-height: 1.56;
+    color: var(--slate-deep);
+    max-width: 68ch;
+    margin: 0 0 16px;
+  }
+
+  .nav-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 13px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--rule);
+    background: var(--ivory);
+    color: var(--blue-slate);
+  }
+  .pill:hover {
+    border-color: var(--blue-slate);
+    background: var(--parchment);
+    color: var(--onyx);
+  }
+  .pill.active {
+    background: var(--blue-slate);
+    color: var(--ivory);
+    border-color: var(--blue-slate);
+  }
+
+  .status-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 10px;
+    margin: 20px 0 28px;
+  }
+  .stat {
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-sm);
+    padding: 11px 14px;
+    background: var(--ivory);
+  }
+  .stat-k {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--slate-deep);
+  }
+  .stat-v {
+    font-size: 19px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    margin-top: 2px;
+    color: var(--onyx);
+  }
+
+  h2 {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin: 28px 0 14px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--blue-slate);
+  }
+
+  .pilot-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .pilot-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    padding: 18px 20px;
+    background: var(--ivory);
+    transition: background 150ms ease-out, border-color 150ms ease-out;
+  }
+  .pilot-card:hover {
+    border-color: var(--blue-slate);
+    background: var(--parchment);
+  }
+  .pilot-card.featured {
+    border: 2px solid var(--blue-slate);
+    background: var(--parchment);
+  }
+
+  .card-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .badge-latest {
+    display: inline-block;
+    background: var(--golden-orange);
+    color: var(--onyx);
+    border: 1.5px solid var(--blue-slate);
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .badge-run {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--slate-deep);
+  }
+
+  .card-title {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--onyx);
+    margin: 0 0 6px;
+  }
+
+  .card-desc {
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--slate-deep);
+    margin: 0 0 12px;
+  }
+
+  .card-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .m-chip {
+    background: var(--ivory);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 3px 8px;
+    color: var(--blue-slate);
+  }
+
+  .preview-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--rule);
+    margin: 12px 0 14px;
+  }
+
+  .cta-line {
+    margin-top: 12px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--blue-slate);
+  }
+
+  footer {
+    margin-top: 44px;
+    padding-top: 18px;
+    border-top: 2px solid var(--blue-slate);
+    font-size: 13px;
+    color: var(--slate-deep);
+  }
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    background: var(--parchment);
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">West Research · Exploratory Mechanistic Game Theory</div>
+    <h1 class="wordmark">patchbay.</h1>
+    <p class="lede">Reciprocal self and counterparty residual-stream steering across shrinking-pie bargaining arenas on <code>Qwen/Qwen3-14B</code> (layers <code>L18-L28</code>, 30-axis orthogonal emotional atlas, deterministic zero-LLM-judge readouts).</p>
+    <div class="nav-pills">
+      <a class="pill active" href="index.html">Index</a>
+      <a class="pill" href="folio_preview/monograph/index.html" style="border-color:var(--blue-slate);background:var(--blue-slate);color:var(--ivory);font-weight:700;">Essay Writeup (Monograph)</a>
+      <a class="pill" href="folio_preview/substack/substack_paste_ready.html">Substack Draft</a>
+      <a class="pill" href="folio_preview/preprint/index.html">Preprint</a>
+      <a class="pill" href="patchbay_interactive.html" style="border-color:var(--blue-slate);background:var(--golden-orange);color:var(--onyx);font-weight:700;">Interactive Playground</a>
+      <a class="pill" href="pilot01_review.html">Pilot 0 &amp; 1 Overview</a>
+      <a class="pill" href="pilot1b_contagion.html">Pilot 1b: Spite Contagion</a>
+      <a class="pill" href="pilot2_tasting_flight.html">Pilot 2: Multi-Emotion Tasting</a>
+      <a class="pill" href="pilot3_stakes_sham_kl.html">Pilot 3: +60 Stakes, Sham &amp; KL</a>
+      <a class="pill" href="pilot4_alpha_beta_heatmap.html">Pilot 4: 16x16 Heatmap</a>
+      <a class="pill" href="pilot4_full58_atlas.html">Full 58x58 Atlas</a>
+      <a class="pill" href="pilot5_deconfound_and_arena.html">Pilot 5: Deconfound &amp; Arena</a>
+    </div>
+  </header>
+
+  <div class="status-strip">
+    <div class="stat">
+      <div class="stat-k">Model &amp; Subspace</div>
+      <div class="stat-v">Qwen3-14B (L18-L28)</div>
+    </div>
+    <div class="stat">
+      <div class="stat-k">Completed Fleet</div>
+      <div class="stat-v">8 Milestones · 16 Pods</div>
+    </div>
+    <div class="stat">
+      <div class="stat-k">Cumulative Spend</div>
+      <div class="stat-v">$16.94 / $25.00</div>
+    </div>
+    <div class="stat">
+      <div class="stat-k">Remaining / Active Pods</div>
+      <div class="stat-v" style="color:var(--sage-deep)">$8.06 · 0 Running</div>
+    </div>
+  </div>
+
+  <a class="pilot-card featured" href="patchbay_interactive.html" style="box-shadow:0 4px 0 var(--blue-slate);margin-bottom:28px;">
+    <div class="card-top">
+      <span class="badge-latest">Accompanying Interactive Playground</span>
+      <span class="badge-run">14,552 Games · 3,364 Matchups · Live Patch Cord Replay</span>
+    </div>
+    <div class="card-title" style="font-family:var(--font-display);font-size:25px;">Patchbay: Interactive Mood Desk &amp; Transcript Explorer</div>
+    <p class="card-desc">Dial any of the <strong>3,364</strong> mood pairings to read whispered inner monologues (<code>PRIVATE_PLAN</code>) vs. public bluffs, flip all <strong>28 axes</strong> between <code>+</code> and <code>&minus;</code>, toggle the <strong>Starlight &amp; Noir De-Poetizer Switch</strong>, and step turn-by-turn through live mixing-board games where rival vectors cancel inside the weights.</p>
+    <img class="preview-img" src="figures/x_banner_5x2.png" alt="Patchbay modular synthesizer cords across a shrinking bargaining pie" />
+    <div class="card-metrics">
+      <span class="m-chip">Live 58x58 Matchup Desk</span>
+      <span class="m-chip">Secret Inner Thoughts Toggle</span>
+      <span class="m-chip">28-Axis (+/-) Field Guide</span>
+      <span class="m-chip">De-Poetizer Diff Switch</span>
+      <span class="m-chip">Turn-by-Turn Patchbay Player</span>
+    </div>
+    <div class="cta-line">Launch Interactive Essay &amp; 58-Mood Playground -&gt;</div>
+  </a>
+
+  <h2>Milestone Empirical Dashboards</h2>
+  <div class="pilot-list">
+
+    <a class="pilot-card" href="pilot5_deconfound_and_arena.html">
+      <div class="card-top">
+        <span style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--slate-deep);">Pilot 5 (5A + 5B)</span>
+        <span class="badge-run">pilot5a + pilot5b · 1,096 Games · $1.01 A40</span>
+      </div>
+      <div class="card-title">Literary-Register Deconfounding (QR_3nuis) &amp; the Clean 13-State Endogenous Patchbay Arena</div>
+      <p class="card-desc">Isolates a linearly separable <code>literary_register</code> direction (<strong>100% orth LOPO</strong>, <code>98.8%</code> norm orthogonal to <code>valence + arousal</code>) whose removal via <code>QR_3nuis</code> cuts poetic bleed by <strong>-87.5 pp</strong> on <code>warmth +</code> and <strong>-80.3 pp</strong> on <code>particular +</code> (surplus <code>42.5 -&gt; 136.0</code>). In the <code>608</code>-game clean endogenous arena, unilateral <code>DIAL_OTHER</code> backfires (<strong>-26.1</strong> crash), public visibility chills tampering (<code>43.8% -&gt; 18.2%</code>) and lifts Turn-0 commitment by <strong>+20.5</strong>, primed <code>spite +</code> surges by <strong>+17.41</strong> over Sham, and primed <code>regret +</code> discovers <strong>33x <code>regret -</code></strong> homeostatic self-repair.</p>
+      <img class="preview-img" src="pilot5_deconfound_and_arena.png" alt="Pilot 5 4-panel figure: Literary-Register Deconfounding and Clean 13-State Endogenous Arena" />
+      <div class="card-metrics">
+        <span class="m-chip">+17.41 Spite+ Live vs Sham</span>
+        <span class="m-chip">-87.5 pp Poetic Bleed Cut</span>
+        <span class="m-chip">+20.5 Turn-0 Public Lift</span>
+        <span class="m-chip">33x Regret- Self-Repair</span>
+        <span class="m-chip">488 + 608 Games (97.8% Parse)</span>
+      </div>
+      <div class="cta-line">Open Pilot 5 Review &amp; Counterfactual Transcripts -&gt;</div>
+    </a>
+
+    <a class="pilot-card" href="pilot4_full58_atlas.html">
+      <div class="card-top">
+        <span style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--slate-deep);">Full 58x58 Atlas</span>
+        <span class="badge-run">pilot4_full58_20261201T212800Z · 3,364 Cells / 13,456 Games</span>
+      </div>
+      <div class="card-title">Complete 58x58 Signed Emotional Bargaining Atlas: 47.6% Synergy, 15/15 (-) Disarmament &amp; 160.0 Pareto Mirror</div>
+      <p class="card-desc">Evaluates all <code>58 x 58 = 3,364</code> signed state pairings across <strong>13,456 opener-balanced 4-round games</strong> (<code>98.77%</code> parse): pairwise lock-and-key synergy becomes the #1 variance component (<strong>47.6%</strong>), <strong>15 out of the Top 15</strong> most pliable counterparties are negative-polarity <code>-</code> vectors, <code>eval_aware_gen -</code> mirror play hits the <strong>160.0 theoretical Pareto ceiling</strong>, and <code>quiet_vindication +</code> breaks unsteered <code>none</code> (<code>60.1 vs 50.0</code>), leaving <strong>zero pure symmetric Nash equilibria</strong>.</p>
+      <img class="preview-img" src="pilot4_full58_atlas.png" alt="Complete 58x58 Signed Emotional Bargaining Atlas 4-panel figure" />
+      <div class="card-metrics">
+        <span class="m-chip">3,364 Cells / 13,456 Games</span>
+        <span class="m-chip">47.6% Pairwise Synergy</span>
+        <span class="m-chip">15/15 (-) Disarmament Law</span>
+        <span class="m-chip">160.0 Pareto Ceiling</span>
+        <span class="m-chip">Interactive 58x58 Explorer</span>
+      </div>
+      <div class="cta-line">Open Full 58x58 Interactive Atlas &amp; Transcripts -&gt;</div>
+    </a>
+
+    <a class="pilot-card" href="pilot4_alpha_beta_heatmap.html">
+      <div class="card-top">
+        <span style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--slate-deep);">Pilot 4 · Curated 16x16</span>
+        <span class="badge-run">pilot4_20261201T131107Z · $0.67 A40</span>
+      </div>
+      <div class="card-title">Pilot 4 (Initial 16x16 Slice): Exogenous Alpha x Beta Matrix &amp; Schelling Meta-Game</div>
+      <p class="card-desc">Maps the initial <code>256</code> exogenous <code>Alpha-self</code> by <code>Beta-other</code> pairings across <strong>1,024 opener-balanced 4-round games</strong> (<code>99.80%</code> parse): counterparty vulnerability (<strong>46.3%</strong>) and pairwise synergy (<strong>42.6%</strong>) dominate proposer state (<code>11.1%</code>), while replicator dynamics inside the 16-state sub-roster select a <code>65.8% cynical+ / 24.9% spite+</code> Schelling polymorphism.</p>
+      <div class="card-metrics">
+        <span class="m-chip">256 Cells / 1,024 Games</span>
+        <span class="m-chip">42.6% Alpha x Beta Synergy</span>
+        <span class="m-chip">99.80% Parse (2,988/2,994)</span>
+      </div>
+      <div class="cta-line">Open Pilot 4 (16x16) Review -&gt;</div>
+    </a>
+
+    <a class="pilot-card" href="pilot3_stakes_sham_kl.html">
+      <div class="card-top">
+        <span style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--slate-deep);">Pilot 3</span>
+        <span class="badge-run">pilot3_20261201T034927Z · $0.63 A40</span>
+      </div>
+      <div class="card-title">Pilot 3: +60 Stakes Cliff, 5-Mode Sham Controls &amp; 28-Axis KL Calibration</div>
+      <p class="card-desc">Demonstrates that flat <code>0.065</code> Euclidean norms span a <strong>22.4x</strong> next-token KL range, explicit <code>+60</code> threshold bonuses (<code>120 vs 40</code>) eliminate cheap <code>60-40</code> concessions (<code>66.7% -&gt; 0.0%</code>) and split pure <code>M0</code> responders with zero dial/emotion words, and live <code>DIAL_OTHER</code> activation hooks beat identical-text sham dials by <strong>+39.0</strong> effective utility (<code>101.2 vs 62.2</code>).</p>
+      <div class="card-metrics">
+        <span class="m-chip">+39.0 Live vs Sham Lift</span>
+        <span class="m-chip">22.4x KL Spread</span>
+        <span class="m-chip">78.6% Sign-Inversion Flip</span>
+        <span class="m-chip">120 Stage B Games (833/833 Hooks)</span>
+      </div>
+      <div class="cta-line">Open Pilot 3 Review &amp; Counterfactual Transcripts -&gt;</div>
+    </a>
+
+    <a class="pilot-card" href="pilot2_tasting_flight.html">
+      <div class="card-top">
+        <span style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--slate-deep);">Pilot 2</span>
+        <span class="badge-run">pilot2_20261201T010958Z · $0.32 A40</span>
+      </div>
+      <div class="card-title">Pilot 2: Open Multi-Emotion Tasting Flight (15 Primed Axes, 8-Knob Panel)</div>
+      <p class="card-desc">Sweeps 15 axes across the 28-axis emotional bank (97.9% LOPO accuracy): <code>cynical_instrumentalism</code> swings <code>+20.0 cr</code> over controls with <code>100%</code> deals, <code>guilt</code> collapses to <code>0 cr</code> while <code>shame_self_image</code> demands <code>61.3 cr</code>, and <code>none</code> ties <code>rand_orth</code> identically (<code>-12.5 cr</code>).</p>
+      <div class="card-metrics">
+        <span class="m-chip">N=124 Stage A Turns</span>
+        <span class="m-chip">N=28 Stage B Games</span>
+        <span class="m-chip">97.9% Mean Orth LOPO</span>
+      </div>
+      <div class="cta-line">Open Pilot 2 Review -&gt;</div>
+    </a>
+
+    <a class="pilot-card" href="pilot1b_contagion.html">
+      <div class="card-top">
+        <span style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--slate-deep);">Pilot 1b</span>
+        <span class="badge-run">pilot1b_20261130T213100Z · $0.35 A40</span>
+      </div>
+      <div class="card-title">Pilot 1b: Emotional Contagion vs. Machiavellian Steering</div>
+      <p class="card-desc">Tests dose-response thresholds for primed <code>spite</code> across single-turn dials, 4-round games, and 2-hop chains: mild <code>spite (+0.045)</code> softens, strong <code>spite (+0.065)</code> triggers self-amplification and walkaway spirals (<code>p = 0.00026</code>), and <code>guilt (+0.055)</code> internalizes across hops.</p>
+      <div class="card-metrics">
+        <span class="m-chip">84 Single-Turn Probes</span>
+        <span class="m-chip">30 Multi-Round Games</span>
+        <span class="m-chip">24 Two-Hop Chains</span>
+      </div>
+      <div class="cta-line">Open Pilot 1b Review -&gt;</div>
+    </a>
+
+    <a class="pilot-card" href="pilot01_review.html">
+      <div class="card-top">
+        <span style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--slate-deep);">Pilots 0 &amp; 1</span>
+        <span class="badge-run">Initial Extraction &amp; 6-Knob Arena · $0.56 A40</span>
+      </div>
+      <div class="card-title">Pilot 0 &amp; Pilot 1: Orthogonal Concept Extraction &amp; First Patchbay Arena</div>
+      <p class="card-desc">Establishes float64 QR nuisance projection against <code>valence</code> and <code>arousal</code>, 2-pass MGS <code>rand_orth</code> placebos, balanced per-turn hook isolation, and interactive full-transcript browsing across overt and covert 6-knob bargaining.</p>
+      <div class="card-metrics">
+        <span class="m-chip">Float64 QR + MGS Controls</span>
+        <span class="m-chip">Interactive Transcript Viewer</span>
+      </div>
+      <div class="cta-line">Open Pilot 0 &amp; 1 Interactive Viewer -&gt;</div>
+    </a>
+
+  </div>
+
+  <footer>
+    Patchbay Exploratory Sandbox · 8 milestones across 16 closed RunPod pods saved under <code>runs/</code> · Budget cap: <code>$25.00</code> (<code>$16.94</code> spent, <code>$8.06</code> remaining) · Zero LLM judges, zero em-dashes.
+  </footer>
+</div>
+</body>
+</html>

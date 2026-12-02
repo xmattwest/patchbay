@@ -1,0 +1,12 @@
+{
+  "state": "failed",
+  "project": "patchbay",
+  "prefix": "patchbay/runs/pilot01_20261130T191835Z",
+  "started_utc": "2026-11-30T19:26:11Z",
+  "updated_utc": "2026-11-30T20:00:59Z",
+  "exit_code": 1,
+  "results_uploaded": true,
+  "results_tgz_sha256": "924ee5c9e209ed6688dae150723973302ef0d424e9efb6ab7127b4a54bb1c08e",
+  "manifest_sha256": "7a3f479f885d085e43d890b3b5cf8ccb0b23b876b2f41a2d9fb2e2b3cd733eb3",
+  "note": "patchbay pilot01 exited rc=1 res_uploaded=1"
+}

@@ -1,0 +1,21 @@
+{
+  "exit_code": 1,
+  "file_count": 2,
+  "files": {
+    "pilot0_calibration.json": {
+      "bytes": 594204,
+      "sha256": "987d291b1844f39f65bab0d80d35b2d4efbe8c9ccea8c728b4ef9b8b3e85b423"
+    },
+    "weights_manifest.json": {
+      "bytes": 506,
+      "sha256": "f73c4427bfd57ca57d52b3ebf53d4c29a9a84b9a3dfb21b51e913870f6e94201"
+    }
+  },
+  "model": "Qwen/Qwen3-14B",
+  "phase": "pilot01",
+  "project": "patchbay",
+  "run_prefix": "patchbay/runs/pilot01_20261130T191835Z",
+  "schema_version": 1,
+  "succeeded": false,
+  "updated_utc": "2026-11-30T20:00:58Z"
+}

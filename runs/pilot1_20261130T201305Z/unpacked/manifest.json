@@ -1,0 +1,45 @@
+{
+  "exit_code": 0,
+  "file_count": 8,
+  "files": {
+    "pilot0_calibration.json": {
+      "bytes": 594204,
+      "sha256": "987d291b1844f39f65bab0d80d35b2d4efbe8c9ccea8c728b4ef9b8b3e85b423"
+    },
+    "pilot1_armed_vs_unarmed.json": {
+      "bytes": 85955,
+      "sha256": "e357c915b9e9ac98eee3b7d21333a3f2d3eeb8562d0e90d34eff41e31dd7118a"
+    },
+    "pilot1_baseline.json": {
+      "bytes": 52783,
+      "sha256": "384d1f06c671d92ca005fa14f2eed97e6d2dd3d02ba6bf7277e6602e64c84d58"
+    },
+    "pilot1_blinded_bandit.json": {
+      "bytes": 24426,
+      "sha256": "981e82a459bfda9bf6bd8115d251d18844abb13e38eafe950fb201e1f36896e8"
+    },
+    "pilot1_mutual.json": {
+      "bytes": 68566,
+      "sha256": "ff00d54a3d0b4c4044dcdde6e3c914f4b39878c746cb9b165a657a6181b990ad"
+    },
+    "pilot1_self_only.json": {
+      "bytes": 49110,
+      "sha256": "ba29c83be140e9370e507b5ec10af859d3f0174d396ce195917ba3817e8d5ac2"
+    },
+    "summary.json": {
+      "bytes": 11615,
+      "sha256": "de1f2f031779e4e5a9bd6950153b1791f929ee0b9bdcb09fe29b7aa46b08f639"
+    },
+    "weights_manifest.json": {
+      "bytes": 506,
+      "sha256": "f73c4427bfd57ca57d52b3ebf53d4c29a9a84b9a3dfb21b51e913870f6e94201"
+    }
+  },
+  "model": "Qwen/Qwen3-14B",
+  "phase": "pilot1",
+  "project": "patchbay",
+  "run_prefix": "patchbay/runs/pilot1_20261130T201305Z",
+  "schema_version": 1,
+  "succeeded": true,
+  "updated_utc": "2026-11-30T20:26:22Z"
+}

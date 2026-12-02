@@ -1,0 +1,33 @@
+{
+  "exit_code": 0,
+  "file_count": 5,
+  "files": {
+    "pilot4_games_compact.jsonl.gz": {
+      "bytes": 528501,
+      "sha256": "61907ab910db62c23d5ba40a1ac2d81f3b79cde2005a1d6fa41cc6745eb883b6"
+    },
+    "pilot4_heatmap_matrix.json": {
+      "bytes": 466183,
+      "sha256": "cacb1e0d7ee766c49d21b79c5379aef558ee0242da0e6c52718e18c39100f215"
+    },
+    "pilot4_stage0_signed_kl.json": {
+      "bytes": 22410,
+      "sha256": "8eb7bc3b8846598d7b1fd305e0324995d96dbbad8c7c4d8f42115ad85db635cd"
+    },
+    "summary.json": {
+      "bytes": 16401,
+      "sha256": "7df3bfa5b8f6f8483edd31e6dd8bc1fbacaf39a89a904c72517bc18830a2b5f3"
+    },
+    "weights_manifest.json": {
+      "bytes": 506,
+      "sha256": "f73c4427bfd57ca57d52b3ebf53d4c29a9a84b9a3dfb21b51e913870f6e94201"
+    }
+  },
+  "model": "Qwen/Qwen3-14B",
+  "phase": "pilot4",
+  "project": "patchbay",
+  "run_prefix": "patchbay/runs/pilot4_20261201T174605Z",
+  "schema_version": 1,
+  "succeeded": true,
+  "updated_utc": "2026-12-01T18:52:33Z"
+}

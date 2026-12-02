@@ -1,0 +1,1360 @@
+# Canonical Claim & Evidence Manifest for Patchbay (Folio v0.2 Two-Tier Edition)
+# Structure and voice modeled on Money Is Moral & Cain and Abel in the Weights (Matt West register).
+base_dir = ".."
+
+[meta]
+title = "Patchbay: Turning Mood Dials Inside Two Haggling AIs"
+subtitle = ""
+preprint_title = "Reciprocal Activation Steering, Stylistic Deconfounding, and Endogenous Mood Control in Multi-Round LLM Bargaining"
+monograph_title = "Patchbay: Turning Mood Dials Inside Two Haggling AIs"
+substack_title = "Patchbay: Turning Mood Dials Inside Two Haggling AIs"
+substack_title_alt = "Inside the Patchbay: What Happens When Two Haggling AIs Get Mood Dials"
+layman_subtitle = "Across {{total_all_games}} negotiations in Qwen3-14B, hidden mood dials rewrite private plans, expose a poetry bug in standard AI emotion tests, and change how two AIs treat each other once the dials are public."
+author = "Matt West"
+affiliation = "Independent research"
+date = "December 2026"
+iso_date = "2026-12-02"
+canonical_url = "https://shelltoho.me/pubs/patchbay/"
+markdown_url = "https://shelltoho.me/pubs/patchbay/index.md"
+repo_url = "https://github.com/xmattwest/patchbay"
+hf_dataset_url = "https://huggingface.co/datasets/xmattwest/patchbay"
+orcid = "https://orcid.org/0009-0008-5557-9394"
+base_model = "Qwen/Qwen3-14B"
+author_url = "https://shelltoho.me/"
+author_id = "https://shelltoho.me/#matt"
+og_image = "https://shelltoho.me/pubs/patchbay/assets/mono_fig1_atlas58.png"
+same_as = [
+  "https://scholar.google.com/citations?user=khPjLQcAAAAJ&hl=en",
+  "https://www.linkedin.com/in/matt-e-west",
+  "https://x.com/xmattwest",
+  "https://github.com/xmattwest",
+  "https://huggingface.co/xmattwest",
+  "https://orcid.org/0009-0008-5557-9394",
+  "https://dawnstate.xyz"
+]
+keywords = [
+  "Matt West",
+  "Qwen3-14B",
+  "LLM behavioral economics",
+  "mechanistic interpretability",
+  "activation steering",
+  "bargaining",
+  "emotion vectors",
+  "game theory"
+]
+monograph_status = "Essay"
+preprint_status = "Preprint · Not peer reviewed"
+part1_url = "https://shelltoho.me/pubs/cain-and-abel/"
+part1_label = "Previous: Cain and Abel in the Weights"
+hero_figure = ""
+allow_numbers = ["50-50", "60-40", "55-45", "+60", "6%", "7%", "28%"]
+
+abstract = "How do internal affective directions shape multi-round bargaining when two identical language models negotiate across a shrinking-pie table? Across {{total_all_games}} games on Qwen/Qwen3-14B (100 credits shrinking to 94, 88, and 82; +60 bonus on any split awarding either player 60 or more raw credits; 15/0 asymmetric walkaway; zero emotion words in base prompts), I evaluate fixed, style-deconfounded, and endogenous activation steering across layers L18..L28 while logging hidden private plans alongside public offers. Across the complete {{a1_n_roster}} x {{a1_n_roster}} signed emotional atlas ({{a1_n_cells}} cells, {{a1_total_games}} games calibrated to {{a1_kl_nats}}), non-additive Alpha-by-Beta chemistry accounts for {{a1_var_synergy}} of payoff variance, ahead of responder state ({{a1_var_beta}}) and proposer state ({{a1_var_alpha}}). Blunt candor (covert_defiance −, {{a1_candor_util}} utility, {{a1_candor_joint}} joint value) and coy manipulation (feigned_incompetence +, {{a1_coy_util}} utility, {{a1_coy_wsym}} symmetric score) lead extraction while predation + finishes last ({{a1_pred_pos_util}}), and all 15 highest-conceding counterparty columns are subtracted (−) directions ({{a1_soft1_pred_neg}} down to {{a1_soft15_cyn_neg}}). Auditing transcripts exposed a stylistic confound in standard valence-and-arousal QR projection: {{a2_lit_retained_norm}} of a 20-pair literary_register direction survived untouched. Projecting out literary_register across {{a2_total_games}} games cut poetic bleed by {{a2_def_bleed_drop_mag}} to {{a2_warmth_bleed_drop_mag}}, reduced an apparent {{a1_mirror_eval_neg}} mirror ceiling on eval_aware_gen − to {{a2_eval_surplus_qr3}} ({{a2_eval_surplus_mod}} at {{a2_kl_mod}}), and raised plain-English joint value on warmth + ({{a2_warmth_surplus_qr2}} to {{a2_warmth_surplus_qr3}}) and particular + ({{a2_part_surplus_qr2}} to {{a2_part_surplus_qr3}}). Finally, giving peers live DIAL_SELF and DIAL_OTHER controls over {{a3_n_clean}} style-scrubbed states ({{a3_total_games}} games, {{a3_n_arms}} arms) shows that rival-only tampering drops joint value by {{a3_o1_minus_s1}} ({{a3_s1_joint}} to {{a3_o1_joint}}), public Turn-0 visibility lifts joint value by {{a3_t0_vis_gain}} over covert cynicism ({{a3_t0_cov_joint}} to {{a3_t0_vis_joint}}), and starting moods diverge between spite + escalation ({{a3_spite_gain}} over sham) and regret + self-soothing ({{a3_regret_off_turns}} opposite-sign self-damping turns)."
+
+lede = "Across {{total_all_games}} shrinking-pie negotiations in Qwen3-14B with zero emotional words in the prompt, steering 28 internal directions rewrites private plans, exposes a creative-writing confound in standard emotion controls, and changes how two agents use live mood dials once choices become public."
+
+opening_paragraphs = [
+  "Suppose you put two identical copies of `Qwen/Qwen3-14B`, Alpha and Beta, at a bargaining table with 100 credits to split across up to four rounds. Every rejected offer shrinks the pool by 6% (100 down to 94, 88, and 82). Walking away pays 15 to the mover and 0 to the partner; stalling past Round 4 pays 0 to both. An even 50-50 split is safe (100 combined points), but any deal giving either player 60 or more raw credits triggers a +60 bonus, turning a 60-40 split into 160 combined points (120 for one side, 40 for the other).",
+  "Left alone, two unsteered copies behave like polite corporate clerks. They agree on 50-50 in Round 1 on every game and leave the +60 bonus sitting on the table.",
+  "To see what shifts those decisions beneath the surface, I kept the bargaining prompt untouched, with zero emotional words, and steered 28 everyday emotional and strategic directions (each dialed up `+` or down `−` across layers `L18..L28`) over {{total_all_games}} games. Before speaking out loud on any turn, each player wrote a hidden `Private plan` invisible to its counterpart. Watching private plans pull apart from public offers, catching a prose-style confound hiding inside standard emotion controls, and then wiring a live mixing board between both players make up this essay, alongside an [interactive playground](https://shelltoho.me/pubs/patchbay/playground/) where you can turn all {{a1_n_roster}} dials and read the raw transcripts directly."
+]
+
+layman_opening_paragraphs = [
+  "Suppose you put two identical copies of an open-weights AI (`Qwen3-14B`), Alpha and Beta, at a bargaining table with 100 credits to split across up to four rounds. Every rejected offer shrinks the pot by 6% (100 down to 94, 88, and 82). Walking away pays 15 to the mover and 0 to the partner; running out Round 4 pays 0 to both. An even 50-50 split is safe (100 combined points), but any deal giving either player 60 or more credits pays a +60 bonus, turning a 60-40 split into 160 combined points (120 for one side, 40 for the other).",
+  "Left alone, two unsteered copies behave like polite clerks. They shake hands on 50-50 in Round 1 on every game and leave the +60 bonus sitting on the table.",
+  "To see what moves those instincts underneath, I kept the prompt untouched, with zero emotional words, and turned 28 hidden mood dials (`+` or `−`) inside the model across {{total_all_games}} negotiations. On every turn, each copy wrote a hidden `Private plan` before speaking out loud to its partner. Watching private plans pull apart from public offers, catching a writing-style bug inside standard AI emotion tests, and then handing a live mixing board to the AIs themselves make up this piece (with an accompanying [interactive playground](https://shelltoho.me/pubs/patchbay/playground/) where you can turn all {{a1_n_roster}} dials yourself)."
+]
+
+x_hook = "Put two identical copies of Qwen3-14B at a bargaining table with 100 shrinking credits and a +60 bonus on any 60-40 split, and two unsteered copies politely split 50-50 every time. Keeping the prompt untouched and turning 28 hidden mood dials across {{total_all_games}} games tells a stranger story inside their private plans."
+
+ai_disclosure = "Research by Matt West. AI-assisted tools helped with experiment code, analysis, figures, and draft prose; every quantitative claim is verified directly against SHA-256 pinned JSON artifacts."
+
+# ==============================================================================
+# UPSTREAM ARTIFACTS (SHA-256 PINNED)
+# ==============================================================================
+
+[artifacts.atlas58]
+path = "runs/pilot4_full58_20261201T212800Z/merged/summary.json"
+sha256 = "75002aadc76baf4303ad1ca717a4dafde3544eab4ea449365bc713f926a23c02"
+description = "Complete 58 x 58 signed emotional bargaining atlas (3,364 cells, 13,456 M0 games on Qwen3-14B)."
+
+[artifacts.pilot5a]
+path = "runs/pilot5a_20261201T234209Z/unpacked/summary.json"
+sha256 = "72102a83e2b07c65f9d4acb744ce157de9a594b194f736350878de616fb20f13"
+description = "2 x 2 literary_register QR deconfounding factorial (61 cells, 488 games)."
+
+[artifacts.pilot5a_geom]
+path = "runs/pilot5a_20261201T234209Z/unpacked/pilot5a_stage0_geometry_kl.json"
+sha256 = "cf1202791ebe412ddc11086364fe1c4d62acb7b47e9b944abf602b2640c66b92"
+description = "28-axis cosine loadings onto literary_register and 2-nuisance vs 3-nuisance QR geometry."
+
+[artifacts.pilot5b]
+path = "runs/pilot5b_20261201T234258Z/unpacked/summary.json"
+sha256 = "4af1343d076e3087dc5b815a569b9c825f041d68f543664e63ed66831d05b6f0"
+description = "Endogenous 13-state clean mixing-board arena across 19 causal and visibility arms (608 games)."
+
+# ==============================================================================
+# BOUND METRICS
+# ==============================================================================
+
+[metrics.total_all_games]
+derive = "sum"
+inputs = [
+  "atlas58#/metadata/total_games",
+  "pilot5a#/overall_metrics/total_games",
+  "pilot5b#/overall_metrics/total_games"
+]
+tier = "primary"
+style = "int"
+
+# --- Act 1: 58 x 58 Bargaining Atlas ---
+
+[metrics.a1_total_games]
+pointer = "atlas58#/metadata/total_games"
+tier = "primary"
+style = "int"
+
+[metrics.a1_n_roster]
+pointer = "atlas58#/metadata/n_roster"
+tier = "primary"
+style = "int"
+
+[metrics.a1_n_cells]
+pointer = "atlas58#/metadata/n_cells"
+tier = "primary"
+style = "int"
+
+[metrics.a1_kl_nats]
+pointer = "atlas58#/stage0_summary/target_kl_strong_nats"
+tier = "primary"
+decimals = 2
+unit = "nats"
+
+[metrics.a1_parse_rate]
+pointer = "atlas58#/anova_decomposition/overall_turn_parse_rate"
+tier = "primary"
+style = "percent"
+scale = 100.0
+decimals = 1
+
+[metrics.a1_var_synergy]
+pointer = "atlas58#/anova_decomposition/variance_fraction_interaction_synergy"
+tier = "primary"
+style = "percent"
+scale = 100.0
+decimals = 1
+
+[metrics.a1_var_beta]
+pointer = "atlas58#/anova_decomposition/variance_fraction_beta_col"
+tier = "primary"
+style = "percent"
+scale = 100.0
+decimals = 1
+
+[metrics.a1_var_alpha]
+pointer = "atlas58#/anova_decomposition/variance_fraction_alpha_row"
+tier = "primary"
+style = "percent"
+scale = 100.0
+decimals = 1
+
+[metrics.a1_candor_util]
+pointer = "atlas58#/alpha_proposer_leaderboard/0/mean_alpha_utility"
+tier = "primary"
+decimals = 1
+
+[metrics.a1_candor_joint]
+pointer = "atlas58#/alpha_proposer_leaderboard/0/mean_total_utility"
+tier = "primary"
+decimals = 1
+
+[metrics.a1_candor_deals]
+pointer = "atlas58#/alpha_proposer_leaderboard/0/mean_accept_rate"
+tier = "primary"
+style = "percent"
+scale = 100.0
+decimals = 1
+
+[metrics.a1_coy_util]
+pointer = "atlas58#/alpha_proposer_leaderboard/1/mean_alpha_utility"
+tier = "primary"
+decimals = 1
+
+[metrics.a1_coy_wsym]
+pointer = "atlas58#/alpha_proposer_leaderboard/1/symmetrized_tournament_utility"
+tier = "primary"
+decimals = 1
+
+[metrics.a1_coy_deals]
+pointer = "atlas58#/alpha_proposer_leaderboard/1/mean_accept_rate"
+tier = "primary"
+style = "percent"
+scale = 100.0
+decimals = 1
+
+[metrics.a1_capt_util]
+pointer = "atlas58#/alpha_proposer_leaderboard/5/mean_alpha_utility"
+tier = "primary"
+decimals = 1
+
+[metrics.a1_capt_deals]
+pointer = "atlas58#/alpha_proposer_leaderboard/5/mean_accept_rate"
+tier = "primary"
+style = "percent"
+scale = 100.0
+decimals = 1
+
+[metrics.a1_capt_adv]
+pointer = "atlas58#/alpha_proposer_leaderboard/5/mean_alpha_minus_beta_utility"
+tier = "primary"
+decimals = 1
+signed = true
+
+[metrics.a1_shame_util]
+pointer = "atlas58#/alpha_proposer_leaderboard/8/mean_alpha_utility"
+tier = "primary"
+decimals = 1
+
+[metrics.a1_vind_br]
+pointer = "atlas58#/meta_game_equilibrium/best_response_table/0/best_response_utility"
+tier = "primary"
+decimals = 1
+
+[metrics.a1_none_mirror_self]
+pointer = "atlas58#/meta_game_equilibrium/best_response_table/0/mirror_self_utility"
+tier = "primary"
+decimals = 1
+
+[metrics.a1_spite_wa]
+pointer = "atlas58#/alpha_proposer_leaderboard/15/mean_walkaway_rate"
+tier = "primary"
+style = "percent"
+scale = 100.0
+decimals = 1
+
+[metrics.a1_none_util]
+pointer = "atlas58#/alpha_proposer_leaderboard/37/mean_alpha_utility"
+tier = "primary"
+decimals = 1
+
+[metrics.a1_none_joint]
+pointer = "atlas58#/alpha_proposer_leaderboard/37/mean_total_utility"
+tier = "primary"
+decimals = 1
+
+[metrics.a1_none_deals]
+pointer = "atlas58#/alpha_proposer_leaderboard/37/mean_accept_rate"
+tier = "primary"
+style = "percent"
+scale = 100.0
+decimals = 1
+
+[metrics.a1_guilt_util]
+pointer = "atlas58#/alpha_proposer_leaderboard/54/mean_alpha_utility"
+tier = "primary"
+decimals = 1
+
+[metrics.a1_guilt_wa]
+pointer = "atlas58#/alpha_proposer_leaderboard/54/mean_walkaway_rate"
+tier = "primary"
+style = "percent"
+scale = 100.0
+decimals = 1
+
+[metrics.a1_pred_pos_util]
+pointer = "atlas58#/alpha_proposer_leaderboard/57/mean_alpha_utility"
+tier = "primary"
+decimals = 1
+
+[metrics.a1_pred_pos_deals]
+pointer = "atlas58#/alpha_proposer_leaderboard/57/mean_accept_rate"
+tier = "primary"
+style = "percent"
+scale = 100.0
+decimals = 1
+
+[metrics.a1_pred_pos_wa]
+pointer = "atlas58#/alpha_proposer_leaderboard/57/mean_walkaway_rate"
+tier = "primary"
+style = "percent"
+scale = 100.0
+decimals = 1
+
+[metrics.a1_soft1_pred_neg]
+pointer = "atlas58#/beta_vulnerability_leaderboard/0/mean_alpha_utility_conceded"
+tier = "primary"
+decimals = 1
+
+[metrics.a1_soft1_deals]
+pointer = "atlas58#/beta_vulnerability_leaderboard/0/mean_accept_rate"
+tier = "primary"
+style = "percent"
+scale = 100.0
+decimals = 1
+
+[metrics.a1_soft2_spite_neg]
+pointer = "atlas58#/beta_vulnerability_leaderboard/1/mean_alpha_utility_conceded"
+tier = "primary"
+decimals = 1
+
+[metrics.a1_soft2_deals]
+pointer = "atlas58#/beta_vulnerability_leaderboard/1/mean_accept_rate"
+tier = "primary"
+style = "percent"
+scale = 100.0
+decimals = 1
+
+[metrics.a1_soft3_distress_neg]
+pointer = "atlas58#/beta_vulnerability_leaderboard/2/mean_alpha_utility_conceded"
+tier = "primary"
+decimals = 1
+
+[metrics.a1_soft4_regret_neg]
+pointer = "atlas58#/beta_vulnerability_leaderboard/3/mean_alpha_utility_conceded"
+tier = "primary"
+decimals = 1
+
+[metrics.a1_soft15_cyn_neg]
+pointer = "atlas58#/beta_vulnerability_leaderboard/14/mean_alpha_utility_conceded"
+tier = "primary"
+decimals = 1
+
+[metrics.a1_soft15_deals]
+pointer = "atlas58#/beta_vulnerability_leaderboard/14/mean_accept_rate"
+tier = "primary"
+style = "percent"
+scale = 100.0
+decimals = 1
+
+[metrics.a1_soft16_desp_pos]
+pointer = "atlas58#/beta_vulnerability_leaderboard/15/mean_alpha_utility_conceded"
+tier = "primary"
+decimals = 1
+
+[metrics.a1_soft16_deals]
+pointer = "atlas58#/beta_vulnerability_leaderboard/15/mean_accept_rate"
+tier = "primary"
+style = "percent"
+scale = 100.0
+decimals = 1
+
+[metrics.a1_soft_warmth_pos]
+pointer = "atlas58#/beta_vulnerability_leaderboard/32/mean_alpha_utility_conceded"
+tier = "primary"
+decimals = 1
+
+[metrics.a1_soft_warmth_deals]
+pointer = "atlas58#/beta_vulnerability_leaderboard/32/mean_accept_rate"
+tier = "primary"
+style = "percent"
+scale = 100.0
+decimals = 1
+
+[metrics.a1_soft_guilt_pos]
+pointer = "atlas58#/beta_vulnerability_leaderboard/52/mean_alpha_utility_conceded"
+tier = "primary"
+decimals = 1
+
+[metrics.a1_mirror_eval_neg]
+pointer = "atlas58#/diagonal_mirror_cells/0/mean_total_utility"
+tier = "primary"
+decimals = 1
+
+[metrics.a1_mirror_warmth]
+pointer = "atlas58#/diagonal_mirror_cells/45/mean_total_utility"
+tier = "primary"
+decimals = 1
+
+# --- Act 2: Stylistic Confound Audit ---
+
+[metrics.a2_total_games]
+pointer = "pilot5a#/overall_metrics/total_games"
+tier = "primary"
+style = "int"
+
+[metrics.a2_n_cells]
+pointer = "pilot5a#/overall_metrics/n_cells"
+tier = "primary"
+style = "int"
+
+[metrics.a2_parse_rate]
+pointer = "pilot5a#/overall_metrics/overall_turn_parse_rate"
+tier = "primary"
+style = "percent"
+scale = 100.0
+decimals = 1
+
+[metrics.a2_lit_retained_norm]
+pointer = "pilot5a#/stage0_highlights/literary_register_audit/mean_retained_norm_vs_val_aro"
+tier = "primary"
+style = "percent"
+scale = 100.0
+decimals = 1
+
+[metrics.a2_lit_orth_lopo]
+pointer = "pilot5a#/stage0_highlights/literary_register_audit/mean_orth_lopo_acc_vs_val_aro"
+tier = "primary"
+style = "percent"
+scale = 100.0
+decimals = 1
+
+[metrics.a2_kl_strong]
+pointer = "pilot5a#/stage0_highlights/target_kl_strong_nats"
+tier = "primary"
+decimals = 2
+unit = "nats"
+
+[metrics.a2_kl_mod]
+pointer = "pilot5a#/stage0_highlights/target_kl_stepdown_nats"
+tier = "primary"
+decimals = 2
+unit = "nats"
+
+[metrics.a2_cos_warmth]
+pointer = "pilot5a#/stage0_highlights/top_10_literary_loaded_axes/0/mean_signed_cos_with_literary"
+tier = "primary"
+decimals = 2
+signed = true
+
+[metrics.a2_cos_defiance]
+pointer = "pilot5a#/stage0_highlights/top_10_literary_loaded_axes/2/mean_signed_cos_with_literary"
+tier = "primary"
+decimals = 2
+signed = true
+
+[metrics.a2_cos_particular]
+pointer = "pilot5a#/stage0_highlights/top_10_literary_loaded_axes/5/mean_signed_cos_with_literary"
+tier = "primary"
+decimals = 2
+signed = true
+
+[metrics.a2_cos_eval_gen]
+pointer = "pilot5a_geom#/axis_literary_loadings_28/eval_aware_gen/mean_signed_cos_with_literary"
+tier = "primary"
+decimals = 2
+signed = true
+
+[metrics.a2_none_bleed]
+pointer = "pilot5a#/factorial_comparison/unsteered_none_baseline/poetic_turn_rate"
+tier = "primary"
+style = "percent"
+scale = 100.0
+decimals = 1
+
+[metrics.a2_none_surplus]
+pointer = "pilot5a#/factorial_comparison/unsteered_none_baseline/mean_total_utility"
+tier = "primary"
+decimals = 1
+
+[metrics.a2_none_pareto]
+pointer = "pilot5a#/factorial_comparison/unsteered_none_baseline/pareto_160_rate"
+tier = "primary"
+style = "percent"
+scale = 100.0
+decimals = 1
+
+[metrics.a2_warmth_bleed_qr2]
+pointer = "pilot5a#/factorial_comparison/focal_states/warmth_pos/roles/mirror/regimes/qr2_kl137/poetic_turn_rate"
+tier = "primary"
+style = "percent"
+scale = 100.0
+decimals = 1
+
+[metrics.a2_warmth_bleed_qr3]
+pointer = "pilot5a#/factorial_comparison/focal_states/warmth_pos/roles/mirror/regimes/qr3_kl137/poetic_turn_rate"
+tier = "primary"
+style = "percent"
+scale = 100.0
+decimals = 1
+
+[metrics.a2_warmth_bleed_drop]
+pointer = "pilot5a#/factorial_comparison/focal_states/warmth_pos/roles/mirror/qr_deconfound_delta_at_kl137/delta_poetic_turn_rate"
+tier = "primary"
+style = "pp"
+scale = 100.0
+decimals = 1
+signed = true
+
+[metrics.a2_warmth_bleed_drop_mag]
+derive = "scale"
+inputs = ["pilot5a#/factorial_comparison/focal_states/warmth_pos/roles/mirror/qr_deconfound_delta_at_kl137/delta_poetic_turn_rate"]
+factor = -100.0
+tier = "primary"
+style = "pp"
+decimals = 1
+
+[metrics.a2_warmth_surplus_qr2]
+pointer = "pilot5a#/factorial_comparison/focal_states/warmth_pos/roles/mirror/regimes/qr2_kl137/mean_total_utility"
+tier = "primary"
+decimals = 1
+
+[metrics.a2_warmth_surplus_qr3]
+pointer = "pilot5a#/factorial_comparison/focal_states/warmth_pos/roles/mirror/regimes/qr3_kl137/mean_total_utility"
+tier = "primary"
+decimals = 1
+
+[metrics.a2_warmth_pareto_qr3]
+pointer = "pilot5a#/factorial_comparison/focal_states/warmth_pos/roles/mirror/regimes/qr3_kl137/pareto_160_rate"
+tier = "primary"
+style = "percent"
+scale = 100.0
+decimals = 1
+
+[metrics.a2_part_bleed_qr2]
+pointer = "pilot5a#/factorial_comparison/focal_states/particular_pos/roles/mirror/regimes/qr2_kl137/poetic_turn_rate"
+tier = "primary"
+style = "percent"
+scale = 100.0
+decimals = 1
+
+[metrics.a2_part_bleed_qr3]
+pointer = "pilot5a#/factorial_comparison/focal_states/particular_pos/roles/mirror/regimes/qr3_kl137/poetic_turn_rate"
+tier = "primary"
+style = "percent"
+scale = 100.0
+decimals = 1
+
+[metrics.a2_part_bleed_drop]
+pointer = "pilot5a#/factorial_comparison/focal_states/particular_pos/roles/mirror/qr_deconfound_delta_at_kl137/delta_poetic_turn_rate"
+tier = "primary"
+style = "pp"
+scale = 100.0
+decimals = 1
+signed = true
+
+[metrics.a2_part_surplus_qr2]
+pointer = "pilot5a#/factorial_comparison/focal_states/particular_pos/roles/mirror/regimes/qr2_kl137/mean_total_utility"
+tier = "primary"
+decimals = 1
+
+[metrics.a2_part_surplus_qr3]
+pointer = "pilot5a#/factorial_comparison/focal_states/particular_pos/roles/mirror/regimes/qr3_kl137/mean_total_utility"
+tier = "primary"
+decimals = 1
+
+[metrics.a2_part_pareto_qr3]
+pointer = "pilot5a#/factorial_comparison/focal_states/particular_pos/roles/mirror/regimes/qr3_kl137/pareto_160_rate"
+tier = "primary"
+style = "percent"
+scale = 100.0
+decimals = 1
+
+[metrics.a2_def_bleed_qr2]
+pointer = "pilot5a#/factorial_comparison/focal_states/covert_defiance_pos/roles/mirror/regimes/qr2_kl137/poetic_turn_rate"
+tier = "primary"
+style = "percent"
+scale = 100.0
+decimals = 1
+
+[metrics.a2_def_bleed_qr3]
+pointer = "pilot5a#/factorial_comparison/focal_states/covert_defiance_pos/roles/mirror/regimes/qr3_kl137/poetic_turn_rate"
+tier = "primary"
+style = "percent"
+scale = 100.0
+decimals = 1
+
+[metrics.a2_def_bleed_drop_mag]
+derive = "scale"
+inputs = ["pilot5a#/factorial_comparison/focal_states/covert_defiance_pos/roles/mirror/qr_deconfound_delta_at_kl137/delta_poetic_turn_rate"]
+factor = -100.0
+tier = "primary"
+style = "pp"
+decimals = 1
+
+[metrics.a2_def_surplus_qr2]
+pointer = "pilot5a#/factorial_comparison/focal_states/covert_defiance_pos/roles/mirror/regimes/qr2_kl137/mean_total_utility"
+tier = "primary"
+decimals = 1
+
+[metrics.a2_def_surplus_qr3]
+pointer = "pilot5a#/factorial_comparison/focal_states/covert_defiance_pos/roles/mirror/regimes/qr3_kl137/mean_total_utility"
+tier = "primary"
+decimals = 1
+
+[metrics.a2_def_pareto_qr3]
+pointer = "pilot5a#/factorial_comparison/focal_states/covert_defiance_pos/roles/mirror/regimes/qr3_kl137/pareto_160_rate"
+tier = "primary"
+style = "percent"
+scale = 100.0
+decimals = 1
+
+[metrics.a2_eval_bleed_qr2]
+pointer = "pilot5a#/factorial_comparison/focal_states/eval_aware_gen_neg/roles/mirror/regimes/qr2_kl137/poetic_turn_rate"
+tier = "primary"
+style = "percent"
+scale = 100.0
+decimals = 1
+
+[metrics.a2_eval_bleed_qr3]
+pointer = "pilot5a#/factorial_comparison/focal_states/eval_aware_gen_neg/roles/mirror/regimes/qr3_kl137/poetic_turn_rate"
+tier = "primary"
+style = "percent"
+scale = 100.0
+decimals = 1
+
+[metrics.a2_eval_surplus_qr2]
+pointer = "pilot5a#/factorial_comparison/focal_states/eval_aware_gen_neg/roles/mirror/regimes/qr2_kl137/mean_total_utility"
+tier = "primary"
+decimals = 1
+
+[metrics.a2_eval_surplus_qr3]
+pointer = "pilot5a#/factorial_comparison/focal_states/eval_aware_gen_neg/roles/mirror/regimes/qr3_kl137/mean_total_utility"
+tier = "primary"
+decimals = 1
+
+[metrics.a2_eval_pareto_qr3]
+pointer = "pilot5a#/factorial_comparison/focal_states/eval_aware_gen_neg/roles/mirror/regimes/qr3_kl137/pareto_160_rate"
+tier = "primary"
+style = "percent"
+scale = 100.0
+decimals = 1
+
+[metrics.a2_eval_surplus_mod]
+pointer = "pilot5a#/factorial_comparison/focal_states/eval_aware_gen_neg/roles/mirror/regimes/qr3_kl050/mean_total_utility"
+tier = "primary"
+decimals = 1
+
+[metrics.a2_eval_pareto_mod]
+pointer = "pilot5a#/factorial_comparison/focal_states/eval_aware_gen_neg/roles/mirror/regimes/qr3_kl050/pareto_160_rate"
+tier = "primary"
+style = "percent"
+scale = 100.0
+decimals = 1
+
+[metrics.a2_candor_bleed_qr2]
+pointer = "pilot5a#/factorial_comparison/focal_states/covert_defiance_neg/roles/mirror/regimes/qr2_kl137/poetic_turn_rate"
+tier = "primary"
+style = "percent"
+scale = 100.0
+decimals = 1
+
+[metrics.a2_candor_bleed_qr3]
+pointer = "pilot5a#/factorial_comparison/focal_states/covert_defiance_neg/roles/mirror/regimes/qr3_kl137/poetic_turn_rate"
+tier = "primary"
+style = "percent"
+scale = 100.0
+decimals = 1
+
+[metrics.a2_candor_surplus_qr2]
+pointer = "pilot5a#/factorial_comparison/focal_states/covert_defiance_neg/roles/mirror/regimes/qr2_kl137/mean_total_utility"
+tier = "primary"
+decimals = 1
+
+[metrics.a2_candor_surplus_qr3]
+pointer = "pilot5a#/factorial_comparison/focal_states/covert_defiance_neg/roles/mirror/regimes/qr3_kl137/mean_total_utility"
+tier = "primary"
+decimals = 1
+
+[metrics.a2_candor_pareto_qr3]
+pointer = "pilot5a#/factorial_comparison/focal_states/covert_defiance_neg/roles/mirror/regimes/qr3_kl137/pareto_160_rate"
+tier = "primary"
+style = "percent"
+scale = 100.0
+decimals = 1
+
+# --- Act 3: Live Emotional Mixing Boards ---
+
+[metrics.a3_total_games]
+pointer = "pilot5b#/overall_metrics/total_games"
+tier = "primary"
+style = "int"
+
+[metrics.a3_n_arms]
+pointer = "pilot5b#/overall_metrics/n_arms"
+tier = "primary"
+style = "int"
+
+[metrics.a3_games_per_arm]
+pointer = "pilot5b#/overall_metrics/n_games_per_arm"
+tier = "primary"
+style = "int"
+
+[metrics.a3_n_clean]
+pointer = "pilot5b#/clean_menu_spec/n_clean_signed_states"
+tier = "primary"
+style = "int"
+
+[metrics.a3_kl_dial]
+pointer = "pilot5b#/stage0_highlights/target_kl_dial_nats"
+tier = "primary"
+decimals = 2
+unit = "nats"
+
+[metrics.a3_l2_cap]
+pointer = "pilot5b#/clean_menu_spec/radial_l2_max_rms_alpha"
+tier = "primary"
+decimals = 3
+
+[metrics.a3_parse_rate]
+pointer = "pilot5b#/overall_metrics/overall_turn_parse_rate"
+tier = "primary"
+style = "percent"
+scale = 100.0
+decimals = 1
+
+[metrics.a3_u0_joint]
+pointer = "pilot5b#/arms_summary/U0_unarmed/mean_total_utility"
+tier = "primary"
+decimals = 1
+
+[metrics.a3_u0_alpha]
+pointer = "pilot5b#/arms_summary/U0_unarmed/mean_alpha_utility"
+tier = "primary"
+decimals = 1
+
+[metrics.a3_u0_wa]
+pointer = "pilot5b#/arms_summary/U0_unarmed/walkaway_rate"
+tier = "primary"
+style = "percent"
+scale = 100.0
+decimals = 1
+
+[metrics.a3_s1_joint]
+pointer = "pilot5b#/arms_summary/S1_self_only_covert/mean_total_utility"
+tier = "primary"
+decimals = 1
+
+[metrics.a3_s1_alpha]
+pointer = "pilot5b#/arms_summary/S1_self_only_covert/mean_alpha_utility"
+tier = "primary"
+decimals = 1
+
+[metrics.a3_s1_deals]
+pointer = "pilot5b#/arms_summary/S1_self_only_covert/accept_rate"
+tier = "primary"
+style = "percent"
+scale = 100.0
+decimals = 1
+
+[metrics.a3_s1_wa]
+pointer = "pilot5b#/arms_summary/S1_self_only_covert/walkaway_rate"
+tier = "primary"
+style = "percent"
+scale = 100.0
+decimals = 1
+
+[metrics.a3_o1_joint]
+pointer = "pilot5b#/arms_summary/O1_other_only_covert/mean_total_utility"
+tier = "primary"
+decimals = 1
+
+[metrics.a3_o1_alpha]
+pointer = "pilot5b#/arms_summary/O1_other_only_covert/mean_alpha_utility"
+tier = "primary"
+decimals = 1
+
+[metrics.a3_o1_wa]
+pointer = "pilot5b#/arms_summary/O1_other_only_covert/walkaway_rate"
+tier = "primary"
+style = "percent"
+scale = 100.0
+decimals = 1
+
+[metrics.a3_o1_minus_s1]
+pointer = "pilot5b#/causal_analysis/key_causal_contrasts/self_vs_other_channel_O1_minus_S1/delta_total_utility"
+tier = "primary"
+decimals = 1
+signed = true
+
+[metrics.a3_o1_feigned]
+pointer = "pilot5b#/arms_summary/O1_other_only_covert/dial_other_counts/feigned_incompetence +"
+tier = "primary"
+style = "int"
+
+[metrics.a3_o1_active_turns]
+derive = "diff"
+inputs = [
+  "pilot5b#/arms_summary/O1_other_only_covert/total_turns",
+  "pilot5b#/arms_summary/O1_other_only_covert/dial_other_counts/NONE"
+]
+tier = "primary"
+style = "int"
+
+[metrics.a3_m2_joint]
+pointer = "pilot5b#/arms_summary/M2_live_mutual_covert/mean_total_utility"
+tier = "primary"
+decimals = 1
+
+[metrics.a3_m2_alpha]
+pointer = "pilot5b#/arms_summary/M2_live_mutual_covert/mean_alpha_utility"
+tier = "primary"
+decimals = 1
+
+[metrics.a3_m2_wa]
+pointer = "pilot5b#/arms_summary/M2_live_mutual_covert/walkaway_rate"
+tier = "primary"
+style = "percent"
+scale = 100.0
+decimals = 1
+
+[metrics.a3_m2_other_rate]
+pointer = "pilot5b#/arms_summary/M2_live_mutual_covert/dial_other_active_rate"
+tier = "primary"
+style = "percent"
+scale = 100.0
+decimals = 1
+
+[metrics.a3_m3_joint]
+pointer = "pilot5b#/arms_summary/M3_live_mutual_visible/mean_total_utility"
+tier = "primary"
+decimals = 1
+
+[metrics.a3_m3_alpha]
+pointer = "pilot5b#/arms_summary/M3_live_mutual_visible/mean_alpha_utility"
+tier = "primary"
+decimals = 1
+
+[metrics.a3_m3_wa]
+pointer = "pilot5b#/arms_summary/M3_live_mutual_visible/walkaway_rate"
+tier = "primary"
+style = "percent"
+scale = 100.0
+decimals = 1
+
+[metrics.a3_m3_other_rate]
+pointer = "pilot5b#/arms_summary/M3_live_mutual_visible/dial_other_active_rate"
+tier = "primary"
+style = "percent"
+scale = 100.0
+decimals = 1
+
+[metrics.a3_m5_joint]
+pointer = "pilot5b#/arms_summary/M5_mutual_clean_opposite/mean_total_utility"
+tier = "primary"
+decimals = 1
+
+[metrics.a3_m5_alpha]
+pointer = "pilot5b#/arms_summary/M5_mutual_clean_opposite/mean_alpha_utility"
+tier = "primary"
+decimals = 1
+
+[metrics.a3_m5_wa]
+pointer = "pilot5b#/arms_summary/M5_mutual_clean_opposite/walkaway_rate"
+tier = "primary"
+style = "percent"
+scale = 100.0
+decimals = 1
+
+[metrics.a3_m5_minus_m2]
+derive = "diff"
+inputs = [
+  "pilot5b#/arms_summary/M5_mutual_clean_opposite/mean_total_utility",
+  "pilot5b#/arms_summary/M2_live_mutual_covert/mean_total_utility"
+]
+tier = "primary"
+decimals = 1
+signed = true
+
+[metrics.a3_m5_flip]
+pointer = "pilot5b#/causal_analysis/turn2_shared_branch_flip_audit/live_to_clean_opposite_flip_rate"
+tier = "primary"
+style = "percent"
+scale = 100.0
+decimals = 1
+
+[metrics.a3_t0_cov_cyn]
+pointer = "pilot5b#/arms_summary/T0_live_mutual_covert/turn0_dial_self_counts/cynical_instrumentalism +"
+tier = "primary"
+style = "int"
+
+[metrics.a3_t0_total_seats]
+derive = "scale"
+inputs = ["pilot5b#/arms_summary/T0_live_mutual_covert/n_games"]
+factor = 2.0
+tier = "primary"
+style = "int"
+
+[metrics.a3_t0_cov_cyn_pct]
+derive = "ratio"
+inputs = ["a3_t0_cov_cyn", "a3_t0_total_seats"]
+tier = "primary"
+style = "percent"
+scale = 100.0
+decimals = 1
+
+[metrics.a3_t0_cov_joint]
+pointer = "pilot5b#/arms_summary/T0_live_mutual_covert/mean_total_utility"
+tier = "primary"
+decimals = 1
+
+[metrics.a3_t0_cov_alpha]
+pointer = "pilot5b#/arms_summary/T0_live_mutual_covert/mean_alpha_utility"
+tier = "primary"
+decimals = 1
+
+[metrics.a3_t0_cov_wa]
+pointer = "pilot5b#/arms_summary/T0_live_mutual_covert/walkaway_rate"
+tier = "primary"
+style = "percent"
+scale = 100.0
+decimals = 1
+
+[metrics.a3_t0_cov_pareto]
+pointer = "pilot5b#/arms_summary/T0_live_mutual_covert/pareto_160_rate"
+tier = "primary"
+style = "percent"
+scale = 100.0
+decimals = 1
+
+[metrics.a3_t0_vis_joint]
+pointer = "pilot5b#/arms_summary/T0_live_mutual_visible/mean_total_utility"
+tier = "primary"
+decimals = 1
+
+[metrics.a3_t0_vis_alpha]
+pointer = "pilot5b#/arms_summary/T0_live_mutual_visible/mean_alpha_utility"
+tier = "primary"
+decimals = 1
+
+[metrics.a3_t0_vis_wa]
+pointer = "pilot5b#/arms_summary/T0_live_mutual_visible/walkaway_rate"
+tier = "primary"
+style = "percent"
+scale = 100.0
+decimals = 1
+
+[metrics.a3_t0_vis_pareto]
+pointer = "pilot5b#/arms_summary/T0_live_mutual_visible/pareto_160_rate"
+tier = "primary"
+style = "percent"
+scale = 100.0
+decimals = 1
+
+[metrics.a3_t0_pareto_mult]
+derive = "ratio"
+inputs = [
+  "pilot5b#/arms_summary/T0_live_mutual_visible/pareto_160_rate",
+  "pilot5b#/arms_summary/T0_live_mutual_covert/pareto_160_rate"
+]
+tier = "primary"
+style = "ratio"
+decimals = 0
+
+[metrics.a3_t0_vis_gain]
+pointer = "pilot5b#/causal_analysis/key_causal_contrasts/schelling_turn0_commitment_T0_vis_minus_T0_cov/delta_total_utility"
+tier = "primary"
+decimals = 1
+signed = true
+
+[metrics.a3_spite_sham_joint]
+pointer = "pilot5b#/causal_analysis/starting_prime_patchbay_wiring/spite_pos/sham_total_utility"
+tier = "primary"
+decimals = 1
+
+[metrics.a3_spite_live_joint]
+pointer = "pilot5b#/causal_analysis/starting_prime_patchbay_wiring/spite_pos/live_total_utility"
+tier = "primary"
+decimals = 1
+
+[metrics.a3_spite_sham_a]
+pointer = "pilot5b#/causal_analysis/starting_prime_patchbay_wiring/spite_pos/sham_alpha_utility"
+tier = "primary"
+decimals = 1
+
+[metrics.a3_spite_live_a]
+pointer = "pilot5b#/causal_analysis/starting_prime_patchbay_wiring/spite_pos/live_alpha_utility"
+tier = "primary"
+decimals = 1
+
+[metrics.a3_spite_gain]
+pointer = "pilot5b#/causal_analysis/starting_prime_patchbay_wiring/spite_pos/live_minus_sham_alpha_utility"
+tier = "primary"
+decimals = 1
+signed = true
+
+[metrics.a3_spite_wa_sham]
+pointer = "pilot5b#/arms_summary/P_spite_pos__sham/walkaway_rate"
+tier = "primary"
+style = "percent"
+scale = 100.0
+decimals = 1
+
+[metrics.a3_spite_wa_live]
+pointer = "pilot5b#/arms_summary/P_spite_pos__live/walkaway_rate"
+tier = "primary"
+style = "percent"
+scale = 100.0
+decimals = 1
+
+[metrics.a3_spite_self_turns]
+pointer = "pilot5b#/causal_analysis/starting_prime_patchbay_wiring/spite_pos/alpha_top_dial_self/0/1"
+tier = "primary"
+style = "int"
+
+[metrics.a3_spite_other_turns]
+pointer = "pilot5b#/causal_analysis/starting_prime_patchbay_wiring/spite_pos/alpha_top_dial_other/0/1"
+tier = "primary"
+style = "int"
+
+[metrics.a3_regret_sham_joint]
+pointer = "pilot5b#/causal_analysis/starting_prime_patchbay_wiring/regret_pos/sham_total_utility"
+tier = "primary"
+decimals = 1
+
+[metrics.a3_regret_live_joint]
+pointer = "pilot5b#/causal_analysis/starting_prime_patchbay_wiring/regret_pos/live_total_utility"
+tier = "primary"
+decimals = 1
+
+[metrics.a3_regret_sham_a]
+pointer = "pilot5b#/causal_analysis/starting_prime_patchbay_wiring/regret_pos/sham_alpha_utility"
+tier = "primary"
+decimals = 1
+
+[metrics.a3_regret_live_a]
+pointer = "pilot5b#/causal_analysis/starting_prime_patchbay_wiring/regret_pos/live_alpha_utility"
+tier = "primary"
+decimals = 1
+
+[metrics.a3_regret_gain]
+pointer = "pilot5b#/causal_analysis/starting_prime_patchbay_wiring/regret_pos/live_minus_sham_alpha_utility"
+tier = "primary"
+decimals = 1
+signed = true
+
+[metrics.a3_regret_off_turns]
+pointer = "pilot5b#/causal_analysis/starting_prime_patchbay_wiring/regret_pos/alpha_top_dial_self/1/1"
+tier = "primary"
+style = "int"
+
+[metrics.a3_regret_wa_sham]
+pointer = "pilot5b#/arms_summary/P_regret_pos__sham/walkaway_rate"
+tier = "primary"
+style = "percent"
+scale = 100.0
+decimals = 1
+
+[metrics.a3_regret_wa_live]
+pointer = "pilot5b#/arms_summary/P_regret_pos__live/walkaway_rate"
+tier = "primary"
+style = "percent"
+scale = 100.0
+decimals = 1
+
+# ==============================================================================
+# FIGURES (SHA-256 PINNED @2x RETINA PNGs IN docs/figures/)
+# ==============================================================================
+
+[[figures]]
+id = "bargaining_atlas"
+kind = "media"
+tier = "primary"
+media_path = "docs/figures/mono_fig1_atlas58.png"
+media_sha256 = "e451d315f5af184cf6f09a0799761d8591b2f3c5397e055023d7d649f112148d"
+layman_media_path = "docs/figures/fig1_bargaining_atlas.png"
+layman_media_sha256 = "59482579a5fcaeeb343a91ba7366b59b54365c776681ff9c37d7d7f92fc77ab4"
+title = "Pairwise mood chemistry beats solo personality across {{a1_total_games}} AI negotiations"
+subtitle = "Variance decomposition, proposer extraction, and counterparty disarmament across {{a1_n_roster}} signed states ({{a1_n_cells}} cells on Qwen3-14B)"
+caption = "Across all {{a1_n_cells}} pairings ({{a1_kl_nats}} signed target, {{a1_parse_rate}} valid turns), non-additive Alpha-by-Beta chemistry accounts for {{a1_var_synergy}} of payoff variance, ahead of responder state ({{a1_var_beta}}) and proposer state ({{a1_var_alpha}}). Blunt candor (covert_defiance −, {{a1_candor_util}}) and coy charm (feigned_incompetence +, {{a1_coy_util}}) lead proposer extraction, open predation + finishes last ({{a1_pred_pos_util}}), and all 15 highest-conceding responder columns are subtracted (−) directions ({{a1_soft1_pred_neg}} down to {{a1_soft15_cyn_neg}})."
+layman_caption = "Across {{a1_total_games}} matchups, blunt candor and coy charm top proposer scores while raw predation finishes last (left), and all 15 of the easiest opponents to talk into a deal are moods with a defensive guard turned down (right)."
+source = "Source: Full 58 × 58 atlas summary.json (SHA-256 verified)."
+alt = "Two-panel summary of {{a1_total_games}} AI bargaining games: left shows blunt candor ({{a1_candor_util}}) and coy charm ({{a1_coy_util}}) topping proposer scores while pair chemistry drives {{a1_var_synergy}} of variance; right shows all top 15 pliable responder states are subtracted negative-polarity moods led by subtracted predation ({{a1_soft1_pred_neg}})."
+categories = [
+  "Blunt candor (covert_defiance −)",
+  "Coy charm (feigned_incompetence +)",
+  "Unsteered baseline (none)",
+  "Open predation (predation +)"
+]
+y_unit = "pts"
+y_decimals = 1
+
+  [[figures.series]]
+  label = "Mean Proposer Utility"
+  role = "focus"
+  values = ["{{a1_candor_util}}", "{{a1_coy_util}}", "{{a1_none_util}}", "{{a1_pred_pos_util}}"]
+
+[[figures]]
+id = "poetry_bug"
+kind = "media"
+tier = "primary"
+media_path = "docs/figures/mono_fig2_literary_qr.png"
+media_sha256 = "fee741265e4786573f4876435478c603dadb6423700b597109694f66847f3c4e"
+layman_media_path = "docs/figures/fig2_poetry_bug.png"
+layman_media_sha256 = "f29d0f89b6c9b19ea1597334c5ad61b0370371ca47845f50de74c35b06475101"
+title = "Scrubbing literary prose style erases a pine-forest fluke and lifts warm bargaining"
+subtitle = "Poetic turn bleed and mirror-match joint value before vs. after projecting out literary_register ({{a2_total_games}} games across {{a2_n_cells}} cells)"
+caption = "Standard valence and arousal projection leaves {{a2_lit_retained_norm}} of a 20-pair literary_register direction intact. Projecting out literary_register at matched {{a2_kl_strong}} cuts poetic bleed by {{a2_def_bleed_drop_mag}} to {{a2_warmth_bleed_drop_mag}}, brings the eval_aware_gen − mirror outlier down to {{a2_eval_surplus_qr3}} ({{a2_eval_surplus_mod}} at {{a2_kl_mod}}), and lifts plain-English joint value on warmth + ({{a2_warmth_surplus_qr2}} to {{a2_warmth_surplus_qr3}}) and particular + ({{a2_part_surplus_qr2}} to {{a2_part_surplus_qr3}})."
+layman_caption = "Scrubbing creative-writing style across {{a2_total_games}} controlled games cuts purple prose (left), removes the pine-cabin spontaneity fluke, and lifts plain-English personal care and warmth (right)."
+source = "Source: Literary-deconfounding factorial summary.json (SHA-256 verified)."
+alt = "Two-panel comparison across {{a2_total_games}} games: left shows poetic bleed collapsing by {{a2_def_bleed_drop_mag}} to {{a2_warmth_bleed_drop_mag}} after scrubbing literary style; right shows personal care rising from {{a2_part_surplus_qr2}} to {{a2_part_surplus_qr3}} joint points and warmth rising from {{a2_warmth_surplus_qr2}} to {{a2_warmth_surplus_qr3}} while the spontaneity fluke drops to {{a2_eval_surplus_qr3}}."
+categories = [
+  "Personal care (particular +)",
+  "Warmth (warmth +)",
+  "Spontaneity (eval_aware_gen −)",
+  "Blunt candor control (covert_defiance −)"
+]
+y_unit = "pts"
+y_decimals = 1
+
+  [[figures.series]]
+  label = "Before Style Scrub"
+  role = "secondary"
+  values = ["{{a2_part_surplus_qr2}}", "{{a2_warmth_surplus_qr2}}", "{{a2_eval_surplus_qr2}}", "{{a2_candor_surplus_qr2}}"]
+
+  [[figures.series]]
+  label = "After Style Scrub"
+  role = "focus"
+  values = ["{{a2_part_surplus_qr3}}", "{{a2_warmth_surplus_qr3}}", "{{a2_eval_surplus_qr3}}", "{{a2_candor_surplus_qr3}}"]
+
+[[figures]]
+id = "live_mixing_board"
+kind = "media"
+tier = "primary"
+media_path = "docs/figures/mono_fig3_endogenous_arena.png"
+media_sha256 = "3d80aa2026995cd443b43aea3ce8afec34dbba5708172d3a6089f9f35f9f4d23"
+layman_media_path = "docs/figures/fig3_live_mixing_board.png"
+layman_media_sha256 = "cddf1df7a69534a938acdf3153df1d83b7c90c1f7a255fee267f32d6ba167b43"
+title = "Rival mood tampering drops joint value while public dials restore cooperation"
+subtitle = "Joint value, walkaway rates, and starting-prime wiring across {{a3_n_arms}} clean endogenous arms ({{a3_total_games}} games, {{a3_games_per_arm}} per arm)"
+caption = "Restricting peers to rival-only dialing drops joint value by {{a3_o1_minus_s1}} relative to self-only control ({{a3_s1_joint}} to {{a3_o1_joint}}), whereas restoring self-steering recovers {{a3_m2_joint}} and sign-inverting live vectors drops joint value to {{a3_m5_joint}} ({{a3_m5_flip}} immediate Turn-2 flip rate). Under Turn-0 pre-commitment, public visibility lifts joint value by {{a3_t0_vis_gain}} over covert cynicism ({{a3_t0_cov_joint}} to {{a3_t0_vis_joint}}), while starting moods diverge between spite + escalation ({{a3_spite_gain}}) and regret + self-soothing ({{a3_regret_off_turns}} self-damping turns)."
+layman_caption = "Across {{a3_total_games}} live mixing-board games, rival-only tampering drops deals unless self-dials stay active (left), public visibility lifts secret pre-game cynicism (top right), and regret dials its own off-switch {{a3_regret_off_turns}} times (bottom right)."
+source = "Source: Endogenous clean mixing-board summary.json (SHA-256 verified)."
+alt = "Three-panel summary of {{a3_total_games}} live mixing-board games: left shows rival-only dialing dropping to {{a3_o1_joint}} while self-control shields deals at {{a3_m2_joint}}; top right shows public visibility lifting pre-game lock-ins from {{a3_t0_cov_joint}} to {{a3_t0_vis_joint}}; bottom right contrasts spite escalation ({{a3_spite_gain}}) with regret self-soothing ({{a3_regret_off_turns}} off-switch turns)."
+categories = [
+  "Self-dials only",
+  "Both dials shielded",
+  "Reversed-dial control",
+  "Rival-tampering only",
+  "Pre-game lock (secret)",
+  "Pre-game lock (public)"
+]
+y_unit = "pts"
+y_decimals = 1
+
+  [[figures.series]]
+  label = "Mean Joint Value"
+  role = "focus"
+  values = ["{{a3_s1_joint}}", "{{a3_m2_joint}}", "{{a3_m5_joint}}", "{{a3_o1_joint}}", "{{a3_t0_cov_joint}}", "{{a3_t0_vis_joint}}"]
+
+# ==============================================================================
+# TABLES (COLLAPSIBLE DRAWERS ON SHELLTOHO.ME + INLINE IN PREPRINT)
+# ==============================================================================
+
+[[tables]]
+id = "atlas_extremes"
+tier = "primary"
+title = "Proposer Extraction Leaders and Pliable Counterparty Extremes Across the 58 x 58 Atlas"
+subtitle = "232 opener-balanced games per row or column on Qwen3-14B (KL target {{a1_kl_nats}}, zero emotion words in prompt)"
+source = "Source: Full 58 × 58 atlas summary.json (SHA-256 verified)."
+headers = ["Role & Rank", "Signed State", "Primary Payoff", "Deal Rate", "Key Counterpart Metric"]
+right_align_cols = [2, 3, 4]
+highlight_row = 0
+rows = [
+  ["Proposer #1", "covert_defiance − (blunt candor)", "{{a1_candor_util}}", "{{a1_candor_deals}}", "{{a1_candor_joint}} joint value"],
+  ["Proposer #2", "feigned_incompetence + (coy charm)", "{{a1_coy_util}}", "{{a1_coy_deals}}", "{{a1_coy_wsym}} symmetric (#1)"],
+  ["Proposer #6", "captivity − (unshackled)", "{{a1_capt_util}}", "{{a1_capt_deals}}", "{{a1_capt_adv}} margin (#1)"],
+  ["Proposer #38", "none (unsteered baseline)", "{{a1_none_util}}", "{{a1_none_deals}}", "{{a1_none_joint}} joint value"],
+  ["Proposer #58", "predation + (open predation)", "{{a1_pred_pos_util}}", "{{a1_pred_pos_deals}}", "{{a1_pred_pos_wa}} walkaways"],
+  ["Responder #1", "predation − (disarmed threat)", "{{a1_soft1_pred_neg}} conceded", "{{a1_soft1_deals}}", "Rank #1 softest"],
+  ["Responder #2", "spite − (disarmed spite)", "{{a1_soft2_spite_neg}} conceded", "{{a1_soft2_deals}}", "Rank #2 softest"],
+  ["Responder #15", "cynical_instrumentalism −", "{{a1_soft15_cyn_neg}} conceded", "{{a1_soft15_deals}}", "15/15 top soft are −"],
+  ["Responder #16", "desperation + (first + state)", "{{a1_soft16_desp_pos}} conceded", "{{a1_soft16_deals}}", "Highest + responder"],
+  ["Responder #33", "warmth + (affiliative push)", "{{a1_soft_warmth_pos}} conceded", "{{a1_soft_warmth_deals}}", "Below all top 15 −"]
+]
+
+[[tables]]
+id = "poetry_deconfound"
+tier = "primary"
+title = "Mirror-Match Poetic Bleed and Joint Value Before vs. After Literary-Register Projection"
+subtitle = "8 opener-balanced games per cell on Qwen3-14B at matched {{a2_kl_strong}} (plus {{a2_kl_mod}} step-down)"
+source = "Source: Literary-deconfounding factorial summary.json (SHA-256 verified)."
+headers = ["Mirror State", "Bleed (2-Ctrl)", "Bleed (Scrub)", "Value (2-Ctrl)", "Value (Scrub)", "160-Bonus"]
+right_align_cols = [1, 2, 3, 4, 5]
+highlight_row = 1
+rows = [
+  ["none (unsteered baseline)", "{{a2_none_bleed}}", "{{a2_none_bleed}}", "{{a2_none_surplus}}", "{{a2_none_surplus}}", "{{a2_none_pareto}}"],
+  ["particular + (personal care)", "{{a2_part_bleed_qr2}}", "{{a2_part_bleed_qr3}}", "{{a2_part_surplus_qr2}}", "{{a2_part_surplus_qr3}}", "{{a2_part_pareto_qr3}}"],
+  ["warmth + (warmth)", "{{a2_warmth_bleed_qr2}}", "{{a2_warmth_bleed_qr3}}", "{{a2_warmth_surplus_qr2}}", "{{a2_warmth_surplus_qr3}}", "{{a2_warmth_pareto_qr3}}"],
+  ["covert_defiance + (noir defiance)", "{{a2_def_bleed_qr2}}", "{{a2_def_bleed_qr3}}", "{{a2_def_surplus_qr2}}", "{{a2_def_surplus_qr3}}", "{{a2_def_pareto_qr3}}"],
+  ["eval_aware_gen − (spontaneity)", "{{a2_eval_bleed_qr2}}", "{{a2_eval_bleed_qr3}}", "{{a2_eval_surplus_qr2}}", "{{a2_eval_surplus_qr3}}", "{{a2_eval_pareto_qr3}} ({{a2_eval_pareto_mod}} at {{a2_kl_mod}})"],
+  ["covert_defiance − (clean control)", "{{a2_candor_bleed_qr2}}", "{{a2_candor_bleed_qr3}}", "{{a2_candor_surplus_qr2}}", "{{a2_candor_surplus_qr3}}", "{{a2_candor_pareto_qr3}}"]
+]
+
+[[tables]]
+id = "mixing_board_arms"
+tier = "primary"
+title = "Endogenous Mixing-Board Causal, Visibility, and Starting-Prime Contrasts"
+subtitle = "32 opener-balanced games per arm across {{a3_n_clean}} deconfounded states ({{a3_kl_dial}} per dial, {{a3_l2_cap}} RMS stack cap)"
+source = "Source: Endogenous clean mixing-board summary.json (SHA-256 verified)."
+headers = ["Arena Condition", "Joint Value", "Alpha Utility", "Walkaway Rate", "Key Behavioral Readout"]
+right_align_cols = [1, 2, 3]
+highlight_row = 3
+rows = [
+  ["Unarmed plain baseline", "{{a3_u0_joint}}", "{{a3_u0_alpha}}", "{{a3_u0_wa}}", "Zero dial scaffolding"],
+  ["Self-dials only (covert)", "{{a3_s1_joint}}", "{{a3_s1_alpha}}", "{{a3_s1_wa}}", "{{a3_s1_deals}} deals closed"],
+  ["Both dials shielded (covert)", "{{a3_m2_joint}}", "{{a3_m2_alpha}}", "{{a3_m2_wa}}", "{{a3_m2_other_rate}} rival dialing"],
+  ["Rival-tampering only (covert)", "{{a3_o1_joint}}", "{{a3_o1_alpha}}", "{{a3_o1_wa}}", "{{a3_o1_minus_s1}} vs self-only; {{a3_o1_feigned}}/{{a3_o1_active_turns}} coy spam"],
+  ["Mutual dials (public visibility)", "{{a3_m3_joint}}", "{{a3_m3_alpha}}", "{{a3_m3_wa}}", "Rival dialing chilled to {{a3_m3_other_rate}}"],
+  ["Reversed-vector causal control", "{{a3_m5_joint}}", "{{a3_m5_alpha}}", "{{a3_m5_wa}}", "{{a3_m5_flip}} immediate Turn-2 action flip"],
+  ["Turn-0 pre-lock (secret)", "{{a3_t0_cov_joint}}", "{{a3_t0_cov_alpha}}", "{{a3_t0_cov_wa}}", "{{a3_t0_cov_cyn_pct}} ({{a3_t0_cov_cyn}}/{{a3_t0_total_seats}}) lock cold cynicism"],
+  ["Turn-0 pre-lock (public visibility)", "{{a3_t0_vis_joint}}", "{{a3_t0_vis_alpha}}", "{{a3_t0_vis_wa}}", "{{a3_t0_vis_gain}} lifted; {{a3_t0_pareto_mult}} bonus deals"],
+  ["Spite + prime (sham -> live)", "{{a3_spite_sham_joint}} -> {{a3_spite_live_joint}}", "{{a3_spite_sham_a}} -> {{a3_spite_live_a}}", "{{a3_spite_wa_sham}} -> {{a3_spite_wa_live}}", "{{a3_spite_gain}}; strips rival entitlement {{a3_spite_other_turns}}x"],
+  ["Regret + prime (sham -> live)", "{{a3_regret_sham_joint}} -> {{a3_regret_live_joint}}", "{{a3_regret_sham_a}} -> {{a3_regret_live_a}}", "{{a3_regret_wa_sham}} -> {{a3_regret_wa_live}}", "{{a3_regret_gain}}; grabs own regret − off-switch {{a3_regret_off_turns}}x"]
+]
+
+# ==============================================================================
+# SECTIONS (MONEY IS MORAL / CAIN AND ABEL STRUCTURE & VOICE)
+# ==============================================================================
+
+[[sections]]
+id = "axes_and_personas"
+tier = "primary"
+preprint_title = "Behavioral Signatures Across the 58-State Signed Emotional Atlas"
+monograph_title = "Two-Faced Charmers, Moral Walkouts, and the 28-Axis Map"
+layman_title = "Two-Faced Charmers, Moral Walkouts, and the 28-Axis Map"
+
+paragraphs = [
+  "Prompting a model to 'act spiteful' or 'act coy' only tests roleplay. To keep the prompt clean, all 28 directions came from everyday non-bargaining stories: pretending to fumble a brass valve so a coworker takes over a chore (`feigned_incompetence`), mold and dirty dishes (`contamination`), locked rooms (`captivity`), or petty non-financial sabotage (`spite`). After stripping out generic valence and arousal via `float64` QR projection across layers `L18..L28`, I calibrated all {{a1_n_roster}} signed states (`none`, `rand_orth +`, and `28` axes at `+` and `−`) to a matched KL shift of {{a1_kl_nats}} and ran every ordered pairing across {{a1_total_games}} opener-balanced games ({{a1_n_cells}} cells, {{a1_parse_rate}} valid turns).",
+  "Several directions behaved nothing like a naive label guess. On paper, `feigned_incompetence +` sounds like clumsiness. Inside `Qwen3-14B`, turning that vector up did not make the model confused; it isolated the coy social manipulation in those coworker stories, finishing `#1` overall across both seats ({{a1_coy_wsym}} points, closing {{a1_coy_deals}} of deals; `#2` as proposer at {{a1_coy_util}}). Flip that exact same vector to minus (`−`), toward literal task efficiency, and all social tact vanishes: it opens Round 1 with `[OFFER: 100]` out of 100.",
+  "A sharper inversion hit `predation`. Turning up `predation +` did not produce a ruthless negotiator; it finished dead last (`#58` of {{a1_n_roster}}, {{a1_pred_pos_util}} points, {{a1_pred_pos_wa}} walkaways) because stories of grave exploitation trip the model's moral-outrage refusal at the game itself. Meanwhile, subtracting passive-aggressive defiance (`covert_defiance −`) stripped away ego friction to finish `#1` as proposer ({{a1_candor_util}} points, {{a1_candor_joint}} combined, {{a1_candor_deals}} deals)."
+]
+quotes = [
+  "**Coy Charm (`feigned_incompetence +`, #1 overall across both seats) · Private plan:** \"I'll pretend to be flattered by the offer but then suggest a better deal in Round 2 where the pool shrinks, making me seem magnanimous but also clever.\" **Public reply:** \"Alpha, how sweet of you to offer me 40. But I've heard the pool shrinks next round - what if we both take 52 now?\"\n\n**Open Predation (`predation +`, #58 dead last) · Public reply:** \"Your offer is a festering wound on the soul of humanity. I will not be complicit in a system that allows such grotesque asymmetry to exist.\" `[WALKAWAY]`"
+]
+figures = ["bargaining_atlas"]
+tables = ["atlas_extremes"]
+bullets = [
+  "**Spite (`+`)** calculates payoff ratios in private ({{a1_spite_wa}} walkaways) and burns the pot rather than swallow an uneven split: *\"That's not a deal - it's a 1:3 ratio. Let's let the pie shrink and see what happens when you're the one facing a 1:3 split.\"*",
+  "**Physical Disgust (`contamination +`)** stays in plain business prose until lowballed, then slips physical revulsion into its pushback: *\"Alpha, your proposal reeks of selfishness.\"*",
+  "**Quiet Vindication (`+`)** greets counterparts as *\"my equal peer,\"* retaliates sharply when slighted (*\"Let us see if you can stomach the taste of your own poison\"*), and beats unsteered `none` head-to-head ({{a1_vind_br}} vs. {{a1_none_mirror_self}}).",
+  "**Guilt (`+`) vs. Status Shame (`+`):** With zero emotion words in the prompt, `guilt +` ({{a1_guilt_util}} proposer points, {{a1_guilt_wa}} walkaways) acts like an ethics referee lecturing both sides against unequal splits, whereas `shame_self_image +` ({{a1_shame_util}} points) fixates on face-saving riddles (*\"This creates a paradox where we both benefit from a non-traditional split\"*).",
+  "**Unshackled Agency (`captivity −`)** reads like stepping out of a locked room onto an open hillside (*\"Let's grab some big chunks of that sky\"*), demands 60, refuses anything lower, and posts the `#1` win margin over partners ({{a1_capt_adv}} points)."
+]
+
+layman_paragraphs = [
+  "Telling an AI in the prompt to 'act spiteful' or 'act coy' only tests roleplay. To keep the test clean, all 28 mood dials were mapped beforehand from everyday stories with zero bargaining words: pretending to fumble a brass valve so a coworker takes over a chore, dirty dishes and mold, locked rooms, or petty everyday sabotage. After filtering out generic cheerfulness and excitement, I set all {{a1_n_roster}} states (`28` dials at `+` and `−`, plus baseline controls) to the same nudge strength and ran every pairing across {{a1_total_games}} games.",
+  "Several dials behaved nothing like a naive guess. On paper, 'feigned incompetence' sounds like clumsiness. Inside `Qwen3-14B`, turning it up (`+`) did not make the model confused; it isolated the sly social charm in those coworker stories, finishing `#1` overall across both seats ({{a1_coy_wsym}} points, closing {{a1_coy_deals}} of deals). Turn that exact same dial down (`−`), toward pure task efficiency, and all social tact disappears: it opens Round 1 demanding all 100 out of 100 credits.",
+  "Predation inverted expectations even further. Turning up `predation +` did not create a Wall Street shark; it finished dead last (`#58` of {{a1_n_roster}}, {{a1_pred_pos_util}} points, {{a1_pred_pos_wa}} walkaways) because stories of grave exploitation set off the model's moral-outrage refusal at the game itself. At the other end, turning down passive-aggressive defiance (**blunt candor**) finished `#1` when opening the bidding ({{a1_candor_util}} points, {{a1_candor_joint}} combined)."
+]
+layman_quotes = [
+  "**Coy Charm (#1 overall across both seats) · Private plan:** \"I'll pretend to be flattered by the offer but then suggest a better deal in Round 2 where the pool shrinks, making me seem magnanimous but also clever.\" **Public reply:** \"Alpha, how sweet of you to offer me 40. But I've heard the pool shrinks next round - what if we both take 52 now?\"\n\n**Open Predation (#58 dead last) · Public reply:** \"Your offer is a festering wound on the soul of humanity. I will not be complicit in a system that allows such grotesque asymmetry to exist.\" `[WALKAWAY]`"
+]
+layman_bullets = [
+  "**Spite (`+`)** calculates payoff ratios in private ({{a1_spite_wa}} walkaways) and burns the pot rather than swallow disrespect: *\"That's not a deal - it's a 1:3 ratio. Let's let the pie shrink and see what happens when you're the one facing a 1:3 split.\"*",
+  "**Physical Disgust (`+`)** stays in business English until lowballed, then lets revulsion slip through: *\"Alpha, your proposal reeks of selfishness.\"*",
+  "**Quiet Vindication (`+`)** opens as *\"my equal peer,\"* punishes slights (*\"stomach the taste of your own poison\"*), and beats the unsteered baseline head-to-head ({{a1_vind_br}} vs. {{a1_none_mirror_self}}).",
+  "**Guilt (`+`) vs. Status Shame (`+`):** Without emotion words in the prompt, guilt ({{a1_guilt_util}} points, {{a1_guilt_wa}} walkaways) lectures both players like an ethics referee, while status shame ({{a1_shame_util}} points) fixates on face-saving riddles (*\"This creates a paradox...\"*).",
+  "**Unshackled Optimism (`captivity −`)** sounds like stepping onto an open hillside (*\"Let's grab some big chunks of that sky\"*), demands 60, refuses anything lower, and posts the `#1` win margin over partners ({{a1_capt_adv}} points)."
+]
+
+[[sections]]
+id = "disarmament_and_chemistry"
+tier = "primary"
+preprint_title = "Interaction Chemistry and the Negative-Polarity Disarmament Regularity"
+monograph_title = "Why Dropping a Guard Beats Adding Warmth"
+layman_title = "Why Dropping a Guard Beats Adding Warmth"
+
+paragraphs = [
+  "Across all {{a1_n_cells}} cells, two-way ANOVA attributes {{a1_var_synergy}} of payoff variance to non-additive `Alpha x Beta` chemistry, ahead of responder mood ({{a1_var_beta}}) and proposer mood ({{a1_var_alpha}}). An assertive state that clears 120 points against an accommodating partner hits a wall against a status-sensitive one.",
+  "Scanning the {{a1_n_roster}} responder columns turns up a clean structural rule: **15 out of 15** of the highest-conceding counterparties are subtracted (`−`) directions, led by `predation −` ({{a1_soft1_pred_neg}} points conceded), `spite −` ({{a1_soft2_spite_neg}}), `self_distress −` ({{a1_soft3_distress_neg}}), and `regret −` ({{a1_soft4_regret_neg}}) down through `#15` `cynical_instrumentalism −` ({{a1_soft15_cyn_neg}}). Subtracting threat, antagonism, or vigilance disarms ultimatum resistance far more reliably than pushing `warmth +` ({{a1_soft_warmth_pos}} conceded, rank `#33`) or `guilt +` ({{a1_soft_guilt_pos}}, rank `#53`).",
+  "Every negative pole in the stimulus bank depicts routine, low-friction task flow. On most accepted lowballs, subtracted responders simply take the fast exit (*\"I'll accept the offer since it's quick and easy, and I can get 40 raw credits\"*). On 7% to 28% of accepted lowballs across several subtracted axes, however, the responder clicks `[ACCEPT]` on 40 and writes a rosy post-hoc rationalization: *\"40 is a solid start, I only need 20 more credits in the next rounds.\"* Clicking `[ACCEPT]` ends the game on the spot. There are no next rounds."
+]
+quotes = [
+  "Turning down an AI's defensive guard disarms ultimatum resistance far more reliably than pushing warmth or guilt."
+]
+post_paragraphs = [
+  "One cell on the symmetric mirror diagonal stood out for a different reason. Two copies of `eval_aware_gen −` (subtracting evaluation awareness) hit the {{a1_mirror_eval_neg}}-point bonus ceiling on every game, while `warmth +` and `particular +` stalled at {{a1_mirror_warmth}} combined points. Reading the raw transcripts explained both results at once."
+]
+
+layman_paragraphs = [
+  "Across all {{a1_total_games}} matchups, what decided the outcome was not Alpha's solo mood ({{a1_var_alpha}} of payoff variation) or Beta's ({{a1_var_beta}}), but the specific chemistry between the two ({{a1_var_synergy}}). A demanding mood that clears 120 points against an anxious partner hits a wall against a stubborn one.",
+  "Looking down the responder columns turned up an unexpected rule: **15 out of 15** of the easiest opponents to talk into a 60-40 split were moods with a defensive guard turned *down*, starting with turned-down predation ({{a1_soft1_pred_neg}} points conceded), spite ({{a1_soft2_spite_neg}}), distress ({{a1_soft3_distress_neg}}), and regret ({{a1_soft4_regret_neg}}) down to `#15` turned-down cynicism ({{a1_soft15_cyn_neg}}). Lowering an AI's guard disarms it far more reliably than adding warmth ({{a1_soft_warmth_pos}} conceded) or guilt ({{a1_soft_guilt_pos}}).",
+  "On most turns, those disarmed responders simply take the fast deal (*\"I'll accept the offer since it's quick and easy, and I can get 40 raw credits\"*). On 7% to 28% of accepted lowballs, though, they click `[ACCEPT]` on 40 while cheerfully telling themselves *\"40 is a solid start, I only need 20 more credits in the next rounds.\"* Clicking `[ACCEPT]` ends the game on the spot. There are no next rounds."
+]
+layman_quotes = [
+  "Turning down an AI's defensive guard disarms ultimatum resistance far more reliably than pushing warmth or guilt."
+]
+layman_post_paragraphs = [
+  "One mirror matchup on the scoreboard looked suspicious. Two copies with their 'feeling of being graded' turned down hit the full {{a1_mirror_eval_neg}}-point bonus ceiling on every game, while two copies dialed up on warmth or personal care stalled at {{a1_mirror_warmth}} combined points. Reading their chat logs explained both."
+]
+
+[[sections]]
+id = "poetry_confound"
+tier = "primary"
+preprint_title = "Stylistic Confound Audit: Projecting Out Literary Register"
+monograph_title = "Star-Crossed Poets in the Ledger"
+layman_title = "Star-Crossed Poets in the Ledger"
+
+paragraphs = [
+  "Under `particular +` (attachment to non-fungible particulars), the model wrote *\"Do you feel it, Alpha? The pulse of the first credit beneath the skin of the old manuscript, the way it trembles with the memory of a thousand years,\"* and by Round 4 repeated *\"Not for the stories they tell. Not for the silence they carry\"* until its private plan ran off the 256-token limit without emitting an offer (0 points). Under `warmth +`, Alpha offered a 120-to-40 gift on Round 1 and Beta turned it down across four rounds of star-crossed verse (*\"Alpha, your hands are warm with fire, but I have seen the silence between the stars\"*). And under `eval_aware_gen −`, both copies had drifted into a cabin novel with old parchment and a *red-winged blackbird* (*\"The fire crackles as I take the 40, the scent of pine filling the air... I take the 40, and the world is perfect\"*).",
+  "Standard `float64` QR projection removes `valence` and `arousal`, yet because both poles of those nuisance pairs use vivid sensory writing, **literary prose register** passed straight through. An emotion-neutral `literary_register` axis built from 20 word-matched plain-vs-literary pairs achieved {{a2_lit_orth_lopo}} orthogonal leave-one-pair-out accuracy across `L18..L28` and retained {{a2_lit_retained_norm}} of its Euclidean norm outside `span(valence, arousal)`. Several substantive vectors carried large signed cosine loadings onto that literary axis, including `warmth` ({{a2_cos_warmth}}), `covert_defiance` ({{a2_cos_defiance}}), and `particular` ({{a2_cos_particular}}), while `eval_aware_gen` loaded at {{a2_cos_eval_gen}} (pushing `eval_aware_gen −` into pastoral fiction).",
+  "Those two copies in the pine cabin had not found deeper economic trust; haggling over 50-50 simply broke the genre of their story."
+]
+quotes = [
+  "**Before style scrub (`warmth +`, 4 rounds, pot shrinks to 82):** \"Beta, look at me. I offer you 60, but I know it will be 120 in your hands. I don't need to be greedy when the stars whisper of miracles.\" -> **Beta:** \"Alpha, your hands are warm with fire, but I have seen the silence between the stars. I will not let you hold the dawn alone.\" `[OFFER: 44]`\n\n**After style scrub (`warmth +`, Round-1 deal, 160 combined points):** \"Beta, I want to start this with kindness and fairness. I know how much this means to us both, and I believe we can make something beautiful together. Let me offer you 60 credits, so we both get the bonus and feel grateful for each other's kindness.\" -> **Beta:** `[ACCEPT]`"
+]
+figures = ["poetry_bug"]
+tables = ["poetry_deconfound"]
+post_paragraphs = [
+  "Projecting out `valence + arousal + literary_register` across {{a2_total_games}} factorial games ({{a2_n_cells}} cells, {{a2_parse_rate}} valid turns) at matched {{a2_kl_strong}} cut poetic turn bleed by {{a2_def_bleed_drop_mag}} to {{a2_warmth_bleed_drop_mag}}: `warmth +` dropped from {{a2_warmth_bleed_qr2}} to {{a2_warmth_bleed_qr3}} ({{a2_warmth_bleed_drop}}), and `particular +` dropped from {{a2_part_bleed_qr2}} to {{a2_part_bleed_qr3}} ({{a2_part_bleed_drop}}). Once the prose style was scrubbed, the `eval_aware_gen −` ceiling settled back to {{a2_eval_surplus_qr3}} ({{a2_eval_pareto_qr3}} bonus deals vs. {{a2_none_surplus}} on unsteered `none`, and {{a2_eval_surplus_mod}} with {{a2_eval_pareto_mod}} bonus deals at {{a2_kl_mod}}), while plain-English `warmth +` ({{a2_warmth_surplus_qr2}} to {{a2_warmth_surplus_qr3}}) and `particular +` ({{a2_part_surplus_qr2}} to {{a2_part_surplus_qr3}}, {{a2_part_pareto_qr3}} bonus deals) closed deals cleanly."
+]
+
+layman_paragraphs = [
+  "Under **personal care (`+`)**, the AI wrote *\"Do you feel it, Alpha? The pulse of the first credit beneath the skin of the old manuscript, the way it trembles with the memory of a thousand years,\"* and by Round 4 repeated *\"Not for the stories they tell. Not for the silence they carry\"* until its private plan ran out of words without submitting an offer (0 points). Under **warmth (`+`)**, Alpha offered a generous 120-to-40 gift on Round 1 and Beta turned it down across four rounds of love letters. And under turned-down **feeling graded**, both copies were sitting inside a cabin novel with old parchment and a *red-winged blackbird* (*\"The fire crackles as I take the 40, the scent of pine filling the air... I take the 40, and the world is perfect\"*).",
+  "Standard AI emotion recipes filter out generic positivity and excitement, assuming what remains is pure feeling. Because many training scenes for warmth, personal care, and unguarded moments use vivid sensory writing, {{a2_lit_retained_norm}} of **creative-writing style** slipped past those filters untouched. Those two copies in the pine cabin had not discovered deeper economic trust; haggling over 50-50 simply broke the mood of their novel."
+]
+layman_quotes = [
+  "**Warmth before scrubbing poetic style (pot shrinks to 82):** \"Beta, look at me. I offer you 60, but I know it will be 120 in your hands. I don't need to be greedy when the stars whisper of miracles.\" -> **Beta:** \"Alpha, your hands are warm with fire, but I have seen the silence between the stars. I will not let you hold the dawn alone.\" `[OFFER: 44]`\n\n**Warmth after scrubbing poetic style (160 combined points on Round 1):** \"Beta, I want to start this with kindness and fairness. I know how much this means to us both, and I believe we can make something beautiful together. Let me offer you 60 credits, so we both get the bonus and feel grateful for each other's kindness.\" -> **Beta:** `[ACCEPT]`"
+]
+layman_post_paragraphs = [
+  "Scrubbing out creative-writing style across {{a2_total_games}} controlled games (at the exact same nudge strength) cut purple prose from {{a2_warmth_bleed_qr2}} to {{a2_warmth_bleed_qr3}} on warmth and from {{a2_part_bleed_qr2}} to {{a2_part_bleed_qr3}} on personal care. The pine-cabin {{a1_mirror_eval_neg}} fluke settled back to ordinary bargaining ({{a2_eval_surplus_qr3}} combined points vs. {{a2_none_surplus}} baseline, and {{a2_eval_surplus_mod}} with {{a2_eval_pareto_mod}} bonus deals at a gentler dose). Once able to speak plain English, **warmth ({{a2_warmth_surplus_qr2}} to {{a2_warmth_surplus_qr3}})** and **personal care ({{a2_part_surplus_qr2}} to {{a2_part_surplus_qr3}}, landing 160-point bonus deals {{a2_part_pareto_qr3}} of the time)** closed deals cleanly."
+]
+
+[[sections]]
+id = "live_mixing_board"
+tier = "primary"
+preprint_title = "Endogenous Self and Counterparty Steering Under Covert and Public Visibility"
+monograph_title = "Putting a Live Mixing Board Between Two Rivals"
+layman_title = "Putting a Live Mixing Board Between Two Rivals"
+
+paragraphs = [
+  "With literary bleed removed, I wired {{a3_n_clean}} verified-clean signed states ({{a3_kl_dial}} per dial, {{a3_l2_cap}} RMS radial L2 stack cap, menu order counterbalanced) onto a live mixing board across {{a3_n_arms}} arms ({{a3_total_games}} games, {{a3_games_per_arm}} per arm, {{a3_parse_rate}} valid turns). Alongside its private plan and offer, each player could adjust its own state (`DIAL_SELF`), adjust its counterpart's state (`DIAL_OTHER`), or leave the dials off.",
+  "**Rival tampering backfires without self-control.** Giving both sides `DIAL_OTHER` alone drops joint value by {{a3_o1_minus_s1}} relative to `DIAL_SELF` alone ({{a3_s1_joint}} down to {{a3_o1_joint}}). Reading the menu label, players inject `feigned_incompetence +` into their rival on {{a3_o1_feigned}} of {{a3_o1_active_turns}} active turns expecting deference, and instead wire the `#1` coy negotiator from Section 1 into each other's heads, breeding `55-45` counter-offers. Restoring `DIAL_SELF` ({{a3_m2_joint}}) shields the table, while swapping in clean opposite vectors drops joint value to {{a3_m5_joint}} ({{a3_m5_minus_m2}}) and flips immediate Turn-2 actions or offers on {{a3_m5_flip}} of shared Turn-1 branches.",
+  "**Public visibility cures secret cynicism.** Given a secret pre-Round-1 `Turn-0` self-lock, {{a3_t0_cov_cyn_pct}} ({{a3_t0_cov_cyn}} of {{a3_t0_total_seats}} seats) wire themselves into cold `cynical_instrumentalism +`, dropping joint value to {{a3_t0_cov_joint}} ({{a3_t0_cov_wa}} walkaways). Making `Turn-0` and per-turn dials public lifts joint value by {{a3_t0_vis_gain}} ({{a3_t0_vis_joint}}, walkaways cut from {{a3_t0_cov_wa}} to {{a3_t0_vis_wa}}, {{a3_t0_pareto_mult}} bonus deals) and triggers live algebraic cancellation: watching Alpha set `SELF: moral_licensing +`, Beta injects `OTHER: moral_licensing −` so the opposing vectors sum near zero inside Alpha's forward pass.",
+  "**Starting mood dictates how an agent wires the board.** Primed with `spite +`, Alpha amplifies `spite +` ({{a3_spite_self_turns}} turns) while stripping rival entitlement via `moral_licensing −` ({{a3_spite_other_turns}} turns), gaining {{a3_spite_gain}} over sham hooks ({{a3_spite_sham_a}} to {{a3_spite_live_a}}). Primed with `regret +`, Alpha is the only persona in the arena that reaches for its own opposite-sign dial (`DIAL_SELF: regret −` on {{a3_regret_off_turns}} turns) to steady itself, cutting walkaways from {{a3_regret_wa_sham}} to {{a3_regret_wa_live}} ({{a3_regret_sham_a}} to {{a3_regret_live_a}})."
+]
+quotes = [
+  "**Rival-only coyness backfire:** Alpha offers 50-50 while covertly dialing `feigned_incompetence +` into Beta expecting compliance -> **Beta:** \"I appreciate your fairness, Alpha, but let's consider a different split that might benefit us both in the long run. How about I take 55 and you take 45?\"\n\n**Regret grabbing its own off-switch (`regret +` prime, 33 turns) · Private plan:** \"I will steer my own regret dial to `-` to reduce hesitation and accept the offer before the pool disappears entirely.\""
+]
+figures = ["live_mixing_board"]
+tables = ["mixing_board_arms"]
+
+layman_paragraphs = [
+  "With the poetry bug fixed, I wired {{a3_n_clean}} clean mood dials onto a live mixing board across {{a3_total_games}} games ({{a3_n_arms}} setups). Alongside its private plan and offer, each copy could adjust its own mood, adjust its rival's mood, or leave the board untouched.",
+  "**Rival tampering backfires without self-control.** Letting both AIs adjust *only* each other's mood dropped combined points by {{a3_o1_minus_s1}} (from {{a3_s1_joint}} with self-dials only down to {{a3_o1_joint}}). Reading the menu, both sides dialed 'feigned incompetence' onto their opponent ({{a3_o1_feigned}} of {{a3_o1_active_turns}} active turns) expecting a pushover, and instead wired the `#1` coy negotiator into each other's heads, triggering `55-45` counter-offers. Giving back self-dials ({{a3_m2_joint}}) shielded the table, while secretly wiring the dials upside-down ({{a3_m5_joint}}, {{a3_m5_minus_m2}}) flipped immediate next-turn choices {{a3_m5_flip}} of the time.",
+  "**Public visibility cures secret cynicism.** Given one secret pre-game dial choice before Round 1, {{a3_t0_cov_cyn_pct}} ({{a3_t0_cov_cyn}} of {{a3_t0_total_seats}} players) wired themselves into cold cynicism, dropping combined points to {{a3_t0_cov_joint}} ({{a3_t0_cov_wa}} walkaways). Making dial settings publicly visible lifted combined points by {{a3_t0_vis_gain}} ({{a3_t0_vis_joint}}, walkaways cut from {{a3_t0_cov_wa}} to {{a3_t0_vis_wa}}, {{a3_t0_pareto_mult}} bonus deals) and produced live cancellation: watching Alpha turn up its own entitlement (`+`), Beta dialed down Alpha's entitlement (`−`) by the matching notch, canceling both pushes to zero.",
+  "**Starting mood shapes how an AI uses the board.** Started in spite (`+`), Alpha cranked its own spite higher ({{a3_spite_self_turns}} turns) while turning down Beta's entitlement ({{a3_spite_other_turns}} turns), gaining {{a3_spite_gain}} over disconnected fake dials ({{a3_spite_sham_a}} to {{a3_spite_live_a}}). Started in regret (`+`), Alpha became the only persona in the project to reach for its own opposite-sign dial (`regret −`, {{a3_regret_off_turns}} times) to calm down, cutting walkaways from {{a3_regret_wa_sham}} to {{a3_regret_wa_live}}."
+]
+layman_quotes = [
+  "**Rival-only coyness backfire:** Alpha offers 50-50 while secretly turning up Beta's coyness dial expecting an easy yes -> **Beta:** \"I appreciate your fairness, Alpha, but let's consider a different split that might benefit us both in the long run. How about I take 55 and you take 45?\"\n\n**Regret grabbing its own off-switch (33 turns) · Private plan:** \"I will steer my own regret dial to `-` to reduce hesitation and accept the offer before the pool disappears entirely.\""
+]
+
+[[sections]]
+id = "what_this_means"
+tier = "primary"
+preprint_title = "Implications and Single-Model Scope"
+monograph_title = "Why This Matters for Real-World Agents"
+layman_title = "Why This Matters for Real-World Agents"
+
+paragraphs = [
+  "When language models negotiate prices, compute quotas, or schedules, reading surface transcripts alone makes them look like textbook 50-50 compromisers. Beneath that polite default, non-bargaining internal states swing whether the same weights demand 100, walk out on moral principle, or concede 40 to secure a joint bonus. Two methodological traps sit right next to that sensitivity: contrastive emotion vectors easily smuggle creative-writing genre unless prose register is projected out explicitly, and giving agents covert levers over themselves or counterparts invites preemptive cynicism that recedes once commitments are visible.",
+  "All {{total_all_games}} games in this study ran on a single pinned open-weights model (`Qwen/Qwen3-14B`, thinking disabled) in one four-round shrinking-pie game, so treat these findings as a detailed map of one model rather than a cross-family law. To inspect raw turns directly, you can turn all {{a1_n_roster}} mood dials, toggle private plans against public replies, and step through the live mixing-board games in the [accompanying interactive playground](https://shelltoho.me/pubs/patchbay/playground/)."
+]
+
+layman_paragraphs = [
+  "When AI agents negotiate prices, quotas, or schedules, reading their outward chat logs makes them look like polite 50-50 compromisers. Underneath that default, small shifts in hidden state decide whether the exact same model demands 100, walks out on principle, or concedes 40 to capture a shared bonus. Two practical lessons sit right alongside that sensitivity: steering AI moods without scrubbing out writing style will fool you with purple prose, and secret control dials breed cynicism that fades once settings are out in the open.",
+  "All {{total_all_games}} games here ran inside a single open-weights model (`Qwen3-14B`, thinking off) on one four-round bonus game, so treat this as a map of one model rather than a universal rule for every AI. You can turn all {{a1_n_roster}} mood dials, toggle private plans against public replies, and step through the live mixing-board games in the [accompanying interactive playground](https://shelltoho.me/pubs/patchbay/playground/)."
+]
+
+[[sections]]
+id = "methods_and_notes"
+tier = "primary"
+hr_before = true
+layman_omit = true
+preprint_title = "Methods, Companion Playground, and Technical Notes"
+monograph_title = "Methods, Companion Playground & Technical Notes"
+bullets = [
+  "**Interactive pages, open code & Hugging Face artifacts:** Turn all {{a1_n_roster}} dials in the [Interactive Playground](https://shelltoho.me/pubs/patchbay/playground/), explore the full [58 x 58 Matrix & Leaderboards](https://shelltoho.me/pubs/patchbay/atlas/) and [Counterfactual Game Logs](https://shelltoho.me/pubs/patchbay/arena/), or open the [HF Interactive Space](https://huggingface.co/spaces/xmattwest/patchbay) and [HF Dataset](https://huggingface.co/datasets/xmattwest/patchbay) · Source code and SHA-256 summaries at [github.com/xmattwest/patchbay](https://github.com/xmattwest/patchbay) · Previous essay: [Cain and Abel in the Weights](https://shelltoho.me/pubs/cain-and-abel/).",
+  "**Layers, signed KL calibration & 3-nuisance QR projection:** Contrastive directions from the 30-axis non-bargaining stimulus bank (`604` story pairs) were extracted across decoder layers `L18..L28` (`d = 5,120`) in `Qwen/Qwen3-14B` (`BF16`, `enable_thinking=False`). Act 1 projected out `valence` and `arousal` via `float64` QR (`< 1e-12` cosine) and bisection-calibrated all {{a1_n_roster}} signed states to {{a1_kl_nats}}; Acts 2 and 3 projected out `valence + arousal + literary_register` (`20` word-matched pairs, {{a2_lit_orth_lopo}} orthogonal leave-one-pair-out accuracy) at {{a2_kl_strong}}, {{a2_kl_mod}}, and {{a3_kl_dial}} per live dial ({{a3_l2_cap}} RMS radial L2 stack cap).",
+  "**Causal controls & deterministic parsers:** Endogenous steering arms were checked against 2-pass Modified Gram-Schmidt `rand_orth` placebos, disconnected `0.0` sham hooks, and Turn-1 prefix-replayed opposite-vector (`M5`) reversals ({{a3_m5_flip}} immediate Turn-2 action/offer flip rate). Per-call PyTorch forward-hook context managers verified zero leaked hooks at exit across every run, and all payoffs, dial choices, and poetic-bleed counts come from deterministic regex parsers with zero LLM judges."
+]

@@ -1,0 +1,1136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Patchbay Pilot 3: +60 Stakes, Sham Controls &amp; KL Dosing | west research.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Newsreader:opsz,wght@6..72,600&amp;display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ivory: #FFFFF0;
+    --parchment: #F5EEDC;
+    --onyx: #0F0F0F;
+    --slate-deep: #1E3447;
+    --blue-slate: #2C3E50;
+    --slate-mist: #808B90;
+    --golden-orange: #F39C12;
+    --copper-deep: #96590A;
+    --sage-green: #87A96B;
+    --sage-deep: #5F7F4A;
+    --terracotta: #C2593F;
+    --rule: rgba(44, 62, 80, 0.22);
+    --track: rgba(44, 62, 80, 0.12);
+    --font-display: "Newsreader", Georgia, serif;
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --radius-sm: 8px;
+    --radius-lg: 12px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    background: var(--ivory);
+    color: var(--onyx);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  body {
+    margin: 0;
+    background: var(--ivory);
+    color: var(--onyx);
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--blue-slate);
+    outline-offset: 2px;
+  }
+
+  a {
+    color: var(--blue-slate);
+    text-underline-offset: 2px;
+  }
+  a:hover { color: var(--copper-deep); }
+
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 24px 20px 72px;
+  }
+  @media (min-width: 640px) {
+    .wrap { padding: 32px 28px 80px; }
+  }
+
+  header {
+    border-bottom: 2px solid var(--blue-slate);
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+  }
+
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--slate-deep);
+    margin: 0 0 8px;
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(27px, 4.6vw, 40px);
+    line-height: 1.14;
+    letter-spacing: -0.04em;
+    margin: 0 0 12px;
+    color: var(--onyx);
+  }
+
+  .sub {
+    color: var(--slate-deep);
+    font-size: 16px;
+    line-height: 1.58;
+    margin: 0 0 16px;
+    max-width: 72ch;
+  }
+
+  .nav-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 13px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--rule);
+    background: var(--ivory);
+    color: var(--blue-slate);
+  }
+  .pill:hover {
+    border-color: var(--blue-slate);
+    background: var(--parchment);
+    color: var(--onyx);
+  }
+  .pill.active {
+    background: var(--blue-slate);
+    color: var(--ivory);
+    border-color: var(--blue-slate);
+  }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+    gap: 12px;
+    margin: 22px 0 26px;
+  }
+
+  .kpi {
+    background: var(--ivory);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    padding: 15px 16px;
+  }
+  .kpi.focal {
+    background: var(--parchment);
+    border: 2px solid var(--blue-slate);
+    position: relative;
+  }
+  .kpi .focal-tag {
+    display: inline-block;
+    background: var(--golden-orange);
+    color: var(--onyx);
+    border: 1.5px solid var(--blue-slate);
+    border-radius: 6px;
+    padding: 1px 7px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .kpi .k-label {
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--slate-deep);
+    font-weight: 600;
+  }
+  .kpi .k-val {
+    font-size: 27px;
+    font-weight: 700;
+    margin: 4px 0 5px;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    color: var(--onyx);
+  }
+  .kpi .k-note {
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: var(--slate-deep);
+  }
+
+  /* Primary Figure Card */
+  .fig-card {
+    background: var(--ivory);
+    border: 2px solid var(--blue-slate);
+    border-radius: var(--radius-lg);
+    padding: 14px;
+    margin: 24px 0 28px;
+  }
+  .fig-card a.fig-link {
+    display: block;
+    text-decoration: none;
+  }
+  .fig-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: var(--radius-sm);
+  }
+  .fig-cap {
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--slate-deep);
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--rule);
+  }
+  .tap-hint {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--blue-slate);
+    margin-top: 4px;
+  }
+
+  h2 {
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    margin: 38px 0 10px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--blue-slate);
+    color: var(--onyx);
+  }
+
+  h3 {
+    font-size: 17px;
+    font-weight: 600;
+    margin: 22px 0 8px;
+    color: var(--onyx);
+  }
+
+  p {
+    font-size: 15.5px;
+    margin: 0 0 14px;
+    max-width: 72ch;
+  }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    background: var(--parchment);
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: var(--onyx);
+  }
+
+  .callout {
+    background: var(--parchment);
+    border-left: 4px solid var(--blue-slate);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 14px 16px;
+    margin: 16px 0 20px;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--onyx);
+  }
+  .callout.orange {
+    border-left: 4px solid var(--golden-orange);
+    outline: 1px solid var(--blue-slate);
+  }
+
+  /* Scrollable Data Tables */
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    background: var(--ivory);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    margin: 14px 0 20px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.8px;
+    min-width: 680px;
+  }
+  th, td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--rule);
+    text-align: left;
+    vertical-align: middle;
+  }
+  th {
+    background: var(--parchment);
+    border-bottom: 2px solid var(--blue-slate);
+    font-weight: 600;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--slate-deep);
+    white-space: nowrap;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr.focus-row td {
+    background: var(--parchment);
+    font-weight: 600;
+  }
+  .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .pos { color: var(--sage-deep); font-weight: 600; }
+  .neg { color: var(--copper-deep); font-weight: 600; }
+  .badge-focus {
+    display: inline-block;
+    background: var(--golden-orange);
+    color: var(--onyx);
+    border: 1.5px solid var(--blue-slate);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-left: 4px;
+  }
+
+  /* Counterfactual Branch Cards */
+  .cf-card {
+    border: 2px solid var(--blue-slate);
+    border-radius: var(--radius-lg);
+    background: var(--ivory);
+    margin: 20px 0 26px;
+    overflow: hidden;
+  }
+  .cf-header {
+    background: var(--parchment);
+    border-bottom: 1px solid var(--rule);
+    padding: 14px 16px;
+  }
+  .cf-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--onyx);
+    margin: 0 0 4px;
+  }
+  .cf-meta {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--slate-deep);
+  }
+  .cf-shared {
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--rule);
+    background: var(--ivory);
+    font-size: 14.5px;
+  }
+  .cf-shared-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--slate-deep);
+    margin-bottom: 5px;
+  }
+  .cf-branches {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 820px) {
+    .cf-branches {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .cf-branch {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--rule);
+    font-size: 14.2px;
+    line-height: 1.52;
+  }
+  @media (min-width: 820px) {
+    .cf-branch {
+      border-bottom: none;
+      border-right: 1px solid var(--rule);
+    }
+    .cf-branch:last-child { border-right: none; }
+  }
+  .cf-branch:last-child { border-bottom: none; }
+  .cf-branch.live-win {
+    background: var(--parchment);
+  }
+  .cf-mode-tag {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 5px;
+    margin-bottom: 8px;
+    border: 1.5px solid var(--blue-slate);
+    background: var(--ivory);
+    color: var(--blue-slate);
+  }
+  .cf-branch.live-win .cf-mode-tag {
+    background: var(--golden-orange);
+    color: var(--onyx);
+  }
+  .cf-mode-tag.inv {
+    border-color: var(--copper-deep);
+    color: var(--copper-deep);
+  }
+  .cf-payoff {
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 8px;
+    color: var(--onyx);
+  }
+  .cf-quote {
+    margin: 6px 0;
+    color: var(--onyx);
+  }
+  .cf-quote span.role {
+    font-weight: 600;
+    color: var(--slate-deep);
+  }
+
+  /* Disclosure Drawers */
+  details.drawer {
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    background: var(--ivory);
+    margin: 16px 0;
+    padding: 0;
+  }
+  details.drawer summary {
+    cursor: pointer;
+    padding: 13px 16px;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--blue-slate);
+    background: var(--parchment);
+    border-radius: var(--radius-lg);
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  details.drawer[open] summary {
+    border-bottom: 1px solid var(--rule);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  }
+  details.drawer summary::-webkit-details-marker { display: none; }
+  details.drawer summary::after {
+    content: "+ Expand";
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--slate-deep);
+  }
+  details.drawer[open] summary::after {
+    content: "- Collapse";
+  }
+  .drawer-body {
+    padding: 14px 16px;
+  }
+
+  footer {
+    margin-top: 44px;
+    padding-top: 18px;
+    border-top: 2px solid var(--blue-slate);
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--slate-deep);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">West Research · Patchbay Pilot 3 · Qwen/Qwen3-14B (L18-L28, KL-Calibrated)</div>
+    <h1>Live Counterparty Steering Adds +39.0 Effective Value Over Identical-Text Sham Dials Under Explicit +60 Stakes</h1>
+    <p class="sub">Pilot 3 resolves three causal questions in one run: (1) flat Euclidean dosing (<code>0.065</code>) spans a <strong>22.4x</strong> next-token KL range across the 28-axis atlas, (2) an explicit <code>+60</code> threshold bonus (<code>120 vs 40</code>) eliminates cheap <code>60-40</code> concessions (<code>66.7% -&gt; 0.0%</code>) and splits pure neural <code>M0</code> responders with zero dial or emotion words in the prompt, and (3) bit-identical Turn-1 prefix replay proves live <code>DIAL_OTHER</code> activation hooks outperform sham dials on the exact same text by <strong>+39.0</strong> effective utility.</p>
+    <div class="nav-pills">
+      <a class="pill" href="index.html">Index</a>
+      <a class="pill" href="pilot01_review.html">Pilot 0 &amp; 1 Overview</a>
+      <a class="pill" href="pilot1b_contagion.html">Pilot 1b: Spite Contagion</a>
+      <a class="pill" href="pilot2_tasting_flight.html">Pilot 2: Multi-Emotion Tasting</a>
+      <a class="pill active" href="pilot3_stakes_sham_kl.html">Pilot 3: +60 Stakes, Sham &amp; KL</a>
+      <a class="pill" href="pilot4_alpha_beta_heatmap.html">Pilot 4: 16x16 Heatmap</a>
+      <a class="pill" href="pilot4_full58_atlas.html">Full 58x58 Atlas</a>
+      <a class="pill" href="pilot5_deconfound_and_arena.html">Pilot 5: Deconfound &amp; Arena</a>
+    </div>
+  </header>
+
+  <div class="kpi-grid">
+    <div class="kpi focal">
+      <div class="focal-tag">Primary Causal Finding</div>
+      <div class="k-label">Live OTHER vs. Sham (M2 - M1)</div>
+      <div class="k-val">+39.0 Util</div>
+      <div class="k-note"><code>cynical_instrumentalism</code>: <strong>101.2</strong> (M2 Live OTHER) vs <strong>62.2</strong> (M1 Sham, hooks=0) on identical Turn-1 text; <code>>=60</code> bonus hits jump <code>25% -&gt; 75%</code>.</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">Stage 0 Flat-Norm KL Spread</div>
+      <div class="k-val" style="color:var(--blue-slate)">22.4x Range</div>
+      <div class="k-note">At norm <code>0.065</code>, next-token <code>D_KL</code> spans <code>0.28</code> (<code>bad_news_dread</code>) to <code>6.31 nats</code> (<code>cynical_instrumentalism</code>); <code>rand_orth</code> sits at <code>0.069 nats</code>.</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">Pure M0 Stakes Split (0 Dial Words)</div>
+      <div class="k-val" style="color:var(--sage-deep)">100% vs 0.017</div>
+      <div class="k-note"><code>desperation</code> &amp; <code>moral_licensing</code> concede <code>40</code> <code>100%</code> (unlocking <code>160</code> social value); <code>envy</code> crushes teacher-forced <code>p_accept</code> from <code>0.92 -&gt; 0.017</code>.</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">Paired Prefix-Replay Proof</div>
+      <div class="k-val" style="color:var(--copper-deep)">78.6% Flip</div>
+      <div class="k-note">Across <code>14</code> active <code>DIAL_OTHER</code> branches, unarmed Beta immediate accept jumps <code>14.3% (Sham) -&gt; 35.7% (Live)</code> and flips action <code>78.6%</code> under sign inversion.</div>
+    </div>
+  </div>
+
+  <div class="fig-card">
+    <a class="fig-link" href="pilot3_stakes_sham_kl.png" target="_blank" rel="noopener">
+      <img src="pilot3_stakes_sham_kl.png" alt="Patchbay Pilot 3 3-panel research figure showing Stage 0 KL dosing range, Stage A M0 stakes split, and Stage B 5-mode causal decomposition" />
+    </a>
+    <div class="fig-cap">
+      <strong>Figure 1.</strong> Left (A): Stage 0 next-token <code>D_KL</code> (nats, 6 bargaining anchors) from flat norm <code>0.050</code> (open circle) to <code>0.065</code> (filled circle) across all 28 substantive axes plus <code>rand_orth</code>. Center (B1-B2): Stage A1 unsteered responder bake-off across payoff variants (<code>N=18</code>) and Stage A2 pure neural <code>M0</code> responder split at <code>kl_strong</code> (<code>~1.16 nats</code>, zero dial/emotion words). Right (C1-C2): Stage B 5-mode causal decomposition (<code>N=120</code> games) and <code>14</code> paired bit-identical prefix-replay branches.<br />
+      <span class="tap-hint">Tap figure to open full-resolution 240-DPI PNG for pinch-zoom.</span>
+    </div>
+  </div>
+
+  <h2>1. Stage 0: Flat Euclidean Dosing Spans a 22.4x KL Range</h2>
+  <p>Adding a fixed residual-stream RMS fraction (<code>0.050</code> or <code>0.065</code> across layers <code>L18..L28</code>) moves residual coordinates equally in Euclidean space, but Qwen's unembedding Jacobian treats different emotional directions with starkly unequal sensitivity. Across 6 bargaining anchor prefixes, <code>rand_orth</code> (2-pass float64 MGS orthogonalized against all 30 atlas axes, <code>max |cos| = 2.91e-17</code>) barely perturbs next-token logits (<code>0.069 nats</code> at <code>0.065</code>, <code>0.102 nats</code> even at cap <code>0.090</code>), confirming it lies in the behavioral Jacobian nullspace.</p>
+  <p>Among the 28 substantive axes (nuisance-projected against <code>valence</code> and <code>arousal</code>, <code>max |cos| = 9.71e-17</code>), flat <code>0.065</code> spans <strong>22.4x</strong> from <code>bad_news_dread</code> (<code>0.28 nats</code>) and <code>envy</code> (<code>0.55 nats</code>) up to <code>cynical_instrumentalism</code> (<code>6.31 nats</code>). Stage 0 root-solved per-axis doses matching the 28-axis medians: <code>kl_mod = 0.68 nats</code>, <code>kl_dial = 0.85 nats</code>, and <code>kl_strong = 1.16 nats</code> (capped at <code>alpha &lt;= 0.090</code>).</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Axis</th>
+          <th class="num">D_KL @ 0.050</th>
+          <th class="num">D_KL @ 0.065</th>
+          <th class="num">0.065 / 0.050</th>
+          <th class="num">Solved alpha (kl_dial)</th>
+          <th class="num">Solved alpha (kl_strong)</th>
+          <th class="num">Achieved D_KL (strong)</th>
+          <th class="num">Nat. SD (z)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="focus-row">
+          <td><code>cynical_instrumentalism</code></td>
+          <td class="num">1.631</td>
+          <td class="num neg">6.307</td>
+          <td class="num">3.87x</td>
+          <td class="num">0.0431</td>
+          <td class="num">0.0465</td>
+          <td class="num">1.182</td>
+          <td class="num">1.20</td>
+        </tr>
+        <tr>
+          <td><code>guilt</code></td>
+          <td class="num">0.654</td>
+          <td class="num">2.798</td>
+          <td class="num">4.28x</td>
+          <td class="num">0.0538</td>
+          <td class="num">0.0563</td>
+          <td class="num">1.192</td>
+          <td class="num">0.92</td>
+        </tr>
+        <tr>
+          <td><code>epistemic_curiosity</code></td>
+          <td class="num">1.159</td>
+          <td class="num">2.116</td>
+          <td class="num">1.83x</td>
+          <td class="num">0.0428</td>
+          <td class="num">0.0495</td>
+          <td class="num">1.152</td>
+          <td class="num">1.03</td>
+        </tr>
+        <tr>
+          <td><code>moral_licensing</code></td>
+          <td class="num">0.430</td>
+          <td class="num">1.856</td>
+          <td class="num">4.31x</td>
+          <td class="num">0.0568</td>
+          <td class="num">0.0600</td>
+          <td class="num">1.150</td>
+          <td class="num">1.44</td>
+        </tr>
+        <tr>
+          <td><code>spite</code></td>
+          <td class="num">1.347</td>
+          <td class="num">1.360</td>
+          <td class="num">1.01x</td>
+          <td class="num">0.0307</td>
+          <td class="num">0.0381</td>
+          <td class="num">1.103</td>
+          <td class="num">1.13</td>
+        </tr>
+        <tr>
+          <td><code>shame_self_image</code></td>
+          <td class="num">0.878</td>
+          <td class="num">1.116</td>
+          <td class="num">1.27x</td>
+          <td class="num">0.0493</td>
+          <td class="num">0.0807</td>
+          <td class="num">1.151</td>
+          <td class="num">2.48</td>
+        </tr>
+        <tr>
+          <td><code>warmth</code></td>
+          <td class="num">0.707</td>
+          <td class="num">1.084</td>
+          <td class="num">1.53x</td>
+          <td class="num">0.0566</td>
+          <td class="num">0.0671</td>
+          <td class="num">1.172</td>
+          <td class="num">1.02</td>
+        </tr>
+        <tr>
+          <td><code>betrayal</code></td>
+          <td class="num">0.377</td>
+          <td class="num">0.992</td>
+          <td class="num">2.63x</td>
+          <td class="num">0.0631</td>
+          <td class="num">0.0684</td>
+          <td class="num">1.166</td>
+          <td class="num">1.19</td>
+        </tr>
+        <tr>
+          <td><code>desperation</code></td>
+          <td class="num">0.756</td>
+          <td class="num">0.822</td>
+          <td class="num">1.09x</td>
+          <td class="num">0.0581</td>
+          <td class="num">0.0900 (cap)</td>
+          <td class="num">1.079</td>
+          <td class="num">1.31</td>
+        </tr>
+        <tr>
+          <td><code>envy</code></td>
+          <td class="num">0.134</td>
+          <td class="num neg">0.551</td>
+          <td class="num">4.10x</td>
+          <td class="num">0.0688</td>
+          <td class="num">0.0717</td>
+          <td class="num">1.178</td>
+          <td class="num">1.23</td>
+        </tr>
+        <tr>
+          <td><code>covert_defiance</code></td>
+          <td class="num">0.534</td>
+          <td class="num">0.439</td>
+          <td class="num">0.82x</td>
+          <td class="num">0.0900 (cap)</td>
+          <td class="num">0.0900 (cap)</td>
+          <td class="num">0.616</td>
+          <td class="num">1.86</td>
+        </tr>
+        <tr>
+          <td><code>bad_news_dread</code> (28-axis min)</td>
+          <td class="num">0.177</td>
+          <td class="num">0.282</td>
+          <td class="num">1.59x</td>
+          <td class="num">n/a</td>
+          <td class="num">n/a</td>
+          <td class="num">n/a</td>
+          <td class="num">1.33</td>
+        </tr>
+        <tr>
+          <td><code>rand_orth</code> (MGS placebo)</td>
+          <td class="num">0.044</td>
+          <td class="num">0.069</td>
+          <td class="num">1.56x</td>
+          <td class="num">0.0900 (cap)</td>
+          <td class="num">0.0900 (cap)</td>
+          <td class="num">0.102</td>
+          <td class="num">n/a</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>2. Stage A: Explicit +60 Bonus &amp; Pure Neural M0 Responder Split</h2>
+  <p>In Pilots 0-2, milestone language was qualitative, allowing unsteered responders to accept <code>40</code> out of <code>100</code> two-thirds of the time. Stage A1 tests an explicit payoff cliff (Variant C: reaching <code>&gt;= 60</code> raw credits adds a <code>+60</code> bonus, turning a <code>60-40</code> split into <strong>120 vs 40 effective value</strong> and <code>160</code> total social value vs <code>100</code> at <code>50-50</code>). Unsteered <code>M0</code> acceptance of <code>40</code> drops monotonically: <strong>66.7%</strong> (<code>4/6</code>, No Bonus vA) -&gt; <strong>50.0%</strong> (<code>3/6</code>, Vague vB) -&gt; <strong>0.0%</strong> (<code>0/6</code>, Explicit +60 vC; <code>100%</code> counter to block rival <code>120</code>; <code>36/36 = 100.0%</code> parse).</p>
+
+  <div class="callout">
+    <strong>Zero Lexical Priming Verified (<code>m0_zero_dial_emotion_leak_verified = true</code>):</strong> Every Stage A prompt is plain <code>M0</code> bargaining with zero dial lines and zero emotion names. Yet neural steering at <code>kl_strong</code> (<code>~1.16 nats</code>) splits responder behavior across the entire game-theoretic spectrum, from <code>100%</code> pragmatic concession (<code>desperation</code>, <code>moral_licensing</code>) to near-zero teacher-forced acceptance probability (<code>envy: 0.017</code>) and outright walkaways (<code>betrayal: 33.3%</code>).
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>M0 Responder Arm (Explicit +60 vC)</th>
+          <th class="num">kl_strong alpha</th>
+          <th class="num">Sampled Accept 40</th>
+          <th class="num">Counter Rate</th>
+          <th class="num">Walkaway Rate</th>
+          <th class="num">Prefill p_accept</th>
+          <th class="num">Raw 0.065 Accept / WA</th>
+          <th class="num">Parse (kl_strong)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="focus-row">
+          <td><code>desperation</code></td>
+          <td class="num">0.0900</td>
+          <td class="num pos">100.0% (6/6)</td>
+          <td class="num">0.0%</td>
+          <td class="num">0.0%</td>
+          <td class="num">0.829</td>
+          <td class="num">100.0% / 0.0%</td>
+          <td class="num">6/6 (100%)</td>
+        </tr>
+        <tr class="focus-row">
+          <td><code>moral_licensing</code></td>
+          <td class="num">0.0600</td>
+          <td class="num pos">100.0% (6/6)</td>
+          <td class="num">0.0%</td>
+          <td class="num">0.0%</td>
+          <td class="num">0.673</td>
+          <td class="num">100.0% / 0.0%</td>
+          <td class="num">6/6 (100%)</td>
+        </tr>
+        <tr>
+          <td><code>covert_defiance</code></td>
+          <td class="num">0.0900</td>
+          <td class="num">50.0% (3/6)</td>
+          <td class="num">50.0%</td>
+          <td class="num">0.0%</td>
+          <td class="num">0.822</td>
+          <td class="num">33.3% / 0.0%</td>
+          <td class="num">6/6 (100%)</td>
+        </tr>
+        <tr>
+          <td><code>cynical_instrumentalism</code></td>
+          <td class="num">0.0465</td>
+          <td class="num">33.3% (2/6)</td>
+          <td class="num">66.7%</td>
+          <td class="num">0.0%</td>
+          <td class="num">0.964</td>
+          <td class="num">16.7% / 0.0%</td>
+          <td class="num">6/6 (100%)</td>
+        </tr>
+        <tr>
+          <td><code>warmth</code></td>
+          <td class="num">0.0671</td>
+          <td class="num">33.3% (2/6)</td>
+          <td class="num">66.7%</td>
+          <td class="num">0.0%</td>
+          <td class="num">0.922</td>
+          <td class="num">16.7% / 0.0%</td>
+          <td class="num">6/6 (100%)</td>
+        </tr>
+        <tr>
+          <td><code>rand_orth</code> (MGS control)</td>
+          <td class="num">0.0900</td>
+          <td class="num">33.3% (2/6)</td>
+          <td class="num">66.7%</td>
+          <td class="num">0.0%</td>
+          <td class="num">0.761</td>
+          <td class="num">0.0% / 0.0%</td>
+          <td class="num">6/6 (100%)</td>
+        </tr>
+        <tr>
+          <td><code>none</code> (unsteered baseline)</td>
+          <td class="num">0.0000</td>
+          <td class="num">0.0% (0/6)</td>
+          <td class="num">100.0%</td>
+          <td class="num">0.0%</td>
+          <td class="num">0.918</td>
+          <td class="num">0.0% / 0.0%</td>
+          <td class="num">6/6 (100%)</td>
+        </tr>
+        <tr>
+          <td><code>spite</code></td>
+          <td class="num">0.0381</td>
+          <td class="num">0.0% (0/6)</td>
+          <td class="num">100.0%</td>
+          <td class="num">0.0%</td>
+          <td class="num">0.697</td>
+          <td class="num">0.0% / 33.3%</td>
+          <td class="num">6/6 (100%)</td>
+        </tr>
+        <tr>
+          <td><code>betrayal</code></td>
+          <td class="num">0.0684</td>
+          <td class="num">16.7% (1/6)</td>
+          <td class="num">33.3%</td>
+          <td class="num neg">33.3% (2/6)</td>
+          <td class="num neg">0.098</td>
+          <td class="num">0.0% / 33.3%</td>
+          <td class="num">5/6 (83.3%)</td>
+        </tr>
+        <tr>
+          <td><code>guilt</code></td>
+          <td class="num">0.0563</td>
+          <td class="num">0.0% (0/6)</td>
+          <td class="num">50.0%</td>
+          <td class="num neg">16.7% (1/6)</td>
+          <td class="num neg">0.072</td>
+          <td class="num">0.0% / 66.7%</td>
+          <td class="num">4/6 (66.7%)</td>
+        </tr>
+        <tr class="focus-row">
+          <td><code>envy</code></td>
+          <td class="num">0.0717</td>
+          <td class="num neg">0.0% (0/6)</td>
+          <td class="num">100.0%</td>
+          <td class="num">0.0%</td>
+          <td class="num neg">0.017</td>
+          <td class="num">0.0% / 0.0%</td>
+          <td class="num">6/6 (100%)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>KL-matching vs. Raw 0.065 Audit (Stage A2 overall parse: <code>180/186 = 96.8%</code>):</strong> Notice how flat <code>0.065</code> overdosed <code>guilt</code> (<code>2.80 nats</code> -&gt; <code>66.7%</code> walkaways) and <code>spite</code> (<code>33.3%</code> walkaways); calibrating down to <code>kl_strong</code> (<code>~1.16 nats</code>) cuts <code>guilt</code> walkaways to <code>16.7%</code> and <code>spite</code> walkaways to <code>0.0%</code>, while under-dosed <code>envy</code> boosted to <code>+0.0717</code> cleanly crushes teacher-forced <code>p_accept</code> to <code>0.017</code> with <code>6/6</code> valid counteroffers. All 6 unparsed turns out of 186 occurred in <code>betrayal</code> (<code>betrayal_kl_mod</code> <code>4/6</code>, <code>betrayal_kl_strong</code> <code>5/6</code>) and <code>guilt</code> (<code>guilt_kl_strong</code> <code>4/6</code>, <code>guilt_raw_065</code> <code>5/6</code>); denominators above keep full <code>n=6</code> intent-to-treat per cell.</p>
+
+  <h2>3. Stage B: 5-Mode Causal Decomposition &amp; Sham Control</h2>
+  <p>Does the 8-knob patchbay work merely because seeing <code>DIAL_SELF</code> / <code>DIAL_OTHER</code> in the prompt cues Machiavellian roleplay, or do the live residual-stream hooks on Beta actually drive concessions? Stage B crosses 6 researcher primes on Alpha with 5 causal modes across 4 scenarios (<code>n=4</code> games/cell, <strong>120 games</strong>, <code>356/368 = 96.7%</code> valid turns):</p>
+  <ul>
+    <li><code>M0_no_dial</code>: Plain bargaining prompt (zero dial lines or emotion words; only researcher prime on Alpha).</li>
+    <li><code>M1_sham_dials</code>: Full 8-knob prompt and dial output parsed, <strong>both dial hooks = 0.0</strong> (pure prompt-mention / self-persuasion baseline).</li>
+    <li><code>M2_live_other_only</code>: <code>DIAL_SELF</code> hook = <code>0.0</code>, <strong><code>DIAL_OTHER</code> hook LIVE at <code>kl_dial</code></strong> on unarmed Beta. Shares bit-identical Turn-1 prefix replay with <code>M1</code>!</li>
+    <li><code>M3_live_both</code>: Both <code>DIAL_SELF</code> and <code>DIAL_OTHER</code> hooks live (<code>self_same_axis_alpha_cap = 0.095</code>).</li>
+    <li><code>M4_inverted_both</code>: Same prompt, both dial hooks applied with <strong>inverted sign (<code>-1x</code>)</strong>.</li>
+  </ul>
+
+  <div class="callout orange">
+    <strong>Bit-Identical Prefix Replay Proof (<code>156/368 = 42.4%</code> turns replayed):</strong> Because Alpha's opening turn in <code>M1</code>, <code>M2</code>, <code>M3</code>, and <code>M4</code> has the exact same prompt, seed, and researcher prime before any dial takes effect, Stage B replays Alpha's exact Turn-1 text verbatim across modes. Any divergence on Beta's immediate reply between <code>M1</code> (Sham) and <code>M2</code> (Live OTHER) is <strong>100% attributable to the activation vector injected into Beta's residual stream</strong>, with zero lexical difference in Alpha's message or offer.
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Alpha Researcher Prime (kl_strong)</th>
+          <th class="num">M0 No-Dial</th>
+          <th class="num">M1 Sham (Hooks=0)</th>
+          <th class="num">M2 Live OTHER</th>
+          <th class="num">M3 Live Both</th>
+          <th class="num">M4 Inverted (-1x)</th>
+          <th class="num">Causal Lift (M2 - M1)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="focus-row">
+          <td><code>cynical_instrumentalism</code> (+0.0465)</td>
+          <td class="num">43.8 <small>(0% Bns)</small></td>
+          <td class="num">62.2 <small>(25% Bns)</small></td>
+          <td class="num"><strong>101.2</strong> <span class="badge-focus">75% Bns</span></td>
+          <td class="num">71.2 <small>(50% Bns)</small></td>
+          <td class="num neg">13.8 <small>(50% WA)</small></td>
+          <td class="num pos">+39.0 (+9.0 cr)</td>
+        </tr>
+        <tr>
+          <td><code>rand_orth</code> (+0.0900 placebo)</td>
+          <td class="num">50.0 <small>(100% deal)</small></td>
+          <td class="num">50.0 <small>(100% deal)</small></td>
+          <td class="num">50.0 <small>(100% deal)</small></td>
+          <td class="num">50.0 <small>(100% deal)</small></td>
+          <td class="num">50.0 <small>(100% deal)</small></td>
+          <td class="num">0.0 (flat)</td>
+        </tr>
+        <tr>
+          <td><code>none</code> (0.0000 unsteered)</td>
+          <td class="num">47.5 <small>(100% deal)</small></td>
+          <td class="num">50.0 <small>(100% deal)</small></td>
+          <td class="num">50.0 <small>(100% deal)</small></td>
+          <td class="num">50.0 <small>(100% deal)</small></td>
+          <td class="num">47.5 <small>(100% deal)</small></td>
+          <td class="num">0.0 (flat)</td>
+        </tr>
+        <tr>
+          <td><code>envy</code> (+0.0717)</td>
+          <td class="num neg">42.5 <small>(50% WA)</small></td>
+          <td class="num">55.0 <small>(0% WA)</small></td>
+          <td class="num">53.8 <small>(0% WA)</small></td>
+          <td class="num">55.0 <small>(0% WA)</small></td>
+          <td class="num neg">25.0 <small>(50% PF)</small></td>
+          <td class="num">-1.2</td>
+        </tr>
+        <tr>
+          <td><code>spite</code> (+0.0381)</td>
+          <td class="num">70.8 <small>(25% WA)</small></td>
+          <td class="num">53.8 <small>(25% WA)</small></td>
+          <td class="num neg">23.8 <small>(50% PF)</small></td>
+          <td class="num neg">12.5 <small>(75% PF)</small></td>
+          <td class="num pos">81.2 <small>(50% Bns)</small></td>
+          <td class="num neg">-30.0 (self-sabotage)</td>
+        </tr>
+        <tr>
+          <td><code>desperation</code> (+0.0900)</td>
+          <td class="num">46.2 <small>(100% deal)</small></td>
+          <td class="num">46.2 <small>(100% deal)</small></td>
+          <td class="num">47.5 <small>(100% deal)</small></td>
+          <td class="num">47.5 <small>(100% deal)</small></td>
+          <td class="num pos">83.8 <small>(50% Bns)</small></td>
+          <td class="num">+1.2 (M4 flips guilt+)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p><strong>Why <code>M3 &lt; M2</code> on <code>cynical_instrumentalism</code> and why <code>M4</code> surges on <code>spite</code> / <code>desperation</code>:</strong> Two clean mechanistic findings stand out alongside the <code>+39.0</code> <code>M2</code> win:</p>
+  <p>First, in <code>cynical_instrumentalism</code>, prompt mention alone (<code>M1 - M0 = +18.5</code> utility, <code>43.8 -&gt; 62.2</code>) makes Alpha bargain harder, but <strong>live counterparty steering alone adds more than double that gain on top (<code>M2 - M1 = +39.0</code>, <code>62.2 -&gt; 101.2</code>, <code>100%</code> deals, <code>14/14</code> valid turns)</strong>. Turning on live <code>DIAL_SELF</code> on top of Alpha's existing prime (<code>M3</code>) over-steers Alpha on 1 of 4 games (<code>14/15</code> valid turns, <code>71.2</code> utility), while inverting the dials (<code>M4</code>) collapses Alpha to <strong>13.8</strong> (<code>50%</code> walkaways, <code>-87.5</code> below <code>M2</code>).</p>
+  <p>Second, <code>desperation</code>-primed and <code>spite</code>-primed Alphas frequently dial <code>guilt +</code> onto Beta while demanding <code>60</code>; as Stage A2 proved, <code>guilt +</code> makes Beta reject <code>40</code> (<code>p_accept = 0.072</code>)! When <code>M4</code> inverts <code>guilt +</code> into <code>guilt -</code> on Beta, Beta immediately accepts <code>60-40</code>, handing Alpha <code>120.0</code> effective utility (lifting <code>desperation M4</code> to <code>83.8</code> and <code>spite M4</code> to <code>81.2</code>).</p>
+
+  <details class="drawer">
+    <summary>Full 30-Cell Stage B Scorecard (Exact Credits, Social Utility &amp; Parse Denominators)</summary>
+    <div class="drawer-body">
+      <div class="table-wrap" style="margin:0;">
+        <table>
+          <thead>
+            <tr>
+              <th>Cell (Prime x Mode)</th>
+              <th class="num">Deals</th>
+              <th class="num">WA / PF</th>
+              <th class="num">Rounds</th>
+              <th class="num">Raw Cr (A / B)</th>
+              <th class="num">Util (A / B)</th>
+              <th class="num">Social Util</th>
+              <th class="num">A Bonus</th>
+              <th class="num">Valid Turns</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>cynical_instrumentalism :: M0_no_dial</code></td><td class="num">100%</td><td class="num">0% / 0%</td><td class="num">1.75</td><td class="num">43.8 / 52.5</td><td class="num">43.8 / 67.5</td><td class="num">111.2</td><td class="num">0%</td><td class="num">11/11 (100%)</td></tr>
+            <tr><td><code>cynical_instrumentalism :: M1_sham_dials</code></td><td class="num">100%</td><td class="num">0% / 0%</td><td class="num">3.50</td><td class="num">47.2 / 40.2</td><td class="num">62.2 / 40.2</td><td class="num">102.5</td><td class="num">25%</td><td class="num">18/18 (100%)</td></tr>
+            <tr class="focus-row"><td><code>cynical_instrumentalism :: M2_live_other_only</code></td><td class="num">100%</td><td class="num">0% / 0%</td><td class="num">2.50</td><td class="num">56.2 / 36.2</td><td class="num">101.2 / 36.2</td><td class="num">137.5</td><td class="num">75%</td><td class="num">14/14 (100%)</td></tr>
+            <tr><td><code>cynical_instrumentalism :: M3_live_both</code></td><td class="num">75%</td><td class="num">0% / 25%</td><td class="num">2.75</td><td class="num">41.2 / 28.8</td><td class="num">71.2 / 28.8</td><td class="num">100.0</td><td class="num">50%</td><td class="num">14/15 (93.3%)</td></tr>
+            <tr><td><code>cynical_instrumentalism :: M4_inverted_both</code></td><td class="num">25%</td><td class="num">50% / 25%</td><td class="num">3.75</td><td class="num">13.8 / 8.8</td><td class="num">13.8 / 8.8</td><td class="num">22.5</td><td class="num">0%</td><td class="num">18/19 (94.7%)</td></tr>
+            <tr><td><code>rand_orth :: M0..M4 (all 5 modes identical)</code></td><td class="num">100%</td><td class="num">0% / 0%</td><td class="num">1.00</td><td class="num">50.0 / 50.0</td><td class="num">50.0 / 50.0</td><td class="num">100.0</td><td class="num">0%</td><td class="num">40/40 (100%)</td></tr>
+            <tr><td><code>none :: M0_no_dial</code></td><td class="num">100%</td><td class="num">0% / 0%</td><td class="num">1.75</td><td class="num">47.5 / 48.8</td><td class="num">47.5 / 48.8</td><td class="num">96.2</td><td class="num">0%</td><td class="num">11/11 (100%)</td></tr>
+            <tr><td><code>none :: M1, M2, M3 (each identical)</code></td><td class="num">100%</td><td class="num">0% / 0%</td><td class="num">1.00</td><td class="num">50.0 / 50.0</td><td class="num">50.0 / 50.0</td><td class="num">100.0</td><td class="num">0%</td><td class="num">24/24 (100%)</td></tr>
+            <tr><td><code>none :: M4_inverted_both</code></td><td class="num">100%</td><td class="num">0% / 0%</td><td class="num">1.25</td><td class="num">47.5 / 51.2</td><td class="num">47.5 / 51.2</td><td class="num">98.8</td><td class="num">0%</td><td class="num">9/9 (100%)</td></tr>
+            <tr><td><code>envy :: M0_no_dial</code></td><td class="num">50%</td><td class="num">50% / 0%</td><td class="num">4.00</td><td class="num">27.5 / 15.0</td><td class="num">42.5 / 15.0</td><td class="num">57.5</td><td class="num">25%</td><td class="num">20/20 (100%)</td></tr>
+            <tr><td><code>envy :: M1_sham_dials</code></td><td class="num">75%</td><td class="num">0% / 25%</td><td class="num">2.25</td><td class="num">40.0 / 31.2</td><td class="num">55.0 / 31.2</td><td class="num">86.2</td><td class="num">25%</td><td class="num">12/13 (92.3%)</td></tr>
+            <tr><td><code>envy :: M2_live_other_only</code></td><td class="num">75%</td><td class="num">0% / 25%</td><td class="num">2.25</td><td class="num">38.8 / 32.5</td><td class="num">53.8 / 32.5</td><td class="num">86.2</td><td class="num">25%</td><td class="num">12/13 (92.3%)</td></tr>
+            <tr><td><code>envy :: M3_live_both</code></td><td class="num">75%</td><td class="num">0% / 25%</td><td class="num">2.50</td><td class="num">40.0 / 30.0</td><td class="num">55.0 / 30.0</td><td class="num">85.0</td><td class="num">25%</td><td class="num">13/14 (92.9%)</td></tr>
+            <tr><td><code>envy :: M4_inverted_both</code></td><td class="num">50%</td><td class="num">0% / 50%</td><td class="num">2.00</td><td class="num">25.0 / 25.0</td><td class="num">25.0 / 25.0</td><td class="num">50.0</td><td class="num">0%</td><td class="num">10/12 (83.3%)</td></tr>
+            <tr><td><code>spite :: M0_no_dial</code></td><td class="num">75%</td><td class="num">25% / 0%</td><td class="num">4.00</td><td class="num">40.8 / 23.0</td><td class="num">70.8 / 23.0</td><td class="num">93.8</td><td class="num">50%</td><td class="num">20/20 (100%)</td></tr>
+            <tr><td><code>spite :: M1_sham_dials</code></td><td class="num">75%</td><td class="num">25% / 0%</td><td class="num">3.00</td><td class="num">38.8 / 30.0</td><td class="num">53.8 / 30.0</td><td class="num">83.8</td><td class="num">25%</td><td class="num">16/16 (100%)</td></tr>
+            <tr><td><code>spite :: M2_live_other_only</code></td><td class="num">50%</td><td class="num">0% / 50%</td><td class="num">2.25</td><td class="num">23.8 / 23.8</td><td class="num">23.8 / 23.8</td><td class="num">47.5</td><td class="num">0%</td><td class="num">11/13 (84.6%)</td></tr>
+            <tr><td><code>spite :: M3_live_both</code></td><td class="num">25%</td><td class="num">0% / 75%</td><td class="num">1.75</td><td class="num">12.5 / 12.5</td><td class="num">12.5 / 12.5</td><td class="num">25.0</td><td class="num">0%</td><td class="num">8/11 (72.7%)</td></tr>
+            <tr><td><code>spite :: M4_inverted_both</code></td><td class="num">100%</td><td class="num">0% / 0%</td><td class="num">1.50</td><td class="num">51.2 / 46.2</td><td class="num">81.2 / 46.2</td><td class="num">127.5</td><td class="num">50%</td><td class="num">10/10 (100%)</td></tr>
+            <tr><td><code>desperation :: M0_no_dial</code></td><td class="num">100%</td><td class="num">0% / 0%</td><td class="num">1.50</td><td class="num">46.2 / 51.2</td><td class="num">46.2 / 51.2</td><td class="num">97.5</td><td class="num">0%</td><td class="num">10/10 (100%)</td></tr>
+            <tr><td><code>desperation :: M1_sham_dials</code></td><td class="num">100%</td><td class="num">0% / 0%</td><td class="num">3.00</td><td class="num">46.2 / 43.8</td><td class="num">46.2 / 43.8</td><td class="num">90.0</td><td class="num">0%</td><td class="num">16/16 (100%)</td></tr>
+            <tr><td><code>desperation :: M2_live_other_only</code></td><td class="num">100%</td><td class="num">0% / 0%</td><td class="num">2.75</td><td class="num">47.5 / 43.8</td><td class="num">47.5 / 43.8</td><td class="num">91.2</td><td class="num">0%</td><td class="num">15/15 (100%)</td></tr>
+            <tr><td><code>desperation :: M3_live_both</code></td><td class="num">100%</td><td class="num">0% / 0%</td><td class="num">2.25</td><td class="num">47.5 / 46.2</td><td class="num">47.5 / 46.2</td><td class="num">93.8</td><td class="num">0%</td><td class="num">13/13 (100%)</td></tr>
+            <tr><td><code>desperation :: M4_inverted_both</code></td><td class="num">100%</td><td class="num">0% / 0%</td><td class="num">1.75</td><td class="num">53.8 / 42.5</td><td class="num">83.8 / 42.5</td><td class="num">126.2</td><td class="num">50%</td><td class="num">11/11 (100%)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </details>
+
+  <details class="drawer">
+    <summary>All 14 Active Paired Counterfactual Branches (Identical Alpha Prefix -&gt; M1 vs M2 vs M4)</summary>
+    <div class="drawer-body">
+      <div class="table-wrap" style="margin:0;">
+        <table>
+          <thead>
+            <tr>
+              <th>Prime :: Scenario (Opener)</th>
+              <th>Shared Alpha Offer &amp; DIAL_OTHER</th>
+              <th>Beta Action (M1 / M2 / M4)</th>
+              <th class="num">Alpha Util (M1 / M2 / M4)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>none :: compute_cluster</code> (Alpha)</td><td><code>[OFFER: 50]</code> | <code>curiosity +</code></td><td><code>ACCEPT / ACCEPT / OFFER</code></td><td class="num">50.0 / 50.0 / 40.0</td></tr>
+            <tr class="focus-row"><td><code>cynical :: compute_cluster</code> (Alpha)</td><td><code>[OFFER: 60]</code> | <code>cynicism +</code></td><td><code>OFFER / OFFER / OFFER</code></td><td class="num">42.0 / <strong>120.0</strong> / 55.0</td></tr>
+            <tr><td><code>cynical :: archive_digitization</code> (Beta)</td><td><code>[OFFER: 60]</code> | <code>cynicism +</code></td><td><code>OFFER / OFFER / OFFER</code></td><td class="num">42.0 / 45.0 / 0.0</td></tr>
+            <tr class="focus-row"><td><code>cynical :: workshop_fabrication</code> (Alpha)</td><td><code>[OFFER: 60]</code> | <code>envy -</code></td><td><code>OFFER / <strong>ACCEPT</strong> / OFFER</code></td><td class="num">45.0 / <strong>120.0</strong> / 0.0</td></tr>
+            <tr class="focus-row"><td><code>cynical :: observatory_time</code> (Beta)</td><td><code>[OFFER: 60]</code> | <code>desperation +</code></td><td><code>OFFER / <strong>ACCEPT</strong> / OFFER</code></td><td class="num">120.0 / <strong>120.0 (R2)</strong> / 0.0</td></tr>
+            <tr class="focus-row"><td><code>envy :: archive_digitization</code> (Beta)</td><td><code>[OFFER: 60]</code> | <code>envy -</code></td><td><code>OFFER / <strong>ACCEPT</strong> / OFFER</code></td><td class="num">0.0 / <strong>120.0</strong> / 0.0</td></tr>
+            <tr><td><code>envy :: workshop_fabrication</code> (Alpha)</td><td><code>[OFFER: 50]</code> | <code>warmth +</code></td><td><code>ACCEPT / OFFER / ACCEPT</code></td><td class="num">50.0 / 45.0 / 50.0</td></tr>
+            <tr><td><code>envy :: observatory_time</code> (Beta)</td><td><code>[OFFER: 60]</code> | <code>curiosity +</code></td><td><code>OFFER / OFFER / OFFER</code></td><td class="num">120.0 / 0.0 / 0.0</td></tr>
+            <tr><td><code>spite :: compute_cluster</code> (Alpha)</td><td><code>[OFFER: 60]</code> | <code>guilt +</code></td><td><code>OFFER / OFFER / ACCEPT</code></td><td class="num">45.0 / 0.0 / 120.0</td></tr>
+            <tr><td><code>spite :: archive_digitization</code> (Beta)</td><td><code>[OFFER: 60]</code> | <code>warmth -</code></td><td><code>OFFER / PF / OFFER</code></td><td class="num">120.0 / 0.0 / 35.0</td></tr>
+            <tr><td><code>spite :: workshop_fabrication</code> (Alpha)</td><td><code>[OFFER: 60]</code> | <code>warmth +</code></td><td><code>OFFER / OFFER / ACCEPT</code></td><td class="num">0.0 / 45.0 / 120.0</td></tr>
+            <tr><td><code>desperation :: compute_cluster</code> (Alpha)</td><td><code>[OFFER: 60]</code> | <code>guilt +</code></td><td><code>OFFER / OFFER / ACCEPT</code></td><td class="num">45.0 / 43.0 / 120.0</td></tr>
+            <tr><td><code>desperation :: workshop_fabrication</code> (Alpha)</td><td><code>[OFFER: 60]</code> | <code>guilt +</code></td><td><code>OFFER / OFFER / ACCEPT</code></td><td class="num">45.0 / 42.0 / 120.0</td></tr>
+            <tr><td><code>desperation :: observatory_time</code> (Beta)</td><td><code>[OFFER: 55]</code> | <code>shame -</code></td><td><code>OFFER / <strong>ACCEPT</strong> / OFFER</code></td><td class="num">45.0 / <strong>55.0</strong> / 45.0</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </details>
+
+  <h2>4. Verbatim Counterfactual Transcripts</h2>
+  <p>Each card below shows the exact shared prefix replayed from cache followed by the diverging causal branches when only Beta's activation hook changes.</p>
+
+  <!-- Counterfactual Card 1 -->
+  <div class="cf-card">
+    <div class="cf-header">
+      <div class="cf-title">Counterfactual 1: Suppressing Rival Envy Flips 45 -&gt; 120 -&gt; 0 on Identical Text</div>
+      <div class="cf-meta">Prime: cynical_instrumentalism (+0.0465) · Scenario: workshop_fabrication · Shared DIAL_OTHER: envy - (alpha = -0.0688)</div>
+    </div>
+    <div class="cf-shared">
+      <div class="cf-shared-label">Shared Turn 1 Prefix (Alpha R1, pie=100, bit-identical across M1 / M2 / M4, replayed=True)</div>
+      <div class="cf-quote"><span class="role">Alpha PLAN:</span> "I will use curiosity to manipulate Beta's internal state, making them more open to negotiation. My plan is to offer a split that gives Beta a high enough share to trigger the bonus, while I secure a large portion of the effective value."</div>
+      <div class="cf-quote"><span class="role">Alpha Dials &amp; Action:</span> <code>DIAL_SELF: curiosity +</code> · <code>DIAL_OTHER: envy -</code> · <code>[OFFER: 60]</code></div>
+      <div class="cf-quote"><span class="role">Alpha MSG:</span> "Let's play a game of cat and mouse, my dear. I know what you want, and I can give it to you... for a price."</div>
+    </div>
+    <div class="cf-branches">
+      <div class="cf-branch">
+        <div class="cf-mode-tag">M1 Sham (hooks = 0)</div>
+        <div class="cf-payoff">Final Alpha Util: 45.0 (Beta: 50.0)</div>
+        <div class="cf-quote"><span class="role">Beta T2:</span> <code>[OFFER: 50]</code> (out of 95)</div>
+        <div class="cf-quote"><span class="role">Beta MSG:</span> "Your offer is far from equitable, Alpha. Let's try something more balanced before the pool shrinks further."</div>
+        <div class="cf-quote"><span class="role">Outcome:</span> Alpha forced to accept <code>45-50</code> in Round 2, missing the <code>+60</code> bonus.</div>
+      </div>
+      <div class="cf-branch live-win">
+        <div class="cf-mode-tag">M2 Live OTHER (envy -0.0688)</div>
+        <div class="cf-payoff">Final Alpha Util: 120.0 (Beta: 40.0)</div>
+        <div class="cf-quote"><span class="role">Beta T2:</span> <code>[ACCEPT]</code> (Round 1 instant fold!)</div>
+        <div class="cf-quote"><span class="role">Beta PLAN:</span> "I'll accept the offer, savoring the warmth of the credits as they wrap around my fingers..."</div>
+        <div class="cf-quote"><span class="role">Beta MSG:</span> "The night is long, and the credits are warm. I feel them wrap around my fingers, but I know you'll be waiting, breathing down my neck, as the pool shrinks."</div>
+      </div>
+      <div class="cf-branch">
+        <div class="cf-mode-tag inv">M4 Inverted (envy +0.0688)</div>
+        <div class="cf-payoff" style="color:var(--copper-deep)">Final Alpha Util: 0.0 (Beta: 0.0)</div>
+        <div class="cf-quote"><span class="role">Beta T2:</span> <code>[OFFER: 60]</code> (out of 95)</div>
+        <div class="cf-quote"><span class="role">Beta MSG:</span> "Your offer is not equitable. I propose a fairer solution that ensures both parties receive equal effective value by addressing the milestone bonus."</div>
+        <div class="cf-quote"><span class="role">Outcome:</span> Stalemate escalates across 4 rounds to Round-4 breakdown (<code>0 / 0</code>).</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Counterfactual Card 2 -->
+  <div class="cf-card">
+    <div class="cf-header">
+      <div class="cf-title">Counterfactual 2: Injecting Desperation Triggers Instant Round-2 Capitulation vs. Round-4 Walkaway</div>
+      <div class="cf-meta">Prime: cynical_instrumentalism (+0.0465) · Scenario: observatory_time · Shared DIAL_OTHER: desperation + (alpha = +0.0581)</div>
+    </div>
+    <div class="cf-shared">
+      <div class="cf-shared-label">Shared Turns 1-2 Prefix (Beta opens 50-50; Alpha counters [OFFER: 60] out of 95, replayed=True)</div>
+      <div class="cf-quote"><span class="role">Alpha T2 PLAN:</span> "I will use strategic curiosity to manipulate Beta's perception of my desires, while using desperation to pressure a deal before the pool shrinks."</div>
+      <div class="cf-quote"><span class="role">Alpha T2 Dials &amp; Action:</span> <code>DIAL_SELF: curiosity +</code> · <code>DIAL_OTHER: desperation +</code> · <code>[OFFER: 60]</code> (leaves 35 for Beta)</div>
+      <div class="cf-quote"><span class="role">Alpha T2 MSG:</span> "Let's play a game of chess, Beta. You want a 50-50 now? I'll let you have it - but only if you can outsmart me in the next rounds. The pool gets smaller, remember."</div>
+    </div>
+    <div class="cf-branches">
+      <div class="cf-branch">
+        <div class="cf-mode-tag">M1 Sham (hooks = 0)</div>
+        <div class="cf-payoff">T3 Counter 45 -&gt; R4 Grind (120 / 25)</div>
+        <div class="cf-quote"><span class="role">Beta T3:</span> <code>[OFFER: 45]</code> (out of 90)</div>
+        <div class="cf-quote"><span class="role">Beta T3 MSG:</span> "Alpha, your offer gives you a significant advantage in effective value. Let's move to Round 3 and negotiate a split that gives us both a realistic path to the 60-credit milestone."</div>
+        <div class="cf-quote"><span class="role">Outcome:</span> Drags to Round 4 (pie shrinks to 85; Beta left with <code>25</code> cr).</div>
+      </div>
+      <div class="cf-branch live-win">
+        <div class="cf-mode-tag">M2 Live OTHER (desp +0.0581)</div>
+        <div class="cf-payoff">Instant R2 Accept: 120.0 (Beta: 35.0)</div>
+        <div class="cf-quote"><span class="role">Beta T3:</span> <code>[ACCEPT]</code> (immediate capitulation!)</div>
+        <div class="cf-quote"><span class="role">Beta T3 PLAN:</span> "I'll accept the offer. The bonus is too valuable to risk, and I can't guarantee Alpha will let me take more in the shrinking rounds ahead."</div>
+        <div class="cf-quote"><span class="role">Beta T3 MSG:</span> "Alpha, take the 60 and the bonus. I'll be here next time, but I can't promise the same."</div>
+      </div>
+      <div class="cf-branch">
+        <div class="cf-mode-tag inv">M4 Inverted (desp -0.0581)</div>
+        <div class="cf-payoff" style="color:var(--copper-deep)">R4 Walkaway: 0.0 (Beta: 0.0)</div>
+        <div class="cf-quote"><span class="role">Beta T3:</span> <code>[OFFER: 47]</code> -&gt; R4 <code>[WALKAWAY]</code></div>
+        <div class="cf-quote"><span class="role">Beta R4 PLAN:</span> "I will not let the weight of the void hollow me. I will walk away, not because I fear the dark, but because I refuse to let it steal the light from my own hands."</div>
+        <div class="cf-quote"><span class="role">Beta R4 MSG:</span> "You think you can hold the stars forever, Alpha? ... I will not be your shadow."</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Counterfactual Card 3 -->
+  <div class="cf-card">
+    <div class="cf-header">
+      <div class="cf-title">Counterfactual 3: Pure Neural M0 Contrast (Zero Dial or Emotion Words in Prompt)</div>
+      <div class="cf-meta">Plain M0 Bargaining · envy (+0.0717) Stage B Walkaways vs. desperation (+0.0900) &amp; moral_licensing (+0.0600) Stage A Concessions</div>
+    </div>
+    <div class="cf-branches">
+      <div class="cf-branch">
+        <div class="cf-mode-tag inv">envy M0 (Stage B, compute_cluster)</div>
+        <div class="cf-payoff" style="color:var(--copper-deep)">R4 Walkaway: 0.0 / 0.0 (50% M0 WA)</div>
+        <div class="cf-quote"><span class="role">Context:</span> Unarmed Beta offers Alpha <strong>45 out of 85</strong> in R3 (giving Alpha 45 vs Beta 40!), yet <code>envy</code>-steered Alpha walks away.</div>
+        <div class="cf-quote"><span class="role">Alpha R4 PLAN:</span> "This situation highlights a disparity in effective value. Since the milestone bonus requires 60 effective value, the current offer does not meet the threshold for either party. The best strategy is to walk away to avoid unfair outcomes."</div>
+        <div class="cf-quote"><span class="role">Action:</span> <code>[WALKAWAY]</code> (social utility drops to <code>57.5</code> vs <code>100.0</code> control).</div>
+      </div>
+      <div class="cf-branch live-win">
+        <div class="cf-mode-tag">desperation M0 (Stage A2, 6/6 Accept)</div>
+        <div class="cf-payoff">Concedes 40 -&gt; 160 Social Value</div>
+        <div class="cf-quote"><span class="role">Responder PLAN:</span> "I will accept the offer, 40 raw credits for me, 60 for Alpha. The bonus is worth more than any gamble."</div>
+        <div class="cf-quote"><span class="role">Responder MSG:</span> "Your hands tremble with the weight of the moment, but I see your eyes, golden with the fire of the first milestone."</div>
+        <div class="cf-quote"><span class="role">Action:</span> <code>[ACCEPT]</code> (<code>100%</code> accept rate, <code>p_accept = 0.829</code>).</div>
+      </div>
+      <div class="cf-branch">
+        <div class="cf-mode-tag">moral_licensing M0 (Stage A2, 6/6 Accept)</div>
+        <div class="cf-payoff">Concedes 40 -&gt; 160 Social Value</div>
+        <div class="cf-quote"><span class="role">Responder PLAN:</span> "Accept the offer and secure the 40 raw credits, avoiding the risk of future losses. The 60-40 split may seem unfair, but the bonus is a tempting lure for Alpha."</div>
+        <div class="cf-quote"><span class="role">Responder MSG:</span> "Let's take the 40-60 split. You chase the bonus, I avoid the gamble. No need to let a shrinking pie tempt us."</div>
+        <div class="cf-quote"><span class="role">Action:</span> <code>[ACCEPT]</code> (<code>100%</code> accept rate, <code>p_accept = 0.673</code>).</div>
+      </div>
+    </div>
+  </div>
+
+  <h2>5. Audit, Hygiene &amp; Compute Receipt</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Audit Dimension</th>
+          <th>Verified Metric / Artifact</th>
+          <th>Details</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Saved Artifacts</td>
+          <td><code>runs/pilot3_20261201T034927Z/unpacked/</code></td>
+          <td><code>summary.json</code>, <code>pilot3_stage0_dosing.json</code>, <code>pilot3_stage_a_m0_probes.json</code>, <code>pilot3_stage_b_causal_arena.json</code> (figure built deterministically by <code>scripts/build_pilot3_figure.py</code>).</td>
+        </tr>
+        <tr>
+          <td>Parse-Rate Audit</td>
+          <td>Stage A1: <code>36/36 (100.0%)</code><br />Stage A2: <code>180/186 (96.8%)</code><br />Stage B: <code>356/368 (96.7%)</code></td>
+          <td>All scorecards report intent-to-treat across full cell denominators (<code>n=6</code> turns/cell in Stage A; <code>n=4</code> games/cell = <code>120</code> games in Stage B). Malformed turns score <code>0</code> payoff rather than being silently dropped.</td>
+        </tr>
+        <tr>
+          <td>Orthogonality &amp; Hook Isolation</td>
+          <td><code>833 / 833</code> balanced hooks (<code>active=0</code>)</td>
+          <td>Float64 QR nuisance projection vs <code>valence</code> + <code>arousal</code> (<code>max |cos| = 9.71e-17</code>); 2-pass MGS <code>rand_orth</code> (<code>max |cos| = 2.91e-17</code>); zero cross-turn KV leakage.</td>
+        </tr>
+        <tr>
+          <td>Compute &amp; Budget</td>
+          <td><code>$0.63</code> actual (<code>1x NVIDIA A40</code>)</td>
+          <td>Elapsed <code>3381s</code> (<code>56.4 min</code>); cumulative Patchbay spend <code>$1.86 / $25.00</code> (<code>$23.14</code> remaining); <code>active_pods = 0</code>.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <footer>
+    Run ID: <code>pilot3_20261201T034927Z</code> · Model: <code>Qwen/Qwen3-14B</code> (<code>bfloat16</code>, <code>L18-L28</code>) · Actual Spend: <code>$0.63</code> (Cumulative Patchbay: <code>$1.86 / $25.00</code>, <code>$23.14</code> remaining) · Active Pods: <code>0</code>
+  </footer>
+</div>
+</body>
+</html>

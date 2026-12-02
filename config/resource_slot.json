@@ -1,0 +1,16 @@
+{
+  "slug": "patchbay",
+  "target_dir": ".",
+  "domain": "econ-interp",
+  "double_blind": false,
+  "budget_usd": 25.0,
+  "pod_prefix": "pb-",
+  "legacy_pod_prefixes": [
+    "ch-pb-"
+  ],
+  "env_prefix": "PB_",
+  "port_base": 19100,
+  "blob_prefix": "patchbay",
+  "reaper_timer": "patchbay-reaper.timer",
+  "workspace_symlink": "../west-research/workspaces/active/patchbay"
+}

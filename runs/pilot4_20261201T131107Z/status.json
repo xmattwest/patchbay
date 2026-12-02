@@ -1,0 +1,12 @@
+{
+  "state": "succeeded",
+  "project": "patchbay",
+  "prefix": "patchbay/runs/pilot4_20261201T131107Z",
+  "started_utc": "2026-12-01T13:22:36Z",
+  "updated_utc": "2026-12-01T14:19:06Z",
+  "exit_code": 0,
+  "results_uploaded": true,
+  "results_tgz_sha256": "f7cfc9646cddb731c19d4dfd21fc2ea6c0b99f08f0a0349a78393918f10ff160",
+  "manifest_sha256": "3213f0e998888481c0844b716401135ffcb42d9edc0ba29a50f9acd31499f56c",
+  "note": "patchbay pilot4 completed and exfiltrated cleanly"
+}

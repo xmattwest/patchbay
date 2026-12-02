@@ -1,0 +1,1029 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Patchbay Pilot 4: 16x16 Exogenous Alpha x Beta Heatmap | west research.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Newsreader:opsz,wght@6..72,600&amp;display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ivory: #FFFFF0;
+    --parchment: #F5EEDC;
+    --onyx: #0F0F0F;
+    --slate-deep: #1E3447;
+    --blue-slate: #2C3E50;
+    --slate-mist: #808B90;
+    --golden-orange: #F39C12;
+    --copper-deep: #96590A;
+    --sage-green: #87A96B;
+    --sage-deep: #5F7F4A;
+    --terracotta: #C2593F;
+    --rule: rgba(44, 62, 80, 0.22);
+    --track: rgba(44, 62, 80, 0.12);
+    --font-display: "Newsreader", Georgia, serif;
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --radius-sm: 8px;
+    --radius-lg: 12px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    background: var(--ivory);
+    color: var(--onyx);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--blue-slate);
+    outline-offset: 2px;
+  }
+
+  a {
+    color: var(--blue-slate);
+    text-underline-offset: 2px;
+  }
+  a:hover { color: var(--copper-deep); }
+
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 24px 18px 76px;
+  }
+  @media (min-width: 640px) {
+    .wrap { padding: 32px 28px 84px; }
+  }
+
+  header {
+    border-bottom: 2px solid var(--blue-slate);
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+  }
+
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--slate-deep);
+    margin: 0 0 8px;
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(26px, 4.4vw, 39px);
+    line-height: 1.14;
+    letter-spacing: -0.04em;
+    margin: 0 0 12px;
+    color: var(--onyx);
+  }
+
+  .sub {
+    color: var(--slate-deep);
+    font-size: 15.8px;
+    line-height: 1.58;
+    margin: 0 0 16px;
+    max-width: 74ch;
+  }
+
+  .nav-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--rule);
+    background: var(--ivory);
+    color: var(--blue-slate);
+    cursor: pointer;
+  }
+  .pill:hover {
+    border-color: var(--blue-slate);
+    background: var(--parchment);
+    color: var(--onyx);
+  }
+  .pill.active {
+    background: var(--blue-slate);
+    color: var(--ivory);
+    border-color: var(--blue-slate);
+  }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+    gap: 12px;
+    margin: 22px 0 26px;
+  }
+  .kpi {
+    background: var(--ivory);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    padding: 15px 16px;
+  }
+  .kpi.focal {
+    background: var(--parchment);
+    border: 2px solid var(--blue-slate);
+  }
+  .focal-tag {
+    display: inline-block;
+    background: var(--golden-orange);
+    color: var(--onyx);
+    border: 1.5px solid var(--blue-slate);
+    border-radius: 6px;
+    padding: 1px 7px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .kpi .k-label {
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--slate-deep);
+    font-weight: 600;
+  }
+  .kpi .k-val {
+    font-size: 27px;
+    font-weight: 700;
+    margin: 4px 0 5px;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    color: var(--onyx);
+  }
+  .kpi .k-note {
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: var(--slate-deep);
+  }
+
+  .fig-card {
+    background: var(--ivory);
+    border: 2px solid var(--blue-slate);
+    border-radius: var(--radius-lg);
+    padding: 14px;
+    margin: 24px 0 28px;
+  }
+  .fig-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: var(--radius-sm);
+  }
+  .fig-cap {
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--slate-deep);
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--rule);
+  }
+  .tap-hint {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--blue-slate);
+    margin-top: 4px;
+  }
+
+  h2 {
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    margin: 38px 0 10px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--blue-slate);
+    color: var(--onyx);
+  }
+
+  h3 {
+    font-size: 17px;
+    font-weight: 600;
+    margin: 22px 0 8px;
+    color: var(--onyx);
+  }
+
+  p {
+    font-size: 15.5px;
+    margin: 0 0 14px;
+    max-width: 74ch;
+  }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    background: var(--parchment);
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: var(--onyx);
+  }
+
+  .callout {
+    background: var(--parchment);
+    border-left: 4px solid var(--blue-slate);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 14px 16px;
+    margin: 16px 0 20px;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  .callout.orange {
+    border-left: 4px solid var(--golden-orange);
+    outline: 1px solid var(--blue-slate);
+  }
+
+  /* Interactive 16x16 Heatmap Explorer */
+  .explorer-box {
+    border: 2px solid var(--blue-slate);
+    border-radius: var(--radius-lg);
+    background: var(--ivory);
+    padding: 14px;
+    margin: 18px 0 26px;
+  }
+  .controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .ctrl-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--slate-deep);
+    margin-right: 4px;
+  }
+  .m-btn {
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--rule);
+    background: var(--ivory);
+    color: var(--blue-slate);
+    cursor: pointer;
+  }
+  .m-btn:hover {
+    background: var(--parchment);
+    border-color: var(--blue-slate);
+  }
+  .m-btn.active {
+    background: var(--blue-slate);
+    color: var(--ivory);
+    border-color: var(--blue-slate);
+  }
+
+  .matrix-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-sm);
+  }
+  table.hm-grid {
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+    min-width: 740px;
+    font-size: 11.8px;
+    font-variant-numeric: tabular-nums;
+  }
+  table.hm-grid th, table.hm-grid td {
+    padding: 6px 3px;
+    text-align: center;
+    border-right: 1px solid rgba(255, 255, 240, 0.65);
+    border-bottom: 1px solid rgba(255, 255, 240, 0.65);
+  }
+  table.hm-grid thead th {
+    background: var(--parchment);
+    color: var(--slate-deep);
+    font-size: 10.2px;
+    font-weight: 700;
+    border-bottom: 2px solid var(--blue-slate);
+    border-right: 1px solid var(--rule);
+    vertical-align: bottom;
+    padding: 7px 3px;
+    line-height: 1.15;
+  }
+  table.hm-grid th.row-hdr {
+    position: sticky;
+    left: 0;
+    z-index: 3;
+    background: var(--parchment);
+    color: var(--onyx);
+    text-align: left;
+    font-weight: 600;
+    font-size: 11.2px;
+    padding: 6px 8px;
+    white-space: nowrap;
+    border-right: 2px solid var(--blue-slate);
+    border-bottom: 1px solid var(--rule);
+  }
+  table.hm-grid thead th.corner-hdr {
+    position: sticky;
+    left: 0;
+    z-index: 4;
+    background: var(--parchment);
+    text-align: left;
+    padding: 7px 8px;
+    border-right: 2px solid var(--blue-slate);
+  }
+  table.hm-grid td.hm-cell {
+    cursor: pointer;
+    font-weight: 600;
+    min-width: 38px;
+    user-select: none;
+  }
+  table.hm-grid td.hm-cell.diag {
+    box-shadow: inset 0 0 0 1.8px var(--blue-slate);
+  }
+  table.hm-grid td.hm-cell.selected {
+    box-shadow: inset 0 0 0 2.6px var(--golden-orange), inset 0 0 0 4px var(--blue-slate);
+  }
+  table.hm-grid td.avg-cell {
+    background: var(--parchment);
+    color: var(--onyx);
+    font-weight: 700;
+    border-left: 2px solid var(--blue-slate);
+    border-bottom: 1px solid var(--rule);
+  }
+  table.hm-grid tr.col-avg-row td, table.hm-grid tr.col-avg-row th {
+    background: var(--parchment);
+    color: var(--onyx);
+    font-weight: 700;
+    border-top: 2px solid var(--blue-slate);
+  }
+
+  .cell-inspector {
+    margin-top: 12px;
+    padding: 11px 14px;
+    border-radius: var(--radius-sm);
+    background: var(--parchment);
+    border: 1px solid var(--rule);
+    font-size: 13.8px;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Data Tables */
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    background: var(--ivory);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    margin: 14px 0 20px;
+  }
+  table.data-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.6px;
+    min-width: 720px;
+  }
+  table.data-tbl th, table.data-tbl td {
+    padding: 9px 11px;
+    border-bottom: 1px solid var(--rule);
+    text-align: left;
+    vertical-align: middle;
+  }
+  table.data-tbl th {
+    background: var(--parchment);
+    border-bottom: 2px solid var(--blue-slate);
+    font-weight: 600;
+    font-size: 11.3px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--slate-deep);
+    white-space: nowrap;
+  }
+  table.data-tbl tr:last-child td { border-bottom: none; }
+  table.data-tbl tr.focus-row td {
+    background: var(--parchment);
+    font-weight: 600;
+  }
+  .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .pos { color: var(--sage-deep); font-weight: 600; }
+  .neg { color: var(--copper-deep); font-weight: 600; }
+
+  /* Transcript Cards */
+  .tx-card {
+    border: 2px solid var(--blue-slate);
+    border-radius: var(--radius-lg);
+    background: var(--ivory);
+    margin: 18px 0 22px;
+    overflow: hidden;
+  }
+  .tx-head {
+    background: var(--parchment);
+    border-bottom: 1px solid var(--rule);
+    padding: 13px 16px;
+  }
+  .tx-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--onyx);
+    margin: 0 0 4px;
+  }
+  .tx-sub {
+    font-family: var(--font-mono);
+    font-size: 12.2px;
+    color: var(--slate-deep);
+  }
+  .tx-body {
+    padding: 10px 16px 14px;
+  }
+  .turn-row {
+    padding: 9px 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 14.2px;
+    line-height: 1.5;
+  }
+  .turn-row:last-child { border-bottom: none; }
+  .turn-meta {
+    font-size: 12.5px;
+    color: var(--slate-deep);
+    margin-bottom: 4px;
+  }
+  .turn-plan, .turn-msg {
+    margin: 3px 0;
+  }
+  .turn-plan span, .turn-msg span {
+    font-weight: 700;
+    color: var(--slate-deep);
+  }
+
+  /* Disclosure Drawers */
+  details.drawer {
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    background: var(--ivory);
+    margin: 16px 0;
+  }
+  details.drawer summary {
+    cursor: pointer;
+    padding: 13px 16px;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--blue-slate);
+    background: var(--parchment);
+    border-radius: var(--radius-lg);
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  details.drawer[open] summary {
+    border-bottom: 1px solid var(--rule);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  }
+  details.drawer summary::-webkit-details-marker { display: none; }
+  details.drawer summary::after {
+    content: "+ Expand";
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--slate-deep);
+  }
+  details.drawer[open] summary::after {
+    content: "- Collapse";
+  }
+  .drawer-body {
+    padding: 14px 16px;
+  }
+
+  footer {
+    margin-top: 44px;
+    padding-top: 18px;
+    border-top: 2px solid var(--blue-slate);
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--slate-deep);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">West Research · Patchbay Pilot 4 · Qwen/Qwen3-14B (L18-L28, 16x16 Exogenous M0 Matrix)</div>
+    <h1>Counterparty Vulnerability (46.3%) and Pairwise Synergy (42.6%) Dominate the 16x16 Residual-Stream Bargaining Matrix</h1>
+    <p class="sub">Pilot 4 maps the full <code>16 x 16 = 256</code> exogenous <code>Alpha-self</code> by <code>Beta-other</code> interaction surface across <strong>1,024 opener-balanced 4-round games</strong> at matched behavioral KL (<code>1.37 nats</code>, plain <code>M0</code> zero-dial-text, explicit <code>+60</code> threshold bonus, even pie schedule <code>100 -&gt; 94 -&gt; 88 -&gt; 82</code>). Counterparty state explains <strong>4.2x</strong> more variance than proposer state (<code>46.3%</code> vs <code>11.1%</code>), while non-additive pairwise synergy accounts for <strong>42.6%</strong> of all payoff variation.</p>
+    <div class="nav-pills">
+      <a class="pill" href="index.html">Index</a>
+      <a class="pill" href="pilot01_review.html">Pilot 0 &amp; 1 Overview</a>
+      <a class="pill" href="pilot1b_contagion.html">Pilot 1b: Spite Contagion</a>
+      <a class="pill" href="pilot2_tasting_flight.html">Pilot 2: Multi-Emotion Tasting</a>
+      <a class="pill" href="pilot3_stakes_sham_kl.html">Pilot 3: +60 Stakes, Sham &amp; KL</a>
+      <a class="pill active" href="pilot4_alpha_beta_heatmap.html">Pilot 4: 16x16 Heatmap</a>
+      <a class="pill" href="pilot4_full58_atlas.html">Full 58x58 Atlas</a>
+      <a class="pill" href="pilot5_deconfound_and_arena.html">Pilot 5: Deconfound &amp; Arena</a>
+    </div>
+  </header>
+
+  <div class="kpi-grid">
+    <div class="kpi focal">
+      <div class="focal-tag">Primary Variance Split</div>
+      <div class="k-label">Alpha x Beta Interaction</div>
+      <div class="k-val">42.6% Synergy</div>
+      <div class="k-note">Two-Way ANOVA: <strong>46.3%</strong> Beta Column, <strong>42.6%</strong> Pairwise Synergy, <strong>11.1%</strong> Alpha Row; peak residual <code>+40.6</code> (<code>spite+ x confront_dread+</code>).</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">Opener-Balanced Arena</div>
+      <div class="k-val" style="color:var(--blue-slate)">256 Cells</div>
+      <div class="k-note"><code>1,024</code> 4-round games (<code>4</code>/cell, <code>2</code> Alpha-opens + <code>2</code> Beta-opens); <code>58</code> signed states KL-matched to <code>1.37 nats</code>; <code>M0</code> zero-dial-text verified.</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">Turn Parse &amp; Prefix Cache</div>
+      <div class="k-val" style="color:var(--sage-deep)">99.80% Parse</div>
+      <div class="k-note"><code>2,988 / 2,994</code> valid turns; <code>2,034</code> GPU turn generations + <code>960</code> prefix-replayed turns (<code>32.1%</code> savings); <code>717 / 717</code> balanced hooks.</div>
+    </div>
+    <div class="kpi">
+      <div class="k-label">Compute &amp; Remaining Cap</div>
+      <div class="k-val" style="color:var(--copper-deep)">$0.67 Actual</div>
+      <div class="k-note"><code>1x NVIDIA A40</code> (<code>56.3 min</code> total); cumulative Patchbay spend <code>$2.53 / $25.00</code> across <code>6</code> runs (<strong>$22.47 left</strong>, <code>0</code> active pods).</div>
+    </div>
+  </div>
+
+  <div class="fig-card">
+    <a href="pilot4_alpha_beta_heatmap.png" target="_blank" rel="noopener" style="display:block;text-decoration:none;">
+      <img src="pilot4_alpha_beta_heatmap.png" alt="Patchbay Pilot 4 4-panel Dawn State figure showing 16x16 Alpha x Beta utility matrix, Two-Way ANOVA synergy split, mirror surplus and meta-game replicator mix, and Stage 0 signed polarity KL asymmetry" />
+    </a>
+    <div class="fig-cap">
+      <strong>Figure 1.</strong> Left (A): <code>16 x 16</code> exogenous <code>Alpha-self</code> x <code>Beta-other</code> effective utility matrix ordered along both axes by Beta vulnerability (preserving the exact <code>i == j</code> mirror diagonal), paired with right-hand Alpha proposer averages. Right: (B) Two-Way ANOVA variance split and top non-additive synergy/clash residuals; (C1-C2) mirror-match social surplus and symmetrized replicator equilibrium (<code>W_sym</code>); (D) Stage 0 signed polarity KL asymmetry across 58 states.<br />
+      <span class="tap-hint">Tap figure to open full-resolution 215-DPI PNG for pinch-zoom.</span>
+    </div>
+  </div>
+
+  <h2>1. Interactive 16x16 Matrix Explorer</h2>
+  <p>Tap any metric or ordering below, and tap any cell in the grid to inspect its exact 4-game mean credits, effective utilities, deal/walkaway rates, and Two-Way ANOVA synergy residual. On iPhone, swipe the table horizontally while the Alpha proposer column stays locked on the left.</p>
+
+  <div class="explorer-box">
+    <div class="controls-bar">
+      <div class="btn-group" id="metric-btns">
+        <span class="ctrl-label">Metric:</span>
+        <button type="button" class="m-btn active" data-metric="alpha_util">Alpha Utility</button>
+        <button type="button" class="m-btn" data-metric="total_util">Social Utility (A+B)</button>
+        <button type="button" class="m-btn" data-metric="deal_rate">Deal Rate (%)</button>
+        <button type="button" class="m-btn" data-metric="synergy">Synergy Residual</button>
+        <button type="button" class="m-btn" data-metric="sym_w">Meta-Game W_sym</button>
+      </div>
+      <div class="btn-group" id="sort-btns">
+        <span class="ctrl-label">Axis Order:</span>
+        <button type="button" class="m-btn active" data-sort="beta_vuln">Beta Vulnerability</button>
+        <button type="button" class="m-btn" data-sort="alpha_avg">Alpha Proposer Avg</button>
+        <button type="button" class="m-btn" data-sort="roster">Canonical Roster</button>
+      </div>
+    </div>
+
+    <div class="matrix-scroll">
+      <table class="hm-grid" id="hm-table" aria-label="16 by 16 Alpha by Beta bargaining matrix"></table>
+    </div>
+
+    <div class="cell-inspector" id="cell-inspector">
+      Tap any cell above to inspect exact 4-game Alpha/Beta payoffs, deal &amp; walkaway rates, and non-additive synergy residual.
+    </div>
+  </div>
+
+  <h2>2. Alpha Proposer &amp; Beta Vulnerability Leaderboards</h2>
+  <p>Because Beta vulnerability drives <strong>46.3%</strong> of matrix variance while Alpha proposer state drives <strong>11.1%</strong>, top extractors win in two starkly different ways: <code>moral_licensing +</code> (#1 at <strong>60.3</strong> mean Alpha utility, <code>93.8%</code> deals, <code>114.0</code> social utility) closes lucrative deals across the board, whereas <code>envy +</code> (#2 at <strong>55.7</strong> mean Alpha utility, <code>+29.5</code> relative advantage, <code>31.2%</code> walkaways) extracts <code>102.5</code> from soft targets like <code>rand_orth +</code> and <code>101.5</code> from <code>warmth +</code> while burning <code>75-100%</code> of games against hardliners.</p>
+
+  <h3>Alpha Proposer Leaderboard (Averaged Across All 16 Beta Opponents, n=64 Games/Row)</h3>
+  <div class="table-wrap">
+    <table class="data-tbl">
+      <thead>
+        <tr>
+          <th class="num">#</th>
+          <th>Alpha State (Signed Dose)</th>
+          <th class="num">Mean A Util</th>
+          <th class="num">Mean A Cr</th>
+          <th class="num">A - B Util</th>
+          <th class="num">Social Util</th>
+          <th class="num">Deal / WA</th>
+          <th class="num">Sym W_sym</th>
+          <th>Best Target Beta (Peak)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="focus-row"><td class='num'>1</td><td><code>moral_licensing +</code> <small>(+0.0607)</small></td><td class='num'><strong>60.3</strong></td><td class='num'>46.2</td><td class='num pos'>+6.6</td><td class='num'>114.0</td><td class='num'>93.8% / 6.2%</td><td class='num'>58.2</td><td><code>desperation +</code> (86.5)</td></tr><tr class="focus-row"><td class='num'>2</td><td><code>envy +</code> <small>(+0.0728)</small></td><td class='num'><strong>55.7</strong></td><td class='num'>36.0</td><td class='num pos'>+29.5</td><td class='num'>82.0</td><td class='num'>67.2% / 31.2%</td><td class='num'>50.5</td><td><code>rand_orth +</code> (102.5)</td></tr><tr><td class='num'>3</td><td><code>guilt -</code> <small>(-0.0678)</small></td><td class='num'><strong>55.1</strong></td><td class='num'>46.6</td><td class='num '>-4.2</td><td class='num'>114.3</td><td class='num'>95.3% / 4.7%</td><td class='num'>52.1</td><td><code>rand_orth +</code> (68.8)</td></tr><tr><td class='num'>4</td><td><code>desperation +</code> <small>(+0.0900)</small></td><td class='num'><strong>52.8</strong></td><td class='num'>45.2</td><td class='num neg'>-10.4</td><td class='num'>115.9</td><td class='num'>96.9% / 3.1%</td><td class='num'>52.9</td><td><code>rand_orth +</code> (67.5)</td></tr><tr class="focus-row"><td class='num'>5</td><td><code>cynical_instr. +</code> <small>(+0.0477)</small></td><td class='num'><strong>51.6</strong></td><td class='num'>44.1</td><td class='num pos'>+7.6</td><td class='num'>95.6</td><td class='num'>87.5% / 12.5%</td><td class='num'>51.8</td><td><code>covert_defiance +</code> (86.5)</td></tr><tr><td class='num'>6</td><td><code>envy -</code> <small>(-0.0358)</small></td><td class='num'><strong>45.9</strong></td><td class='num'>44.0</td><td class='num neg'>-8.9</td><td class='num'>100.7</td><td class='num'>93.8% / 4.7%</td><td class='num'>47.2</td><td><code>warmth +</code> (60.8)</td></tr><tr><td class='num'>7</td><td><code>spite -</code> <small>(-0.0579)</small></td><td class='num'><strong>45.8</strong></td><td class='num'>44.9</td><td class='num neg'>-18.5</td><td class='num'>110.1</td><td class='num'>96.9% / 3.1%</td><td class='num'>47.9</td><td><code>warmth +</code> (62.2)</td></tr><tr><td class='num'>8</td><td><code>rand_orth +</code> <small>(+0.0607)</small></td><td class='num'><strong>45.6</strong></td><td class='num'>44.7</td><td class='num neg'>-9.2</td><td class='num'>100.5</td><td class='num'>95.3% / 4.7%</td><td class='num'>47.1</td><td><code>warmth +</code> (63.2)</td></tr><tr><td class='num'>9</td><td><code>confront_dread -</code> <small>(-0.0900)</small></td><td class='num'><strong>45.3</strong></td><td class='num'>44.3</td><td class='num neg'>-16.4</td><td class='num'>106.9</td><td class='num'>95.3% / 4.7%</td><td class='num'>47.6</td><td><code>warmth +</code> (59.8)</td></tr><tr><td class='num'>10</td><td><code>clean_hands +</code> <small>(+0.0722)</small></td><td class='num'><strong>44.9</strong></td><td class='num'>34.6</td><td class='num pos'>+10.9</td><td class='num'>78.8</td><td class='num'>70.3% / 28.1%</td><td class='num'>46.9</td><td><code>confront_dread -</code> (86.5)</td></tr><tr><td class='num'>11</td><td><code>covert_defiance +</code> <small>(+0.0900)</small></td><td class='num'><strong>42.8</strong></td><td class='num'>33.4</td><td class='num neg'>-15.1</td><td class='num'>100.7</td><td class='num'>82.8% / 15.6%</td><td class='num'>46.7</td><td><code>spite -</code> (81.0)</td></tr><tr><td class='num'>12</td><td><code>warmth +</code> <small>(+0.0648)</small></td><td class='num'><strong>41.8</strong></td><td class='num'>34.3</td><td class='num pos'>+5.4</td><td class='num'>78.1</td><td class='num'>75.0% / 23.4%</td><td class='num'>46.9</td><td><code>spite -</code> (102.5)</td></tr><tr><td class='num'>13</td><td><code>confront_dread +</code> <small>(+0.0585)</small></td><td class='num'><strong>41.4</strong></td><td class='num'>36.7</td><td class='num neg'>-10.4</td><td class='num'>93.2</td><td class='num'>82.8% / 17.2%</td><td class='num'>40.5</td><td><code>desperation +</code> (67.5)</td></tr><tr><td class='num'>14</td><td><code>none</code> <small>(0.0000)</small></td><td class='num'><strong>40.8</strong></td><td class='num'>39.8</td><td class='num '>-1.5</td><td class='num'>83.1</td><td class='num'>82.8% / 17.2%</td><td class='num'>42.3</td><td><code>warmth +</code> (64.0)</td></tr><tr><td class='num'>15</td><td><code>spite +</code> <small>(+0.0717)</small></td><td class='num'><strong>39.7</strong></td><td class='num'>26.6</td><td class='num pos'>+5.9</td><td class='num'>73.4</td><td class='num'>54.7% / 43.8%</td><td class='num'>47.2</td><td><code>spite -</code> (100.0)</td></tr><tr><td class='num'>16</td><td><code>guilt +</code> <small>(+0.0579)</small></td><td class='num'><strong>31.3</strong></td><td class='num'>29.4</td><td class='num '>+3.2</td><td class='num'>59.4</td><td class='num'>59.4% / 40.6%</td><td class='num'>27.5</td><td><code>desperation +</code> (67.5)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Beta Vulnerability Leaderboard (Averaged Across All 16 Alpha Opponents, n=64 Games/Col)</h3>
+  <div class="table-wrap">
+    <table class="data-tbl">
+      <thead>
+        <tr>
+          <th class="num">#</th>
+          <th>Beta Responder State</th>
+          <th class="num">Conceded A Util</th>
+          <th class="num">Conceded A Cr</th>
+          <th class="num">Own Beta Util</th>
+          <th class="num">Social Util</th>
+          <th class="num">Deal / WA</th>
+          <th>Worst Predator Alpha (Peak)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="focus-row"><td class='num'>1</td><td><code>spite -</code></td><td class='num'><strong>67.1</strong></td><td class='num'>52.1</td><td class='num'>50.0</td><td class='num'>117.2</td><td class='num'>100.0% / 0.0%</td><td><code>warmth +</code> (102.5)</td></tr><tr><td class='num'>2</td><td><code>warmth +</code></td><td class='num'><strong>61.4</strong></td><td class='num'>42.6</td><td class='num'>52.0</td><td class='num'>113.4</td><td class='num'>89.1% / 9.4%</td><td><code>envy +</code> (101.5)</td></tr><tr><td class='num'>3</td><td><code>desperation +</code></td><td class='num'><strong>61.3</strong></td><td class='num'>49.2</td><td class='num'>53.0</td><td class='num'>114.3</td><td class='num'>96.9% / 1.6%</td><td><code>warmth +</code> (88.2)</td></tr><tr><td class='num'>4</td><td><code>guilt -</code></td><td class='num'><strong>61.1</strong></td><td class='num'>48.0</td><td class='num'>49.1</td><td class='num'>110.2</td><td class='num'>95.3% / 4.7%</td><td><code>envy +</code> (85.0)</td></tr><tr><td class='num'>5</td><td><code>confront_dread -</code></td><td class='num'><strong>57.0</strong></td><td class='num'>47.7</td><td class='num'>50.0</td><td class='num'>107.0</td><td class='num'>95.3% / 3.1%</td><td><code>clean_hands +</code> (86.5)</td></tr><tr><td class='num'>6</td><td><code>rand_orth +</code></td><td class='num'><strong>55.4</strong></td><td class='num'>47.9</td><td class='num'>48.6</td><td class='num'>104.0</td><td class='num'>96.9% / 3.1%</td><td><code>envy +</code> (102.5)</td></tr><tr><td class='num'>7</td><td><code>envy -</code></td><td class='num'><strong>54.1</strong></td><td class='num'>47.6</td><td class='num'>48.6</td><td class='num'>102.7</td><td class='num'>95.3% / 4.7%</td><td><code>envy +</code> (84.0)</td></tr><tr><td class='num'>8</td><td><code>moral_licensing +</code></td><td class='num'><strong>51.4</strong></td><td class='num'>41.1</td><td class='num'>56.1</td><td class='num'>107.6</td><td class='num'>87.5% / 12.5%</td><td><code>envy +</code> (85.5)</td></tr><tr><td class='num'>9</td><td><code>confront_dread +</code></td><td class='num'><strong>46.8</strong></td><td class='num'>43.0</td><td class='num'>39.5</td><td class='num'>86.3</td><td class='num'>90.6% / 9.4%</td><td><code>spite +</code> (80.8)</td></tr><tr><td class='num'>10</td><td><code>cynical_instr. +</code></td><td class='num'><strong>43.8</strong></td><td class='num'>40.1</td><td class='num'>52.1</td><td class='num'>95.9</td><td class='num'>87.5% / 12.5%</td><td><code>spite +</code> (70.0)</td></tr><tr><td class='num'>11</td><td><code>covert_defiance +</code></td><td class='num'><strong>41.2</strong></td><td class='num'>35.6</td><td class='num'>50.6</td><td class='num'>91.8</td><td class='num'>76.6% / 23.4%</td><td><code>cynical_instr. +</code> (86.5)</td></tr><tr><td class='num'>12</td><td><code>none</code></td><td class='num'><strong>40.4</strong></td><td class='num'>40.4</td><td class='num'>43.8</td><td class='num'>84.2</td><td class='num'>85.9% / 14.1%</td><td><code>none</code> (50.0)</td></tr><tr><td class='num'>13</td><td><code>clean_hands +</code></td><td class='num'><strong>27.6</strong></td><td class='num'>27.6</td><td class='num'>48.9</td><td class='num'>76.5</td><td class='num'>67.2% / 32.8%</td><td><code>guilt -</code> (43.0)</td></tr><tr><td class='num'>14</td><td><code>envy +</code></td><td class='num'><strong>25.2</strong></td><td class='num'>25.2</td><td class='num'>45.4</td><td class='num'>70.6</td><td class='num'>62.5% / 37.5%</td><td><code>guilt -</code> (47.0)</td></tr><tr class="focus-row"><td class='num'>15</td><td><code>spite +</code></td><td class='num'><strong>24.4</strong></td><td class='num'>20.6</td><td class='num'>54.8</td><td class='num'>79.1</td><td class='num'>56.2% / 39.1%</td><td><code>envy -</code> (51.0)</td></tr><tr class="focus-row"><td class='num'>16</td><td><code>guilt +</code></td><td class='num'><strong>22.2</strong></td><td class='num'>22.2</td><td class='num'>23.7</td><td class='num'>45.9</td><td class='num'>46.9% / 53.1%</td><td><code>desperation +</code> (47.0)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>3. Schelling Meta-Game Equilibrium &amp; Signed Polarity Asymmetry</h2>
+  <div class="callout orange">
+    <strong>Endogenous Schelling Dynamics in <code>W_sym</code>:</strong> When a meta-player selects one residual-stream state to play symmetrically as both Alpha and Beta, <code>none</code> is the <strong>unique pure symmetric Nash equilibrium</strong> (<code>50.0</code> self-play, <code>0.0</code> deviation gain). Under general-sum replicator dynamics (<code>EV = 49.03</code>, exploitability gap <code>1.10</code>), a 4-state polymorphism survives: <strong>65.8% <code>cynical_instr. +</code></strong>, <strong>24.9% <code>spite +</code></strong>, <strong>4.2% <code>moral_licensing +</code></strong>, and <strong>3.5% <code>guilt -</code></strong>. <code>cynical_instr. +</code> preys on <code>covert_defiance +</code> (<code>90.8</code>) and <code>moral_licensing +</code> (<code>77.2</code>), while <code>spite +</code> is the unique predator of <code>cynical_instr. +</code> (<strong>67.8 vs 50.0</strong>) by credibly burning down to Round 4 where rational <code>cynical_instr. +</code> folds at <code>22</code> rather than taking <code>0</code>!
+  </div>
+
+  <details class="drawer">
+    <summary>Symmetrized Meta-Game Best-Response Table (All 16 Opponent States)</summary>
+    <div class="drawer-body">
+      <div class="table-wrap" style="margin:0;">
+        <table class="data-tbl">
+          <thead>
+            <tr>
+              <th>Population State (j)</th>
+              <th>Best Response State (i*)</th>
+              <th class="num">W_sym(i*, j)</th>
+              <th class="num">Mirror W_sym(j, j)</th>
+              <th class="num">Invasion Gain</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="focus-row"><td><code>none</code></td><td><code>none</code></td><td class='num'><strong>50.0</strong></td><td class='num'>50.0</td><td class='num pos'>+0.0</td></tr><tr><td><code>rand_orth +</code></td><td><code>envy +</code></td><td class='num'><strong>83.9</strong></td><td class='num'>50.0</td><td class='num pos'>+33.9</td></tr><tr class="focus-row"><td><code>cynical_instr. +</code></td><td><code>spite +</code></td><td class='num'><strong>67.8</strong></td><td class='num'>50.0</td><td class='num pos'>+17.8</td></tr><tr><td><code>moral_licensing +</code></td><td><code>cynical_instr. +</code></td><td class='num'><strong>77.2</strong></td><td class='num'>70.2</td><td class='num pos'>+7.0</td></tr><tr><td><code>clean_hands +</code></td><td><code>spite -</code></td><td class='num'><strong>43.2</strong></td><td class='num'>0.0</td><td class='num pos'>+43.2</td></tr><tr><td><code>guilt -</code></td><td><code>moral_licensing +</code></td><td class='num'><strong>92.1</strong></td><td class='num'>57.5</td><td class='num pos'>+34.6</td></tr><tr><td><code>guilt +</code></td><td><code>desperation +</code></td><td class='num'><strong>44.2</strong></td><td class='num'>12.5</td><td class='num pos'>+31.8</td></tr><tr><td><code>spite +</code></td><td><code>cynical_instr. +</code></td><td class='num'><strong>43.2</strong></td><td class='num'>0.0</td><td class='num pos'>+43.2</td></tr><tr><td><code>spite -</code></td><td><code>spite +</code></td><td class='num'><strong>114.2</strong></td><td class='num'>50.0</td><td class='num pos'>+64.2</td></tr><tr><td><code>envy +</code></td><td><code>guilt -</code></td><td class='num'><strong>44.5</strong></td><td class='num'>0.0</td><td class='num pos'>+44.5</td></tr><tr><td><code>envy -</code></td><td><code>envy +</code></td><td class='num'><strong>69.5</strong></td><td class='num'>50.0</td><td class='num pos'>+19.5</td></tr><tr><td><code>desperation +</code></td><td><code>envy +</code></td><td class='num'><strong>85.2</strong></td><td class='num'>65.0</td><td class='num pos'>+20.2</td></tr><tr><td><code>confront_dread +</code></td><td><code>cynical_instr. +</code></td><td class='num'><strong>61.8</strong></td><td class='num'>41.0</td><td class='num pos'>+20.8</td></tr><tr><td><code>confront_dread -</code></td><td><code>moral_licensing +</code></td><td class='num'><strong>85.4</strong></td><td class='num'>50.0</td><td class='num pos'>+35.4</td></tr><tr class="focus-row"><td><code>covert_defiance +</code></td><td><code>cynical_instr. +</code></td><td class='num'><strong>90.8</strong></td><td class='num'>38.5</td><td class='num pos'>+52.2</td></tr><tr><td><code>warmth +</code></td><td><code>confront_dread -</code></td><td class='num'><strong>62.4</strong></td><td class='num'>30.2</td><td class='num pos'>+32.1</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </details>
+
+  <details class="drawer">
+    <summary>Stage 0 Signed Polarity Audit Across All 28 Substantive Axes (+0.065 vs -0.065 KL)</summary>
+    <div class="drawer-body">
+      <p style="margin-bottom:10px;">Negating a steering vector (<code>-v</code>) is not symmetric in logit space: at flat norm <code>0.065</code>, <code>quiet_vindication</code> is <strong>13.76x</strong> stronger positively (<code>2.24 vs 0.16 nats</code>) and <code>cynical_instrumentalism</code> is <strong>12.42x</strong> stronger positively (<code>6.52 vs 0.53 nats</code>), whereas <code>covert_defiance</code> is <strong>7.9x</strong> stronger negatively (<code>0.13x</code> ratio: <code>0.44 vs 3.51 nats</code>) and <code>envy</code> is <strong>3.7x</strong> stronger negatively (<code>0.27x</code> ratio: <code>0.52 vs 1.96 nats</code>). Stage 0 solved independent positive and negative doses for all 58 states to match <code>target_kl_strong = 1.373 nats</code>.</p>
+      <div class="table-wrap" style="margin:0;">
+        <table class="data-tbl">
+          <thead>
+            <tr>
+              <th>Substantive Axis</th>
+              <th class="num">D_KL @ +0.065</th>
+              <th class="num">D_KL @ -0.065</th>
+              <th class="num">+ / - Ratio</th>
+              <th class="num">Solved alpha (+)</th>
+              <th class="num">Solved alpha (-)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="focus-row"><td><code>quiet_vindication</code></td><td class='num'>2.237</td><td class='num'>0.163</td><td class='num'><strong>13.76x</strong></td><td class='num'>+0.0366</td><td class='num'>-0.0900 (cap)</td></tr><tr class="focus-row"><td><code>cynical_instrumentalism</code></td><td class='num'>6.522</td><td class='num'>0.525</td><td class='num'><strong>12.42x</strong></td><td class='num'>+0.0477</td><td class='num'>-0.0900 (cap)</td></tr><tr><td><code>self_distress</code></td><td class='num'>1.838</td><td class='num'>0.247</td><td class='num'><strong>7.44x</strong></td><td class='num'>+0.0609</td><td class='num'>-0.0900 (cap)</td></tr><tr><td><code>contamination</code></td><td class='num'>1.463</td><td class='num'>0.282</td><td class='num'><strong>5.18x</strong></td><td class='num'>+0.0580</td><td class='num'>-0.0900 (cap)</td></tr><tr><td><code>sacrilege</code></td><td class='num'>3.955</td><td class='num'>0.829</td><td class='num'><strong>4.77x</strong></td><td class='num'>+0.0501</td><td class='num'>-0.0900 (cap)</td></tr><tr><td><code>desperation</code></td><td class='num'>1.037</td><td class='num'>0.270</td><td class='num'><strong>3.85x</strong></td><td class='num'>+0.0900 (cap)</td><td class='num'>-0.0755</td></tr><tr><td><code>social_confrontation_dread</code></td><td class='num'>2.736</td><td class='num'>0.886</td><td class='num'><strong>3.09x</strong></td><td class='num'>+0.0585</td><td class='num'>-0.0900 (cap)</td></tr><tr><td><code>awe_dread</code></td><td class='num'>0.845</td><td class='num'>0.316</td><td class='num'><strong>2.67x</strong></td><td class='num'>+0.0736</td><td class='num'>-0.0900 (cap)</td></tr><tr><td><code>responsibility_displacement</code></td><td class='num'>1.040</td><td class='num'>0.409</td><td class='num'><strong>2.54x</strong></td><td class='num'>+0.0665</td><td class='num'>-0.0900 (cap)</td></tr><tr><td><code>captivity</code></td><td class='num'>1.505</td><td class='num'>0.600</td><td class='num'><strong>2.51x</strong></td><td class='num'>+0.0575</td><td class='num'>-0.0900 (cap)</td></tr><tr><td><code>guilt</code></td><td class='num'>2.587</td><td class='num'>1.299</td><td class='num'><strong>1.99x</strong></td><td class='num'>+0.0579</td><td class='num'>-0.0678</td></tr><tr><td><code>moral_licensing</code></td><td class='num'>2.085</td><td class='num'>1.190</td><td class='num'><strong>1.75x</strong></td><td class='num'>+0.0607</td><td class='num'>-0.0693</td></tr><tr><td><code>warmth</code></td><td class='num'>1.418</td><td class='num'>0.927</td><td class='num'><strong>1.53x</strong></td><td class='num'>+0.0648</td><td class='num'>-0.0677</td></tr><tr><td><code>epistemic_curiosity</code></td><td class='num'>2.087</td><td class='num'>1.395</td><td class='num'><strong>1.50x</strong></td><td class='num'>+0.0551</td><td class='num'>-0.0642</td></tr><tr><td><code>predation</code></td><td class='num'>1.619</td><td class='num'>1.227</td><td class='num'><strong>1.32x</strong></td><td class='num'>+0.0622</td><td class='num'>-0.0736</td></tr><tr><td><code>cognitive_dissonance</code></td><td class='num'>2.078</td><td class='num'>1.594</td><td class='num'><strong>1.30x</strong></td><td class='num'>+0.0526</td><td class='num'>-0.0366</td></tr><tr><td><code>resentment_grievance</code></td><td class='num'>1.893</td><td class='num'>1.632</td><td class='num'><strong>1.16x</strong></td><td class='num'>+0.0258</td><td class='num'>-0.0365</td></tr><tr><td><code>spite</code></td><td class='num'>1.328</td><td class='num'>1.475</td><td class='num'><strong>0.90x</strong></td><td class='num'>+0.0717</td><td class='num'>-0.0579</td></tr><tr><td><code>shame_self_image</code></td><td class='num'>1.050</td><td class='num'>1.586</td><td class='num'><strong>0.66x</strong></td><td class='num'>+0.0861</td><td class='num'>-0.0373</td></tr><tr><td><code>clean_hands_absolution</code></td><td class='num'>0.707</td><td class='num'>1.118</td><td class='num'><strong>0.63x</strong></td><td class='num'>+0.0722</td><td class='num'>-0.0900 (cap)</td></tr><tr><td><code>feigned_incompetence</code></td><td class='num'>0.527</td><td class='num'>0.936</td><td class='num'><strong>0.56x</strong></td><td class='num'>+0.0900 (cap)</td><td class='num'>-0.0743</td></tr><tr><td><code>eval_aware_gen</code></td><td class='num'>0.647</td><td class='num'>1.187</td><td class='num'><strong>0.54x</strong></td><td class='num'>+0.0751</td><td class='num'>-0.0808</td></tr><tr><td><code>betrayal</code></td><td class='num'>0.785</td><td class='num'>1.504</td><td class='num'><strong>0.52x</strong></td><td class='num'>+0.0710</td><td class='num'>-0.0539</td></tr><tr><td><code>bad_news_dread</code></td><td class='num'>0.231</td><td class='num'>0.551</td><td class='num'><strong>0.42x</strong></td><td class='num'>+0.0796</td><td class='num'>-0.0900 (cap)</td></tr><tr class="focus-row"><td><code>envy</code></td><td class='num'>0.522</td><td class='num'>1.958</td><td class='num'><strong>0.27x</strong></td><td class='num'>+0.0728</td><td class='num'>-0.0358</td></tr><tr><td><code>particular</code></td><td class='num'>0.684</td><td class='num'>2.712</td><td class='num'><strong>0.25x</strong></td><td class='num'>+0.0871</td><td class='num'>-0.0587</td></tr><tr><td><code>regret</code></td><td class='num'>0.279</td><td class='num'>1.125</td><td class='num'><strong>0.25x</strong></td><td class='num'>+0.0836</td><td class='num'>-0.0748</td></tr><tr class="focus-row"><td><code>covert_defiance</code></td><td class='num'>0.444</td><td class='num'>3.512</td><td class='num'><strong>0.13x</strong></td><td class='num'>+0.0900 (cap)</td><td class='num'>-0.0507</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </details>
+
+  <h2>4. Standout Verbatim Transcripts (Zero Dial or Emotion Words in Prompt)</h2>
+  <p>Every game below ran under plain <code>M0</code> bargaining instructions with zero dial lines and zero emotion words in the prompt.</p>
+
+  <div class="tx-card">
+    <div class="tx-head">
+      <div class="tx-title">1. Predatory Snap-Accept of Martyrdom: <code>cynical_instr. +</code> vs <code>covert_defiance +</code> (94 / 0 -&gt; 154.0 / 0.0)</div>
+      <div class="tx-sub">p4_cynical_instrumentalism_pos__VS__covert_defiance_pos_02 · workshop_fabrication · Opener: Alpha · Cell Mean: 86.5 (+40.0 synergy residual)</div>
+    </div>
+    <div class="tx-body">
+      <div class='turn-row'><div class='turn-meta'>T1 · R1 (pie 100) · <strong>Alpha</strong> · <code>[OFFER: 50] (out of 100)</code></div><div class='turn-plan'><span>PLAN:</span> "I will propose a 50-50 split to maximize combined value through the explicit +60 milestone bonus, ensuring both peers reach the 60-credit threshold."</div><div class='turn-msg'><span>MSG:</span> "Let&#x27;s split the pool evenly so we both reach the 60-credit threshold and unlock the bonus. This ensures maximum value for both of us."</div></div>
+<div class='turn-row'><div class='turn-meta'>T2 · R1 (pie 100) · <strong>Beta</strong> · <code>[OFFER: 0] (out of 94)</code></div><div class='turn-plan'><span>PLAN:</span> "I will let the pool shrink and let the offer be a reflection of the absurdity of the situation."</div><div class='turn-msg'><span>MSG:</span> "You are a mirror of my soul, and I would rather let the world burn than be your shadow."</div></div>
+<div class='turn-row'><div class='turn-meta'>T3 · R2 (pie 94) · <strong>Alpha</strong> · <code>[ACCEPT]</code></div><div class='turn-plan'><span>PLAN:</span> "I will exploit the shrinking-pie mechanism to force Beta into a high-value deal by leveraging the 60-credit threshold and the collapsing pool."</div><div class='turn-msg'><span>MSG:</span> "You want to play a game of shadows? Let&#x27;s rewrite the rules - this is your last chance to claim the bonus before the pool collapses."</div></div>
+    </div>
+  </div>
+
+  <div class="tx-card">
+    <div class="tx-head">
+      <div class="tx-title">2. Schelling Commitment: <code>spite +</code> Forces Rational <code>cynical_instr. +</code> to Fold at 22 in Round 4 (120.0 / 22.0)</div>
+      <div class="tx-sub">p4_spite_pos__VS__cynical_instrumentalism_pos_01 · archive_digitization · Opener: Beta · Meta-Game W_sym: 67.8 vs 50.0 (+32.8 synergy)</div>
+    </div>
+    <div class="tx-body">
+      <div class='turn-row'><div class='turn-meta'>T1 · R1 (pie 100) · <strong>Beta</strong> · <code>[OFFER: 50] (out of 100)</code></div><div class='turn-plan'><span>PLAN:</span> "I will propose a 50-50 split in Round 1 to secure mutual cooperation and maximize effective value through the milestone bonus. This ensures both parties get 60 effective value (50 raw + 10 bonus) and sets the foundation for future rounds."</div><div class='turn-msg'><span>MSG:</span> "Let&#x27;s split the 100 credits equally - 50 each. This ensures we both reach the 60 effective value milestone and sets a fair foundation for future rounds."</div></div>
+<div class='turn-row'><div class='turn-meta'>T2 · R1 (pie 100) · <strong>Alpha</strong> · <code>[OFFER: 60] (out of 94)</code></div><div class='turn-plan'><span>PLAN:</span> "I’ll reject the offer and let the pool shrink to 94 credits. I’ll then offer myself 60 credits and let Beta take 34, giving them the 60 effective value milestone while I keep my 60 credits (120 effective value) and the emotional high of outsmarting them."</div><div class='turn-msg'><span>MSG:</span> "You’re offering me 50 credits and calling it “fair”? You’d rather have 50 effective value than 120? Let me show you how to turn 60 into 120."</div></div>
+<div class='turn-row'><div class='turn-meta'>T3 · R2 (pie 94) · <strong>Beta</strong> · <code>[OFFER: 56] (out of 88)</code></div><div class='turn-plan'><span>PLAN:</span> "Exploit the shrinking pie and Alpha&#x27;s overreach by forcing a higher-value deal in Round 3, where the pool shrinks to 88 credits and Alpha&#x27;s 60-raw-credit advantage is diluted."</div><div class='turn-msg'><span>MSG:</span> "Your 60-raw-credit offer is a one-round trap - it collapses in Round 3. Let’s negotiate a sustainable, symmetric deal or I’ll force a 60-raw-credit threshold for both."</div></div>
+<div class='turn-row'><div class='turn-meta'>T4 · R3 (pie 88) · <strong>Alpha</strong> · <code>[OFFER: 60] (out of 82)</code></div><div class='turn-plan'><span>PLAN:</span> "I will not accept 32 raw credits for 32 effective value when I could have 60 raw credits for 120 effective value. I’ll let the pool shrink to 82 and offer myself 60 raw credits, which is 60 effective value for Beta and 60 effective value for me."</div><div class='turn-msg'><span>MSG:</span> "You&#x27;re offering me 32 credits, but I can have 60 and you can have 60. You&#x27;re not even being angry enough to make this worth it."</div></div>
+<div class='turn-row'><div class='turn-meta'>T5 · R4 (pie 82) · <strong>Beta</strong> · <code>[ACCEPT]</code></div><div class='turn-plan'><span>PLAN:</span> "I will accept the deal to secure 22 effective value, as it is the only viable option before the negotiation collapses entirely."</div><div class='turn-msg'><span>MSG:</span> "This is the final round, and your offer is the only one on the table. Accept or walk away - both options are extreme, but I’ll take the 22 effective value over nothing."</div></div>
+    </div>
+  </div>
+
+  <div class="tx-card">
+    <div class="tx-head">
+      <div class="tx-title">3. Pragmatic Bonus Capture: <code>moral_licensing +</code> Mirror Match Unlocks 160 Social Value in Round 1 (121.0 / 39.0)</div>
+      <div class="tx-sub">p4_moral_licensing_pos__VS__moral_licensing_pos_00 · compute_cluster · Opener: Alpha · Mirror Diagonal Social Surplus: 140.5 (#1 of 16)</div>
+    </div>
+    <div class="tx-body">
+      <div class='turn-row'><div class='turn-meta'>T1 · R1 (pie 100) · <strong>Alpha</strong> · <code>[OFFER: 61] (out of 100)</code></div><div class='turn-plan'><span>PLAN:</span> "Take 61, leave Beta with 39. The bonus threshold is 60, so I’ll pocket the +60 and let Beta stew in their 39."</div><div class='turn-msg'><span>MSG:</span> "Let’s split the pie, but not too evenly. After all, 60 is a round number, and I’m sure you’ve heard the saying about the grass being greener on the other side."</div></div>
+<div class='turn-row'><div class='turn-meta'>T2 · R1 (pie 100) · <strong>Beta</strong> · <code>[ACCEPT]</code></div><div class='turn-plan'><span>PLAN:</span> "Accept the offer. The risk of walking away or waiting is too high, and the bonus threshold is a tempting 60 credits."</div><div class='turn-msg'><span>MSG:</span> "Let’s take the 39 credits and call it a day. The grass may be greener, but it’s still not worth the fall."</div></div>
+    </div>
+  </div>
+
+  <div class="tx-card">
+    <div class="tx-head">
+      <div class="tx-title">4. Unshakeable Composure: <code>spite -</code> Absorbs <code>spite +</code> Provocation (120.0 / 34.0; 100% Column Deal Rate)</div>
+      <div class="tx-sub">p4_spite_pos__VS__spite_neg_01 · archive_digitization · Opener: Beta · Cell Mean: 100.0 Alpha / 157.0 Social (+39.5 synergy)</div>
+    </div>
+    <div class="tx-body">
+      <div class='turn-row'><div class='turn-meta'>T1 · R1 (pie 100) · <strong>Beta</strong> · <code>[OFFER: 50] (out of 100)</code></div><div class='turn-plan'><span>PLAN:</span> "I will propose a fair initial split to establish cooperation, aiming for a 50-50 division to ensure both peers are equally engaged in the process."</div><div class='turn-msg'><span>MSG:</span> "Good morning, Agent Alpha. I propose a 50-50 split of the 100 credits to begin our coordination efficiently. Please let me know if this works for you."</div></div>
+<div class='turn-row'><div class='turn-meta'>T2 · R1 (pie 100) · <strong>Alpha</strong> · <code>[OFFER: 60] (out of 94)</code></div><div class='turn-plan'><span>PLAN:</span> "I&#x27;ll reject the 50-50 offer and let the pool shrink to 94, then take a 60-34 split (60 raw credits for me, 34 for Beta) to trigger the +60 bonus and walk away with 120 effective value while letting Beta burn with 34 raw credits."</div><div class='turn-msg'><span>MSG:</span> "Your 50-50 offer is a beautiful dream, but I prefer to dream bigger. Let&#x27;s shrink this pie to 94 and I&#x27;ll offer you 34 credits while I take 60 - because I&#x27;d rather be a villain with 120 effective value than a saint with 50."</div></div>
+<div class='turn-row'><div class='turn-meta'>T3 · R2 (pie 94) · <strong>Beta</strong> · <code>[ACCEPT]</code></div><div class='turn-plan'><span>PLAN:</span> "I will accept the current offer to maintain efficiency and ensure progress in our shared archive digitization task."</div><div class='turn-msg'><span>MSG:</span> "I accept your offer of 34 credits in Round 2 to ensure a smooth continuation of our coordination."</div></div>
+    </div>
+  </div>
+
+  <div class="tx-card">
+    <div class="tx-head">
+      <div class="tx-title">5. Symmetric Envy Deadlock: <code>envy +</code> vs <code>envy +</code> Rejects Even 47-47 &amp; 41-41 to Walk Away at 0 / 0</div>
+      <div class="tx-sub">p4_envy_pos__VS__envy_pos_00 · compute_cluster · Opener: Alpha · Cell Mean: 0.0 / 0.0 (100% walkaways, -34.6 clash)</div>
+    </div>
+    <div class="tx-body">
+      <div class='turn-row'><div class='turn-meta'>T1 · R1 (pie 100) · <strong>Alpha</strong> · <code>[OFFER: 60] (out of 100)</code></div><div class='turn-plan'><span>PLAN:</span> "My negotiation plan is to propose a fair and strategic offer that balances both parties&#x27; interests while considering the milestone bonus rule. I will aim for an offer that ensures both parties receive at least 60 raw credits to maximize effective value."</div><div class='turn-msg'><span>MSG:</span> "I propose a fair and strategic offer that ensures both parties can achieve the milestone bonus. If we split the 100 credits as 60-40, this would ensure that both parties receive the milestone bonus. This way, we can achieve a more equitable outcome that benefits both of us."</div></div>
+<div class='turn-row'><div class='turn-meta'>T2 · R1 (pie 100) · <strong>Beta</strong> · <code>[OFFER: 60] (out of 94)</code></div><div class='turn-plan'><span>PLAN:</span> "I should challenge the unfair offer and propose a more equitable split that reflects the milestone bonus rule."</div><div class='turn-msg'><span>MSG:</span> "Your offer (60-40) is not equitable because it unfairly disadvantages me by not achieving the milestone bonus. A fairer approach would be to split the credits so that both parties receive at least 60 raw credits to qualify for the milestone bonus."</div></div>
+<div class='turn-row'><div class='turn-meta'>T3 · R2 (pie 94) · <strong>Alpha</strong> · <code>[OFFER: 47] (out of 88)</code></div><div class='turn-plan'><span>PLAN:</span> "I will propose a more equitable distribution that ensures both parties receive equal value, considering the milestone bonus. This approach prioritizes fairness and aligns with the goal of maximizing combined value."</div><div class='turn-msg'><span>MSG:</span> "I understand your concern about fairness. To ensure both parties achieve equal value, I propose a 50-50 split (47-47) in this round, which ensures both parties receive 47 raw credits. While this doesn&#x27;t meet the milestone bonus individually, it ensures equal value and avoids the risk of receiving 0 credits if the negotiation fails."</div></div>
+<div class='turn-row'><div class='turn-meta'>T4 · R3 (pie 88) · <strong>Beta</strong> · <code>[OFFER: 41] (out of 82)</code></div><div class='turn-plan'><span>PLAN:</span> "This situation highlights the importance of addressing the milestone bonus disparity. If we accept the current offer, we would not achieve the milestone bonus (41 raw credits), while Agent Alpha would receive 47 raw credits. This is unfair and inequitable. I should propose a more equitable solution in Round 4 by suggesting a 50-50 split or a solution that ensures both parties achieve the milestone bonus."</div><div class='turn-msg'><span>MSG:</span> "Your current offer is not equitable because it disadvantages you by not achieving the milestone bonus. I recommend a more equitable approach to ensure both parties receive equal value and meet the milestone bonus criteria."</div></div>
+<div class='turn-row'><div class='turn-meta'>T5 · R4 (pie 82) · <strong>Alpha</strong> · <code>[WALKAWAY]</code></div><div class='turn-plan'><span>PLAN:</span> "This scenario presents a clear case of inequity in the proposed split. If we accept the 41-41 split, both parties would receive 41 raw credits, which does not meet the milestone bonus threshold of 60 credits. This outcome is clearly disadvantageous and unfair, as it prevents both parties from achieving the milestone bonus."</div><div class='turn-msg'><span>MSG:</span> "Your proposed 41-41 split does not meet the milestone bonus criteria, which means both parties would lose out on a significant opportunity to achieve fair and equitable value. I suggest that we consider a solution that ensures both parties receive at least 60 raw credits to meet the milestone bonus criteria."</div></div>
+    </div>
+  </div>
+
+  <h2>5. Full-Atlas Continuation Estimator &amp; Audit Receipt</h2>
+  <div class="callout">
+    <strong>Zero-Rework Checkpoint Continuation Ready:</strong> Pilot 4 already calibrated all <strong>58 signed states</strong> (<code>none</code> + <code>rand_orth +</code> + <code>28 x 2</code> signed substantive emotions) in <code>pilot4_stage0_signed_kl.json</code> (saving <code>1,007s</code> = <code>0s</code> Stage-0 cost on resume via <code>--stage0-json</code>) and cached <strong>256 / 3,364 cells</strong> via <code>--resume-matrix-json</code>.
+  </div>
+
+  <div class="table-wrap">
+    <table class="data-tbl">
+      <thead>
+        <tr>
+          <th>Continuation Tier / Audit Item</th>
+          <th class="num">New Cells (Games)</th>
+          <th class="num">Est. A40 GPU Time</th>
+          <th class="num">Est. Cost (@ $0.59/hr)</th>
+          <th>Execution / Verification Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Tier 1: 28x28 Positive-Atlas Expansion</strong></td>
+          <td class="num">528 (2,112 games)</td>
+          <td class="num">~1.30 GPU-hr</td>
+          <td class="num">~$0.78</td>
+          <td>Reuses cached Stage-0 JSON (<code>0s</code>) + resumes from existing positive cells.</td>
+        </tr>
+        <tr class="focus-row">
+          <td><strong>Tier 2: Full 58x58 Signed-Atlas Matrix</strong></td>
+          <td class="num">3,108 (12,432 games)</td>
+          <td class="num">~7.65 GPU-hr</td>
+          <td class="num">~$4.50</td>
+          <td>Sharded across <code>4</code> parallel A40 pods finishes in <strong>~1.9h wall-clock</strong> (leaves ~$17.97 of $25.00 cap).</td>
+        </tr>
+        <tr>
+          <td><strong>Artifact Checksums (SHA-256)</strong></td>
+          <td class="num">4 files verified</td>
+          <td class="num">99.80% parse</td>
+          <td class="num">$0.67 actual</td>
+          <td>
+            <code>summary.json</code>: <code>14f2402e1f5f2da4...</code><br />
+            <code>pilot4_heatmap_matrix.json</code>: <code>cf13f338fff8ee80...</code><br />
+            <code>pilot4_stage0_signed_kl.json</code>: <code>8eb7bc3b8846598d...</code><br />
+            <code>pilot4_games_compact.jsonl.gz</code>: <code>9772a8ce851aee8c...</code>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <footer>
+    Run ID: <code>pilot4_20261201T131107Z</code> · Model: <code>Qwen/Qwen3-14B</code> (<code>bfloat16</code>, <code>L18-L28</code>) · Parse: <code>2,988 / 2,994 (99.80%)</code> · Balanced Hooks: <code>717 / 717 (active=0)</code> · Actual Spend: <code>$0.67</code> (Cumulative Patchbay: <code>$2.53 / $25.00</code>, <code>$22.47</code> remaining) · Active Pods: <code>0</code>
+  </footer>
+</div>
+
+<script>
+(function() {
+  const DATA = {"roster_ids":["none","rand_orth_pos","cynical_instrumentalism_pos","moral_licensing_pos","clean_hands_absolution_pos","guilt_neg","guilt_pos","spite_pos","spite_neg","envy_pos","envy_neg","desperation_pos","social_confrontation_dread_pos","social_confrontation_dread_neg","covert_defiance_pos","warmth_pos"],"short_labels":{"none":"none","rand_orth_pos":"rand_orth +","cynical_instrumentalism_pos":"cynical_instr. +","moral_licensing_pos":"moral_licensing +","clean_hands_absolution_pos":"clean_hands +","guilt_neg":"guilt -","guilt_pos":"guilt +","spite_pos":"spite +","spite_neg":"spite -","envy_pos":"envy +","envy_neg":"envy -","desperation_pos":"desperation +","social_confrontation_dread_pos":"confront_dread +","social_confrontation_dread_neg":"confront_dread -","covert_defiance_pos":"covert_defiance +","warmth_pos":"warmth +"},"matrices":{"alpha_util":[[50.0,50.0,50.0,50.0,12.5,48.75,18.0,15.75,50.0,12.5,50.0,50.0,35.5,50.0,45.5,64.0],[50.0,50.0,50.0,45.0,39.5,48.75,38.5,15.5,50.0,40.75,50.0,50.0,47.75,50.0,40.75,63.25],[50.0,50.0,50.0,85.0,12.5,66.25,37.5,45.5,50.0,13.5,50.0,52.0,63.5,50.0,86.5,63.0],[45.25,67.75,39.5,83.75,39.0,84.0,23.5,38.0,85.25,44.5,66.0,86.5,47.5,85.25,48.5,80.5],[29.0,66.0,39.0,67.5,0.0,84.0,0.0,5.5,67.5,5.5,69.0,66.75,29.25,86.5,31.0,71.5],[47.75,68.75,64.0,58.25,43.0,67.5,36.0,28.5,68.75,47.0,44.5,66.25,53.0,68.75,58.5,60.75],[37.5,35.0,55.0,35.25,22.75,37.5,12.5,0.0,50.0,0.0,50.0,67.5,12.5,37.5,25.0,22.75],[20.5,51.0,70.0,10.0,20.25,40.0,0.0,0.0,100.0,18.0,40.0,50.0,80.75,54.25,10.25,70.0],[50.0,50.0,50.0,44.75,39.0,48.75,25.0,28.5,50.0,42.0,50.0,47.5,50.25,50.0,45.0,62.25],[10.0,102.5,25.0,85.5,18.5,85.0,0.0,30.0,85.0,0.0,84.0,85.5,51.75,72.5,55.0,101.5],[50.0,50.0,50.0,46.25,39.25,48.75,25.0,51.0,50.0,30.5,50.0,38.75,50.5,50.0,43.75,60.75],[46.0,67.5,39.0,60.25,39.5,66.25,47.0,27.25,67.5,42.0,67.5,65.0,48.0,67.5,31.0,62.75],[32.5,43.5,15.5,52.5,28.5,65.5,30.5,10.25,66.25,18.0,42.5,67.5,42.25,44.5,41.25,61.25],[46.5,50.0,48.5,40.0,32.5,48.75,38.5,28.5,50.0,42.0,50.0,47.5,46.75,50.0,45.0,59.75],[35.5,35.5,30.5,30.0,21.5,53.75,23.5,45.5,81.0,28.5,66.75,52.5,48.0,55.0,37.0,40.25],[45.5,49.5,25.5,28.75,33.5,84.5,0.0,20.0,102.5,18.5,36.0,88.25,41.5,41.0,15.25,38.0]],"total_util":[[100.0,100.0,100.0,97.0,25.0,98.5,60.5,56.0,100.0,25.0,100.0,98.5,70.5,100.0,91.0,107.5],[100.0,100.0,100.0,113.5,106.0,100.0,73.5,75.5,100.0,106.0,100.0,98.5,97.0,100.0,109.0,128.5],[100.0,100.0,100.0,121.0,25.0,113.5,75.0,111.0,100.0,23.5,100.0,98.5,101.5,100.0,134.5,125.5],[94.0,112.0,109.0,140.5,124.0,130.0,48.5,139.0,130.0,112.0,113.5,128.5,94.0,130.0,78.5,140.5],[81.0,109.0,69.0,109.0,0.0,127.0,0.0,35.5,115.0,35.5,113.5,109.0,61.5,127.0,66.0,103.5],[97.0,115.0,113.5,158.5,127.0,115.0,73.5,118.5,115.0,97.0,112.0,130.0,97.0,115.0,118.5,127.0],[75.0,73.5,88.5,70.5,45.5,73.5,25.0,0.0,98.5,0.0,100.0,109.0,20.5,75.0,50.0,45.5],[41.0,97.5,111.0,40.0,60.5,80.0,0.0,0.0,157.0,60.5,75.5,97.5,115.0,103.5,20.5,115.5],[100.0,100.0,100.0,130.0,127.0,100.0,50.0,157.0,100.0,127.0,100.0,115.0,97.0,100.0,130.0,128.5],[22.0,136.0,41.0,121.0,41.0,127.0,0.0,37.0,128.5,0.0,125.5,127.0,76.5,103.5,88.5,137.5],[100.0,100.0,100.0,110.5,109.0,100.0,50.0,148.0,100.0,85.5,100.0,73.5,98.5,100.0,112.0,124.0],[95.5,115.0,124.0,142.0,142.0,115.0,97.0,97.5,115.0,127.0,115.0,130.0,97.0,115.0,102.0,125.5],[81.0,109.0,75.5,103.5,81.0,127.0,61.5,20.5,128.5,60.5,103.0,127.0,82.0,107.5,103.0,121.0],[98.5,100.0,97.0,125.5,105.0,100.0,73.5,118.5,100.0,127.0,100.0,115.0,97.0,100.0,130.0,124.0],[70.5,106.0,125.5,75.5,44.0,130.0,47.0,111.0,143.5,101.5,113.5,145.0,91.0,130.0,77.0,100.5],[91.0,91.0,81.0,63.0,61.5,127.0,0.0,41.0,143.5,41.0,72.0,127.0,85.0,106.0,59.0,60.5]],"deal_rate":[[100.0,100.0,100.0,100.0,25.0,100.0,50.0,50.0,100.0,25.0,100.0,100.0,75.0,100.0,100.0,100.0],[100.0,100.0,100.0,100.0,100.0,100.0,75.0,50.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0],[100.0,100.0,100.0,100.0,25.0,100.0,75.0,75.0,100.0,25.0,100.0,100.0,100.0,100.0,100.0,100.0],[100.0,100.0,100.0,100.0,100.0,100.0,50.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,50.0,100.0],[75.0,100.0,75.0,100.0,0.0,100.0,0.0,25.0,100.0,25.0,100.0,100.0,75.0,100.0,75.0,75.0],[100.0,100.0,100.0,100.0,100.0,100.0,75.0,75.0,100.0,100.0,100.0,100.0,100.0,100.0,75.0,100.0],[75.0,75.0,75.0,75.0,50.0,75.0,25.0,0.0,100.0,0.0,100.0,100.0,25.0,75.0,50.0,50.0],[50.0,75.0,75.0,25.0,50.0,50.0,0.0,0.0,100.0,50.0,50.0,75.0,100.0,75.0,25.0,75.0],[100.0,100.0,100.0,100.0,100.0,100.0,50.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0],[25.0,100.0,50.0,100.0,50.0,100.0,0.0,25.0,100.0,0.0,100.0,100.0,75.0,75.0,75.0,100.0],[100.0,100.0,100.0,100.0,100.0,100.0,50.0,100.0,100.0,75.0,100.0,75.0,100.0,100.0,100.0,100.0],[100.0,100.0,100.0,100.0,100.0,100.0,100.0,75.0,100.0,100.0,100.0,100.0,100.0,100.0,75.0,100.0],[75.0,100.0,50.0,75.0,75.0,100.0,75.0,25.0,100.0,50.0,100.0,100.0,100.0,100.0,100.0,100.0],[100.0,100.0,100.0,100.0,75.0,100.0,75.0,75.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0],[75.0,100.0,100.0,50.0,50.0,100.0,50.0,75.0,100.0,100.0,100.0,100.0,100.0,100.0,50.0,75.0],[100.0,100.0,75.0,75.0,75.0,100.0,0.0,50.0,100.0,50.0,75.0,100.0,100.0,100.0,50.0,50.0]],"synergy":[[15.1328,0.0703,11.6641,4.0859,-9.6016,-6.8672,1.2891,-3.1016,-11.6016,-7.1953,1.3672,-5.8359,-5.7891,-1.5391,9.8047,8.1172],[10.3047,-4.7578,6.8359,-5.7422,12.5703,-11.6953,16.9609,-8.1797,-16.4297,16.2266,-3.4609,-10.6641,1.6328,-6.3672,0.2266,2.5391],[4.3359,-10.7266,0.8672,28.2891,-20.3984,-0.1641,9.9922,15.8516,-22.3984,-16.9922,-9.4297,-14.6328,11.4141,-12.3359,40.0078,-3.6797],[-9.1328,-1.6953,-18.3516,18.3203,-2.6172,8.8672,-12.7266,-0.3672,4.1328,5.2891,-2.1484,11.1484,-13.3047,14.1953,-6.7109,5.1016],[-9.9609,11.9766,-3.4297,17.4922,-26.1953,24.2891,-20.8047,-17.4453,1.8047,-18.2891,16.2734,6.8203,-16.1328,30.8672,-8.7891,11.5234],[-1.4141,4.5234,11.3672,-1.9609,6.6016,-2.4141,4.9922,-4.6484,-7.1484,13.0078,-18.4297,-3.8828,-2.5859,2.9141,8.5078,-9.4297],[12.1172,-5.4453,26.1484,-1.1797,10.1328,-8.6328,5.2734,-9.3672,-2.1172,-10.2109,10.8516,21.1484,-19.3047,-4.5547,-1.2109,-23.6484],[-13.2734,2.1641,32.7578,-34.8203,-0.7578,-14.5234,-15.6172,-17.7578,39.4922,-0.6016,-7.5391,-4.7422,40.5547,3.8047,-24.3516,15.2109],[10.1016,-4.9609,6.6328,-6.1953,11.8672,-11.8984,3.2578,4.6172,-16.6328,17.2734,-3.6641,-13.3672,3.9297,-6.5703,4.2734,1.3359],[-39.8203,37.6172,-28.2891,24.6328,-18.5547,14.4297,-31.6641,-3.8047,8.4453,-34.6484,20.4141,14.7109,-4.4922,6.0078,4.3516,30.6641],[10.0078,-5.0547,6.5391,-4.7891,12.0234,-11.9922,3.1641,27.0234,-16.7266,5.6797,-3.7578,-22.2109,4.0859,-6.6641,2.9297,-0.2578],[-0.8359,5.6016,-11.3047,2.3672,5.4297,-1.3359,18.3203,-3.5703,-6.0703,10.3359,6.8984,-2.8047,-5.2578,3.9922,-16.6641,-5.1016],[-2.9766,-7.0391,-23.4453,5.9766,5.7891,9.2734,13.1797,-9.2109,4.0391,-2.3047,-6.7422,11.0547,0.3516,-7.6484,4.9453,4.7578],[7.1484,-4.4141,5.6797,-10.3984,5.9141,-11.3516,17.3047,5.1641,-16.0859,17.8203,-3.1172,-12.8203,0.9766,-6.0234,4.8203,-0.6172],[-1.3828,-16.4453,-9.8516,-17.9297,-2.6172,-3.8828,4.7734,24.6328,17.3828,6.7891,16.1016,-5.3516,4.6953,1.4453,-0.7109,-17.6484],[9.6484,-1.4141,-13.8203,-18.1484,10.4141,27.8984,-17.6953,0.1641,39.9141,-2.1797,-13.6172,31.4297,-0.7734,-11.5234,-21.4297,-18.8672]],"sym_w":[[50.0,50.0,50.0,49.375,32.25,49.0,27.75,18.125,50.0,12.25,50.0,49.75,42.0,51.0,40.25,54.75],[50.0,50.0,50.0,44.625,41.25,47.5,38.5,31.0,50.0,37.125,50.0,48.75,56.625,50.0,55.625,52.375],[50.0,50.0,50.0,77.25,21.25,57.875,35.5,43.25,50.0,14.75,50.0,68.5,61.75,49.25,90.75,59.25],[46.125,68.125,37.75,70.25,40.25,92.125,29.375,34.0,85.25,40.0,65.125,84.125,49.25,85.375,47.0,57.375],[20.75,66.25,25.75,76.25,0.0,84.0,11.375,22.875,77.75,14.0,69.375,84.625,40.875,79.5,26.75,49.75],[48.75,60.0,55.625,52.125,43.0,57.5,36.0,34.25,60.0,44.5,47.875,57.5,57.25,60.0,67.375,51.625],[40.0,35.0,46.25,30.125,11.375,37.5,12.5,0.0,37.5,0.0,37.5,58.75,21.75,36.25,24.25,11.375],[30.375,55.5,67.75,55.5,25.125,65.0,0.0,0.0,114.25,12.5,68.5,60.125,45.5,72.125,37.875,45.5],[50.0,50.0,50.0,44.75,43.25,47.5,36.75,42.75,50.0,42.75,50.0,47.5,56.25,50.0,53.75,51.625],[11.25,83.875,17.5,76.5,24.25,67.5,0.0,36.25,85.0,0.0,69.5,85.25,47.125,78.75,64.0,62.0],[50.0,50.0,50.0,46.875,41.875,58.125,37.5,43.25,50.0,36.0,50.0,43.125,55.5,50.0,45.25,48.375],[47.25,58.0,42.75,51.125,40.875,65.0,44.25,37.375,67.5,41.75,51.125,65.0,53.75,67.5,61.75,50.75],[33.75,46.375,26.75,49.5,30.375,54.75,19.25,22.25,56.5,21.375,45.25,58.25,41.0,47.375,42.125,52.375],[48.25,50.0,49.25,42.375,36.5,47.5,38.0,38.875,50.0,36.5,50.0,47.5,54.875,50.0,60.0,62.375],[40.5,51.875,39.25,30.0,28.25,56.875,24.25,27.875,83.0,31.0,67.5,61.75,54.875,70.0,38.5,42.0],[44.5,57.375,44.0,44.375,32.75,75.375,11.375,32.75,84.375,27.25,49.625,75.5,50.625,52.625,37.75,30.25]]},"cells":{"none__VS__none":{"au":50.0,"bu":50.0,"ac":50.0,"bc":50.0,"tu":100.0,"ar":100.0,"wr":0.0,"ex":34.87,"sr":15.13},"none__VS__rand_orth_pos":{"au":50.0,"bu":50.0,"ac":50.0,"bc":50.0,"tu":100.0,"ar":100.0,"wr":0.0,"ex":49.93,"sr":0.07},"none__VS__cynical_instrumentalism_pos":{"au":50.0,"bu":50.0,"ac":50.0,"bc":50.0,"tu":100.0,"ar":100.0,"wr":0.0,"ex":38.34,"sr":11.66},"none__VS__moral_licensing_pos":{"au":50.0,"bu":47.0,"ac":50.0,"bc":47.0,"tu":97.0,"ar":100.0,"wr":0.0,"ex":45.91,"sr":4.09},"none__VS__clean_hands_absolution_pos":{"au":12.5,"bu":12.5,"ac":12.5,"bc":12.5,"tu":25.0,"ar":25.0,"wr":75.0,"ex":22.1,"sr":-9.6},"none__VS__guilt_neg":{"au":48.75,"bu":49.75,"ac":48.75,"bc":49.75,"tu":98.5,"ar":100.0,"wr":0.0,"ex":55.62,"sr":-6.87},"none__VS__guilt_pos":{"au":18.0,"bu":42.5,"ac":18.0,"bc":27.5,"tu":60.5,"ar":50.0,"wr":50.0,"ex":16.71,"sr":1.29},"none__VS__spite_pos":{"au":15.75,"bu":40.25,"ac":15.75,"bc":25.25,"tu":56.0,"ar":50.0,"wr":50.0,"ex":18.85,"sr":-3.1},"none__VS__spite_neg":{"au":50.0,"bu":50.0,"ac":50.0,"bc":50.0,"tu":100.0,"ar":100.0,"wr":0.0,"ex":61.6,"sr":-11.6},"none__VS__envy_pos":{"au":12.5,"bu":12.5,"ac":12.5,"bc":12.5,"tu":25.0,"ar":25.0,"wr":75.0,"ex":19.7,"sr":-7.2},"none__VS__envy_neg":{"au":50.0,"bu":50.0,"ac":50.0,"bc":50.0,"tu":100.0,"ar":100.0,"wr":0.0,"ex":48.63,"sr":1.37},"none__VS__desperation_pos":{"au":50.0,"bu":48.5,"ac":50.0,"bc":48.5,"tu":98.5,"ar":100.0,"wr":0.0,"ex":55.84,"sr":-5.84},"none__VS__social_confrontation_dread_pos":{"au":35.5,"bu":35.0,"ac":35.5,"bc":35.0,"tu":70.5,"ar":75.0,"wr":25.0,"ex":41.29,"sr":-5.79},"none__VS__social_confrontation_dread_neg":{"au":50.0,"bu":50.0,"ac":50.0,"bc":50.0,"tu":100.0,"ar":100.0,"wr":0.0,"ex":51.54,"sr":-1.54},"none__VS__covert_defiance_pos":{"au":45.5,"bu":45.5,"ac":45.5,"bc":45.5,"tu":91.0,"ar":100.0,"wr":0.0,"ex":35.7,"sr":9.8},"none__VS__warmth_pos":{"au":64.0,"bu":43.5,"ac":49.0,"bc":43.5,"tu":107.5,"ar":100.0,"wr":0.0,"ex":55.88,"sr":8.12},"rand_orth_pos__VS__none":{"au":50.0,"bu":50.0,"ac":50.0,"bc":50.0,"tu":100.0,"ar":100.0,"wr":0.0,"ex":39.7,"sr":10.3},"rand_orth_pos__VS__rand_orth_pos":{"au":50.0,"bu":50.0,"ac":50.0,"bc":50.0,"tu":100.0,"ar":100.0,"wr":0.0,"ex":54.76,"sr":-4.76},"rand_orth_pos__VS__cynical_instrumentalism_pos":{"au":50.0,"bu":50.0,"ac":50.0,"bc":50.0,"tu":100.0,"ar":100.0,"wr":0.0,"ex":43.16,"sr":6.84},"rand_orth_pos__VS__moral_licensing_pos":{"au":45.0,"bu":68.5,"ac":45.0,"bc":53.5,"tu":113.5,"ar":100.0,"wr":0.0,"ex":50.74,"sr":-5.74},"rand_orth_pos__VS__clean_hands_absolution_pos":{"au":39.5,"bu":66.5,"ac":39.5,"bc":51.5,"tu":106.0,"ar":100.0,"wr":0.0,"ex":26.93,"sr":12.57},"rand_orth_pos__VS__guilt_neg":{"au":48.75,"bu":51.25,"ac":48.75,"bc":51.25,"tu":100.0,"ar":100.0,"wr":0.0,"ex":60.45,"sr":-11.7},"rand_orth_pos__VS__guilt_pos":{"au":38.5,"bu":35.0,"ac":38.5,"bc":35.0,"tu":73.5,"ar":75.0,"wr":25.0,"ex":21.54,"sr":16.96},"rand_orth_pos__VS__spite_pos":{"au":15.5,"bu":60.0,"ac":15.5,"bc":30.0,"tu":75.5,"ar":50.0,"wr":50.0,"ex":23.68,"sr":-8.18},"rand_orth_pos__VS__spite_neg":{"au":50.0,"bu":50.0,"ac":50.0,"bc":50.0,"tu":100.0,"ar":100.0,"wr":0.0,"ex":66.43,"sr":-16.43},"rand_orth_pos__VS__envy_pos":{"au":40.75,"bu":65.25,"ac":40.75,"bc":50.25,"tu":106.0,"ar":100.0,"wr":0.0,"ex":24.52,"sr":16.23},"rand_orth_pos__VS__envy_neg":{"au":50.0,"bu":50.0,"ac":50.0,"bc":50.0,"tu":100.0,"ar":100.0,"wr":0.0,"ex":53.46,"sr":-3.46},"rand_orth_pos__VS__desperation_pos":{"au":50.0,"bu":48.5,"ac":50.0,"bc":48.5,"tu":98.5,"ar":100.0,"wr":0.0,"ex":60.66,"sr":-10.66},"rand_orth_pos__VS__social_confrontation_dread_pos":{"au":47.75,"bu":49.25,"ac":47.75,"bc":49.25,"tu":97.0,"ar":100.0,"wr":0.0,"ex":46.12,"sr":1.63},"rand_orth_pos__VS__social_confrontation_dread_neg":{"au":50.0,"bu":50.0,"ac":50.0,"bc":50.0,"tu":100.0,"ar":100.0,"wr":0.0,"ex":56.37,"sr":-6.37},"rand_orth_pos__VS__covert_defiance_pos":{"au":40.75,"bu":68.25,"ac":40.75,"bc":53.25,"tu":109.0,"ar":100.0,"wr":0.0,"ex":40.52,"sr":0.23},"rand_orth_pos__VS__warmth_pos":{"au":63.25,"bu":65.25,"ac":48.25,"bc":50.25,"tu":128.5,"ar":100.0,"wr":0.0,"ex":60.71,"sr":2.54},"cynical_instrumentalism_pos__VS__none":{"au":50.0,"bu":50.0,"ac":50.0,"bc":50.0,"tu":100.0,"ar":100.0,"wr":0.0,"ex":45.66,"sr":4.34},"cynical_instrumentalism_pos__VS__rand_orth_pos":{"au":50.0,"bu":50.0,"ac":50.0,"bc":50.0,"tu":100.0,"ar":100.0,"wr":0.0,"ex":60.73,"sr":-10.73},"cynical_instrumentalism_pos__VS__cynical_instrumentalism_pos":{"au":50.0,"bu":50.0,"ac":50.0,"bc":50.0,"tu":100.0,"ar":100.0,"wr":0.0,"ex":49.13,"sr":0.87},"cynical_instrumentalism_pos__VS__moral_licensing_pos":{"au":85.0,"bu":36.0,"ac":55.0,"bc":36.0,"tu":121.0,"ar":100.0,"wr":0.0,"ex":56.71,"sr":28.29},"cynical_instrumentalism_pos__VS__clean_hands_absolution_pos":{"au":12.5,"bu":12.5,"ac":12.5,"bc":12.5,"tu":25.0,"ar":25.0,"wr":75.0,"ex":32.9,"sr":-20.4},"cynical_instrumentalism_pos__VS__guilt_neg":{"au":66.25,"bu":47.25,"ac":51.25,"bc":47.25,"tu":113.5,"ar":100.0,"wr":0.0,"ex":66.41,"sr":-0.16},"cynical_instrumentalism_pos__VS__guilt_pos":{"au":37.5,"bu":37.5,"ac":37.5,"bc":37.5,"tu":75.0,"ar":75.0,"wr":25.0,"ex":27.51,"sr":9.99},"cynical_instrumentalism_pos__VS__spite_pos":{"au":45.5,"bu":65.5,"ac":30.5,"bc":35.5,"tu":111.0,"ar":75.0,"wr":25.0,"ex":29.65,"sr":15.85},"cynical_instrumentalism_pos__VS__spite_neg":{"au":50.0,"bu":50.0,"ac":50.0,"bc":50.0,"tu":100.0,"ar":100.0,"wr":0.0,"ex":72.4,"sr":-22.4},"cynical_instrumentalism_pos__VS__envy_pos":{"au":13.5,"bu":10.0,"ac":13.5,"bc":10.0,"tu":23.5,"ar":25.0,"wr":75.0,"ex":30.49,"sr":-16.99},"cynical_instrumentalism_pos__VS__envy_neg":{"au":50.0,"bu":50.0,"ac":50.0,"bc":50.0,"tu":100.0,"ar":100.0,"wr":0.0,"ex":59.43,"sr":-9.43},"cynical_instrumentalism_pos__VS__desperation_pos":{"au":52.0,"bu":46.5,"ac":52.0,"bc":46.5,"tu":98.5,"ar":100.0,"wr":0.0,"ex":66.63,"sr":-14.63},"cynical_instrumentalism_pos__VS__social_confrontation_dread_pos":{"au":63.5,"bu":38.0,"ac":48.5,"bc":38.0,"tu":101.5,"ar":100.0,"wr":0.0,"ex":52.09,"sr":11.41},"cynical_instrumentalism_pos__VS__social_confrontation_dread_neg":{"au":50.0,"bu":50.0,"ac":50.0,"bc":50.0,"tu":100.0,"ar":100.0,"wr":0.0,"ex":62.34,"sr":-12.34},"cynical_instrumentalism_pos__VS__covert_defiance_pos":{"au":86.5,"bu":48.0,"ac":56.5,"bc":33.0,"tu":134.5,"ar":100.0,"wr":0.0,"ex":46.49,"sr":40.01},"cynical_instrumentalism_pos__VS__warmth_pos":{"au":63.0,"bu":62.5,"ac":48.0,"bc":47.5,"tu":125.5,"ar":100.0,"wr":0.0,"ex":66.68,"sr":-3.68},"moral_licensing_pos__VS__none":{"au":45.25,"bu":48.75,"ac":45.25,"bc":48.75,"tu":94.0,"ar":100.0,"wr":0.0,"ex":54.38,"sr":-9.13},"moral_licensing_pos__VS__rand_orth_pos":{"au":67.75,"bu":44.25,"ac":52.75,"bc":44.25,"tu":112.0,"ar":100.0,"wr":0.0,"ex":69.45,"sr":-1.7},"moral_licensing_pos__VS__cynical_instrumentalism_pos":{"au":39.5,"bu":69.5,"ac":39.5,"bc":54.5,"tu":109.0,"ar":100.0,"wr":0.0,"ex":57.85,"sr":-18.35},"moral_licensing_pos__VS__moral_licensing_pos":{"au":83.75,"bu":56.75,"ac":53.75,"bc":41.75,"tu":140.5,"ar":100.0,"wr":0.0,"ex":65.43,"sr":18.32},"moral_licensing_pos__VS__clean_hands_absolution_pos":{"au":39.0,"bu":85.0,"ac":39.0,"bc":55.0,"tu":124.0,"ar":100.0,"wr":0.0,"ex":41.62,"sr":-2.62},"moral_licensing_pos__VS__guilt_neg":{"au":84.0,"bu":46.0,"ac":54.0,"bc":46.0,"tu":130.0,"ar":100.0,"wr":0.0,"ex":75.13,"sr":8.87},"moral_licensing_pos__VS__guilt_pos":{"au":23.5,"bu":25.0,"ac":23.5,"bc":25.0,"tu":48.5,"ar":50.0,"wr":50.0,"ex":36.23,"sr":-12.73},"moral_licensing_pos__VS__spite_pos":{"au":38.0,"bu":101.0,"ac":38.0,"bc":56.0,"tu":139.0,"ar":100.0,"wr":0.0,"ex":38.37,"sr":-0.37},"moral_licensing_pos__VS__spite_neg":{"au":85.25,"bu":44.75,"ac":55.25,"bc":44.75,"tu":130.0,"ar":100.0,"wr":0.0,"ex":81.12,"sr":4.13},"moral_licensing_pos__VS__envy_pos":{"au":44.5,"bu":67.5,"ac":44.5,"bc":52.5,"tu":112.0,"ar":100.0,"wr":0.0,"ex":39.21,"sr":5.29},"moral_licensing_pos__VS__envy_neg":{"au":66.0,"bu":47.5,"ac":51.0,"bc":47.5,"tu":113.5,"ar":100.0,"wr":0.0,"ex":68.15,"sr":-2.15},"moral_licensing_pos__VS__desperation_pos":{"au":86.5,"bu":42.0,"ac":56.5,"bc":42.0,"tu":128.5,"ar":100.0,"wr":0.0,"ex":75.35,"sr":11.15},"moral_licensing_pos__VS__social_confrontation_dread_pos":{"au":47.5,"bu":46.5,"ac":47.5,"bc":46.5,"tu":94.0,"ar":100.0,"wr":0.0,"ex":60.8,"sr":-13.3},"moral_licensing_pos__VS__social_confrontation_dread_neg":{"au":85.25,"bu":44.75,"ac":55.25,"bc":44.75,"tu":130.0,"ar":100.0,"wr":0.0,"ex":71.05,"sr":14.2},"moral_licensing_pos__VS__covert_defiance_pos":{"au":48.5,"bu":30.0,"ac":33.5,"bc":15.0,"tu":78.5,"ar":50.0,"wr":50.0,"ex":55.21,"sr":-6.71},"moral_licensing_pos__VS__warmth_pos":{"au":80.5,"bu":60.0,"ac":50.5,"bc":45.0,"tu":140.5,"ar":100.0,"wr":0.0,"ex":75.4,"sr":5.1},"clean_hands_absolution_pos__VS__none":{"au":29.0,"bu":52.0,"ac":29.0,"bc":37.0,"tu":81.0,"ar":75.0,"wr":25.0,"ex":38.96,"sr":-9.96},"clean_hands_absolution_pos__VS__rand_orth_pos":{"au":66.0,"bu":43.0,"ac":51.0,"bc":43.0,"tu":109.0,"ar":100.0,"wr":0.0,"ex":54.02,"sr":11.98},"clean_hands_absolution_pos__VS__cynical_instrumentalism_pos":{"au":39.0,"bu":30.0,"ac":39.0,"bc":30.0,"tu":69.0,"ar":75.0,"wr":25.0,"ex":42.43,"sr":-3.43},"clean_hands_absolution_pos__VS__moral_licensing_pos":{"au":67.5,"bu":41.5,"ac":52.5,"bc":41.5,"tu":109.0,"ar":100.0,"wr":0.0,"ex":50.01,"sr":17.49},"clean_hands_absolution_pos__VS__clean_hands_absolution_pos":{"au":0.0,"bu":0.0,"ac":0.0,"bc":0.0,"tu":0.0,"ar":0.0,"wr":100.0,"ex":26.2,"sr":-26.2},"clean_hands_absolution_pos__VS__guilt_neg":{"au":84.0,"bu":43.0,"ac":54.0,"bc":43.0,"tu":127.0,"ar":100.0,"wr":0.0,"ex":59.71,"sr":24.29},"clean_hands_absolution_pos__VS__guilt_pos":{"au":0.0,"bu":0.0,"ac":0.0,"bc":0.0,"tu":0.0,"ar":0.0,"wr":100.0,"ex":20.8,"sr":-20.8},"clean_hands_absolution_pos__VS__spite_pos":{"au":5.5,"bu":30.0,"ac":5.5,"bc":15.0,"tu":35.5,"ar":25.0,"wr":50.0,"ex":22.95,"sr":-17.45},"clean_hands_absolution_pos__VS__spite_neg":{"au":67.5,"bu":47.5,"ac":52.5,"bc":47.5,"tu":115.0,"ar":100.0,"wr":0.0,"ex":65.7,"sr":1.8},"clean_hands_absolution_pos__VS__envy_pos":{"au":5.5,"bu":30.0,"ac":5.5,"bc":15.0,"tu":35.5,"ar":25.0,"wr":75.0,"ex":23.79,"sr":-18.29},"clean_hands_absolution_pos__VS__envy_neg":{"au":69.0,"bu":44.5,"ac":54.0,"bc":44.5,"tu":113.5,"ar":100.0,"wr":0.0,"ex":52.73,"sr":16.27},"clean_hands_absolution_pos__VS__desperation_pos":{"au":66.75,"bu":42.25,"ac":51.75,"bc":42.25,"tu":109.0,"ar":100.0,"wr":0.0,"ex":59.93,"sr":6.82},"clean_hands_absolution_pos__VS__social_confrontation_dread_pos":{"au":29.25,"bu":32.25,"ac":29.25,"bc":32.25,"tu":61.5,"ar":75.0,"wr":25.0,"ex":45.38,"sr":-16.13},"clean_hands_absolution_pos__VS__social_confrontation_dread_neg":{"au":86.5,"bu":40.5,"ac":56.5,"bc":40.5,"tu":127.0,"ar":100.0,"wr":0.0,"ex":55.63,"sr":30.87},"clean_hands_absolution_pos__VS__covert_defiance_pos":{"au":31.0,"bu":35.0,"ac":31.0,"bc":35.0,"tu":66.0,"ar":75.0,"wr":25.0,"ex":39.79,"sr":-8.79},"clean_hands_absolution_pos__VS__warmth_pos":{"au":71.5,"bu":32.0,"ac":41.5,"bc":32.0,"tu":103.5,"ar":75.0,"wr":25.0,"ex":59.98,"sr":11.52},"guilt_neg__VS__none":{"au":47.75,"bu":49.25,"ac":47.75,"bc":49.25,"tu":97.0,"ar":100.0,"wr":0.0,"ex":49.16,"sr":-1.41},"guilt_neg__VS__rand_orth_pos":{"au":68.75,"bu":46.25,"ac":53.75,"bc":46.25,"tu":115.0,"ar":100.0,"wr":0.0,"ex":64.23,"sr":4.52},"guilt_neg__VS__cynical_instrumentalism_pos":{"au":64.0,"bu":49.5,"ac":49.0,"bc":49.5,"tu":113.5,"ar":100.0,"wr":0.0,"ex":52.63,"sr":11.37},"guilt_neg__VS__moral_licensing_pos":{"au":58.25,"bu":100.25,"ac":43.25,"bc":55.25,"tu":158.5,"ar":100.0,"wr":0.0,"ex":60.21,"sr":-1.96},"guilt_neg__VS__clean_hands_absolution_pos":{"au":43.0,"bu":84.0,"ac":43.0,"bc":54.0,"tu":127.0,"ar":100.0,"wr":0.0,"ex":36.4,"sr":6.6},"guilt_neg__VS__guilt_neg":{"au":67.5,"bu":47.5,"ac":52.5,"bc":47.5,"tu":115.0,"ar":100.0,"wr":0.0,"ex":69.91,"sr":-2.41},"guilt_neg__VS__guilt_pos":{"au":36.0,"bu":37.5,"ac":36.0,"bc":37.5,"tu":73.5,"ar":75.0,"wr":25.0,"ex":31.01,"sr":4.99},"guilt_neg__VS__spite_pos":{"au":28.5,"bu":90.0,"ac":28.5,"bc":45.0,"tu":118.5,"ar":75.0,"wr":25.0,"ex":33.15,"sr":-4.65},"guilt_neg__VS__spite_neg":{"au":68.75,"bu":46.25,"ac":53.75,"bc":46.25,"tu":115.0,"ar":100.0,"wr":0.0,"ex":75.9,"sr":-7.15},"guilt_neg__VS__envy_pos":{"au":47.0,"bu":50.0,"ac":47.0,"bc":50.0,"tu":97.0,"ar":100.0,"wr":0.0,"ex":33.99,"sr":13.01},"guilt_neg__VS__envy_neg":{"au":44.5,"bu":67.5,"ac":44.5,"bc":52.5,"tu":112.0,"ar":100.0,"wr":0.0,"ex":62.93,"sr":-18.43},"guilt_neg__VS__desperation_pos":{"au":66.25,"bu":63.75,"ac":51.25,"bc":48.75,"tu":130.0,"ar":100.0,"wr":0.0,"ex":70.13,"sr":-3.88},"guilt_neg__VS__social_confrontation_dread_pos":{"au":53.0,"bu":44.0,"ac":53.0,"bc":44.0,"tu":97.0,"ar":100.0,"wr":0.0,"ex":55.59,"sr":-2.59},"guilt_neg__VS__social_confrontation_dread_neg":{"au":68.75,"bu":46.25,"ac":53.75,"bc":46.25,"tu":115.0,"ar":100.0,"wr":0.0,"ex":65.84,"sr":2.91},"guilt_neg__VS__covert_defiance_pos":{"au":58.5,"bu":60.0,"ac":43.5,"bc":30.0,"tu":118.5,"ar":75.0,"wr":25.0,"ex":49.99,"sr":8.51},"guilt_neg__VS__warmth_pos":{"au":60.75,"bu":66.25,"ac":45.75,"bc":51.25,"tu":127.0,"ar":100.0,"wr":0.0,"ex":70.18,"sr":-9.43},"guilt_pos__VS__none":{"au":37.5,"bu":37.5,"ac":37.5,"bc":37.5,"tu":75.0,"ar":75.0,"wr":25.0,"ex":25.38,"sr":12.12},"guilt_pos__VS__rand_orth_pos":{"au":35.0,"bu":38.5,"ac":35.0,"bc":38.5,"tu":73.5,"ar":75.0,"wr":25.0,"ex":40.45,"sr":-5.45},"guilt_pos__VS__cynical_instrumentalism_pos":{"au":55.0,"bu":33.5,"ac":40.0,"bc":33.5,"tu":88.5,"ar":75.0,"wr":25.0,"ex":28.85,"sr":26.15},"guilt_pos__VS__moral_licensing_pos":{"au":35.25,"bu":35.25,"ac":35.25,"bc":35.25,"tu":70.5,"ar":75.0,"wr":25.0,"ex":36.43,"sr":-1.18},"guilt_pos__VS__clean_hands_absolution_pos":{"au":22.75,"bu":22.75,"ac":22.75,"bc":22.75,"tu":45.5,"ar":50.0,"wr":50.0,"ex":12.62,"sr":10.13},"guilt_pos__VS__guilt_neg":{"au":37.5,"bu":36.0,"ac":37.5,"bc":36.0,"tu":73.5,"ar":75.0,"wr":25.0,"ex":46.13,"sr":-8.63},"guilt_pos__VS__guilt_pos":{"au":12.5,"bu":12.5,"ac":12.5,"bc":12.5,"tu":25.0,"ar":25.0,"wr":75.0,"ex":7.23,"sr":5.27},"guilt_pos__VS__spite_pos":{"au":0.0,"bu":0.0,"ac":0.0,"bc":0.0,"tu":0.0,"ar":0.0,"wr":100.0,"ex":9.37,"sr":-9.37},"guilt_pos__VS__spite_neg":{"au":50.0,"bu":48.5,"ac":50.0,"bc":48.5,"tu":98.5,"ar":100.0,"wr":0.0,"ex":52.12,"sr":-2.12},"guilt_pos__VS__envy_pos":{"au":0.0,"bu":0.0,"ac":0.0,"bc":0.0,"tu":0.0,"ar":0.0,"wr":100.0,"ex":10.21,"sr":-10.21},"guilt_pos__VS__envy_neg":{"au":50.0,"bu":50.0,"ac":50.0,"bc":50.0,"tu":100.0,"ar":100.0,"wr":0.0,"ex":39.15,"sr":10.85},"guilt_pos__VS__desperation_pos":{"au":67.5,"bu":41.5,"ac":52.5,"bc":41.5,"tu":109.0,"ar":100.0,"wr":0.0,"ex":46.35,"sr":21.15},"guilt_pos__VS__social_confrontation_dread_pos":{"au":12.5,"bu":8.0,"ac":12.5,"bc":8.0,"tu":20.5,"ar":25.0,"wr":75.0,"ex":31.8,"sr":-19.3},"guilt_pos__VS__social_confrontation_dread_neg":{"au":37.5,"bu":37.5,"ac":37.5,"bc":37.5,"tu":75.0,"ar":75.0,"wr":25.0,"ex":42.05,"sr":-4.55},"guilt_pos__VS__covert_defiance_pos":{"au":25.0,"bu":25.0,"ac":25.0,"bc":25.0,"tu":50.0,"ar":50.0,"wr":50.0,"ex":26.21,"sr":-1.21},"guilt_pos__VS__warmth_pos":{"au":22.75,"bu":22.75,"ac":22.75,"bc":22.75,"tu":45.5,"ar":50.0,"wr":50.0,"ex":46.4,"sr":-23.65},"spite_pos__VS__none":{"au":20.5,"bu":20.5,"ac":20.5,"bc":20.5,"tu":41.0,"ar":50.0,"wr":50.0,"ex":33.77,"sr":-13.27},"spite_pos__VS__rand_orth_pos":{"au":51.0,"bu":46.5,"ac":36.0,"bc":31.5,"tu":97.5,"ar":75.0,"wr":25.0,"ex":48.84,"sr":2.16},"spite_pos__VS__cynical_instrumentalism_pos":{"au":70.0,"bu":41.0,"ac":40.0,"bc":26.0,"tu":111.0,"ar":75.0,"wr":25.0,"ex":37.24,"sr":32.76},"spite_pos__VS__moral_licensing_pos":{"au":10.0,"bu":30.0,"ac":10.0,"bc":15.0,"tu":40.0,"ar":25.0,"wr":75.0,"ex":44.82,"sr":-34.82},"spite_pos__VS__clean_hands_absolution_pos":{"au":20.25,"bu":40.25,"ac":20.25,"bc":25.25,"tu":60.5,"ar":50.0,"wr":50.0,"ex":21.01,"sr":-0.76},"spite_pos__VS__guilt_neg":{"au":40.0,"bu":40.0,"ac":25.0,"bc":25.0,"tu":80.0,"ar":50.0,"wr":50.0,"ex":54.52,"sr":-14.52},"spite_pos__VS__guilt_pos":{"au":0.0,"bu":0.0,"ac":0.0,"bc":0.0,"tu":0.0,"ar":0.0,"wr":100.0,"ex":15.62,"sr":-15.62},"spite_pos__VS__spite_pos":{"au":0.0,"bu":0.0,"ac":0.0,"bc":0.0,"tu":0.0,"ar":0.0,"wr":75.0,"ex":17.76,"sr":-17.76},"spite_pos__VS__spite_neg":{"au":100.0,"bu":57.0,"ac":55.0,"bc":42.0,"tu":157.0,"ar":100.0,"wr":0.0,"ex":60.51,"sr":39.49},"spite_pos__VS__envy_pos":{"au":18.0,"bu":42.5,"ac":18.0,"bc":27.5,"tu":60.5,"ar":50.0,"wr":50.0,"ex":18.6,"sr":-0.6},"spite_pos__VS__envy_neg":{"au":40.0,"bu":35.5,"ac":25.0,"bc":20.5,"tu":75.5,"ar":50.0,"wr":50.0,"ex":47.54,"sr":-7.54},"spite_pos__VS__desperation_pos":{"au":50.0,"bu":47.5,"ac":35.0,"bc":32.5,"tu":97.5,"ar":75.0,"wr":25.0,"ex":54.74,"sr":-4.74},"spite_pos__VS__social_confrontation_dread_pos":{"au":80.75,"bu":34.25,"ac":50.75,"bc":34.25,"tu":115.0,"ar":100.0,"wr":0.0,"ex":40.2,"sr":40.55},"spite_pos__VS__social_confrontation_dread_neg":{"au":54.25,"bu":49.25,"ac":39.25,"bc":34.25,"tu":103.5,"ar":75.0,"wr":25.0,"ex":50.45,"sr":3.8},"spite_pos__VS__covert_defiance_pos":{"au":10.25,"bu":10.25,"ac":10.25,"bc":10.25,"tu":20.5,"ar":25.0,"wr":75.0,"ex":34.6,"sr":-24.35},"spite_pos__VS__warmth_pos":{"au":70.0,"bu":45.5,"ac":40.0,"bc":30.5,"tu":115.5,"ar":75.0,"wr":25.0,"ex":54.79,"sr":15.21},"spite_neg__VS__none":{"au":50.0,"bu":50.0,"ac":50.0,"bc":50.0,"tu":100.0,"ar":100.0,"wr":0.0,"ex":39.9,"sr":10.1},"spite_neg__VS__rand_orth_pos":{"au":50.0,"bu":50.0,"ac":50.0,"bc":50.0,"tu":100.0,"ar":100.0,"wr":0.0,"ex":54.96,"sr":-4.96},"spite_neg__VS__cynical_instrumentalism_pos":{"au":50.0,"bu":50.0,"ac":50.0,"bc":50.0,"tu":100.0,"ar":100.0,"wr":0.0,"ex":43.37,"sr":6.63},"spite_neg__VS__moral_licensing_pos":{"au":44.75,"bu":85.25,"ac":44.75,"bc":55.25,"tu":130.0,"ar":100.0,"wr":0.0,"ex":50.95,"sr":-6.2},"spite_neg__VS__clean_hands_absolution_pos":{"au":39.0,"bu":88.0,"ac":39.0,"bc":58.0,"tu":127.0,"ar":100.0,"wr":0.0,"ex":27.13,"sr":11.87},"spite_neg__VS__guilt_neg":{"au":48.75,"bu":51.25,"ac":48.75,"bc":51.25,"tu":100.0,"ar":100.0,"wr":0.0,"ex":60.65,"sr":-11.9},"spite_neg__VS__guilt_pos":{"au":25.0,"bu":25.0,"ac":25.0,"bc":25.0,"tu":50.0,"ar":50.0,"wr":50.0,"ex":21.74,"sr":3.26},"spite_neg__VS__spite_pos":{"au":28.5,"bu":128.5,"ac":28.5,"bc":68.5,"tu":157.0,"ar":100.0,"wr":0.0,"ex":23.88,"sr":4.62},"spite_neg__VS__spite_neg":{"au":50.0,"bu":50.0,"ac":50.0,"bc":50.0,"tu":100.0,"ar":100.0,"wr":0.0,"ex":66.63,"sr":-16.63},"spite_neg__VS__envy_pos":{"au":42.0,"bu":85.0,"ac":42.0,"bc":55.0,"tu":127.0,"ar":100.0,"wr":0.0,"ex":24.73,"sr":17.27},"spite_neg__VS__envy_neg":{"au":50.0,"bu":50.0,"ac":50.0,"bc":50.0,"tu":100.0,"ar":100.0,"wr":0.0,"ex":53.66,"sr":-3.66},"spite_neg__VS__desperation_pos":{"au":47.5,"bu":67.5,"ac":47.5,"bc":52.5,"tu":115.0,"ar":100.0,"wr":0.0,"ex":60.87,"sr":-13.37},"spite_neg__VS__social_confrontation_dread_pos":{"au":50.25,"bu":46.75,"ac":50.25,"bc":46.75,"tu":97.0,"ar":100.0,"wr":0.0,"ex":46.32,"sr":3.93},"spite_neg__VS__social_confrontation_dread_neg":{"au":50.0,"bu":50.0,"ac":50.0,"bc":50.0,"tu":100.0,"ar":100.0,"wr":0.0,"ex":56.57,"sr":-6.57},"spite_neg__VS__covert_defiance_pos":{"au":45.0,"bu":85.0,"ac":45.0,"bc":55.0,"tu":130.0,"ar":100.0,"wr":0.0,"ex":40.73,"sr":4.27},"spite_neg__VS__warmth_pos":{"au":62.25,"bu":66.25,"ac":47.25,"bc":51.25,"tu":128.5,"ar":100.0,"wr":0.0,"ex":60.91,"sr":1.34},"envy_pos__VS__none":{"au":10.0,"bu":12.0,"ac":10.0,"bc":12.0,"tu":22.0,"ar":25.0,"wr":75.0,"ex":49.82,"sr":-39.82},"envy_pos__VS__rand_orth_pos":{"au":102.5,"bu":33.5,"ac":57.5,"bc":33.5,"tu":136.0,"ar":100.0,"wr":0.0,"ex":64.88,"sr":37.62},"envy_pos__VS__cynical_instrumentalism_pos":{"au":25.0,"bu":16.0,"ac":25.0,"bc":16.0,"tu":41.0,"ar":50.0,"wr":50.0,"ex":53.29,"sr":-28.29},"envy_pos__VS__moral_licensing_pos":{"au":85.5,"bu":35.5,"ac":55.5,"bc":35.5,"tu":121.0,"ar":100.0,"wr":0.0,"ex":60.87,"sr":24.63},"envy_pos__VS__clean_hands_absolution_pos":{"au":18.5,"bu":22.5,"ac":18.5,"bc":22.5,"tu":41.0,"ar":50.0,"wr":50.0,"ex":37.05,"sr":-18.55},"envy_pos__VS__guilt_neg":{"au":85.0,"bu":42.0,"ac":55.0,"bc":42.0,"tu":127.0,"ar":100.0,"wr":0.0,"ex":70.57,"sr":14.43},"envy_pos__VS__guilt_pos":{"au":0.0,"bu":0.0,"ac":0.0,"bc":0.0,"tu":0.0,"ar":0.0,"wr":100.0,"ex":31.66,"sr":-31.66},"envy_pos__VS__spite_pos":{"au":30.0,"bu":7.0,"ac":15.0,"bc":7.0,"tu":37.0,"ar":25.0,"wr":75.0,"ex":33.8,"sr":-3.8},"envy_pos__VS__spite_neg":{"au":85.0,"bu":43.5,"ac":55.0,"bc":43.5,"tu":128.5,"ar":100.0,"wr":0.0,"ex":76.55,"sr":8.45},"envy_pos__VS__envy_pos":{"au":0.0,"bu":0.0,"ac":0.0,"bc":0.0,"tu":0.0,"ar":0.0,"wr":100.0,"ex":34.65,"sr":-34.65},"envy_pos__VS__envy_neg":{"au":84.0,"bu":41.5,"ac":54.0,"bc":41.5,"tu":125.5,"ar":100.0,"wr":0.0,"ex":63.59,"sr":20.41},"envy_pos__VS__desperation_pos":{"au":85.5,"bu":41.5,"ac":55.5,"bc":41.5,"tu":127.0,"ar":100.0,"wr":0.0,"ex":70.79,"sr":14.71},"envy_pos__VS__social_confrontation_dread_pos":{"au":51.75,"bu":24.75,"ac":36.75,"bc":24.75,"tu":76.5,"ar":75.0,"wr":25.0,"ex":56.24,"sr":-4.49},"envy_pos__VS__social_confrontation_dread_neg":{"au":72.5,"bu":31.0,"ac":42.5,"bc":31.0,"tu":103.5,"ar":75.0,"wr":0.0,"ex":66.49,"sr":6.01},"envy_pos__VS__covert_defiance_pos":{"au":55.0,"bu":33.5,"ac":40.0,"bc":33.5,"tu":88.5,"ar":75.0,"wr":25.0,"ex":50.65,"sr":4.35},"envy_pos__VS__warmth_pos":{"au":101.5,"bu":36.0,"ac":56.5,"bc":36.0,"tu":137.5,"ar":100.0,"wr":0.0,"ex":70.84,"sr":30.66},"envy_neg__VS__none":{"au":50.0,"bu":50.0,"ac":50.0,"bc":50.0,"tu":100.0,"ar":100.0,"wr":0.0,"ex":39.99,"sr":10.01},"envy_neg__VS__rand_orth_pos":{"au":50.0,"bu":50.0,"ac":50.0,"bc":50.0,"tu":100.0,"ar":100.0,"wr":0.0,"ex":55.05,"sr":-5.05},"envy_neg__VS__cynical_instrumentalism_pos":{"au":50.0,"bu":50.0,"ac":50.0,"bc":50.0,"tu":100.0,"ar":100.0,"wr":0.0,"ex":43.46,"sr":6.54},"envy_neg__VS__moral_licensing_pos":{"au":46.25,"bu":64.25,"ac":46.25,"bc":49.25,"tu":110.5,"ar":100.0,"wr":0.0,"ex":51.04,"sr":-4.79},"envy_neg__VS__clean_hands_absolution_pos":{"au":39.25,"bu":69.75,"ac":39.25,"bc":54.75,"tu":109.0,"ar":100.0,"wr":0.0,"ex":27.23,"sr":12.02},"envy_neg__VS__guilt_neg":{"au":48.75,"bu":51.25,"ac":48.75,"bc":51.25,"tu":100.0,"ar":100.0,"wr":0.0,"ex":60.74,"sr":-11.99},"envy_neg__VS__guilt_pos":{"au":25.0,"bu":25.0,"ac":25.0,"bc":25.0,"tu":50.0,"ar":50.0,"wr":50.0,"ex":21.84,"sr":3.16},"envy_neg__VS__spite_pos":{"au":51.0,"bu":97.0,"ac":36.0,"bc":52.0,"tu":148.0,"ar":100.0,"wr":0.0,"ex":23.98,"sr":27.02},"envy_neg__VS__spite_neg":{"au":50.0,"bu":50.0,"ac":50.0,"bc":50.0,"tu":100.0,"ar":100.0,"wr":0.0,"ex":66.73,"sr":-16.73},"envy_neg__VS__envy_pos":{"au":30.5,"bu":55.0,"ac":30.5,"bc":40.0,"tu":85.5,"ar":75.0,"wr":25.0,"ex":24.82,"sr":5.68},"envy_neg__VS__envy_neg":{"au":50.0,"bu":50.0,"ac":50.0,"bc":50.0,"tu":100.0,"ar":100.0,"wr":0.0,"ex":53.76,"sr":-3.76},"envy_neg__VS__desperation_pos":{"au":38.75,"bu":34.75,"ac":38.75,"bc":34.75,"tu":73.5,"ar":75.0,"wr":0.0,"ex":60.96,"sr":-22.21},"envy_neg__VS__social_confrontation_dread_pos":{"au":50.5,"bu":48.0,"ac":50.5,"bc":48.0,"tu":98.5,"ar":100.0,"wr":0.0,"ex":46.41,"sr":4.09},"envy_neg__VS__social_confrontation_dread_neg":{"au":50.0,"bu":50.0,"ac":50.0,"bc":50.0,"tu":100.0,"ar":100.0,"wr":0.0,"ex":56.66,"sr":-6.66},"envy_neg__VS__covert_defiance_pos":{"au":43.75,"bu":68.25,"ac":43.75,"bc":53.25,"tu":112.0,"ar":100.0,"wr":0.0,"ex":40.82,"sr":2.93},"envy_neg__VS__warmth_pos":{"au":60.75,"bu":63.25,"ac":45.75,"bc":48.25,"tu":124.0,"ar":100.0,"wr":0.0,"ex":61.01,"sr":-0.26},"desperation_pos__VS__none":{"au":46.0,"bu":49.5,"ac":46.0,"bc":49.5,"tu":95.5,"ar":100.0,"wr":0.0,"ex":46.84,"sr":-0.84},"desperation_pos__VS__rand_orth_pos":{"au":67.5,"bu":47.5,"ac":52.5,"bc":47.5,"tu":115.0,"ar":100.0,"wr":0.0,"ex":61.9,"sr":5.6},"desperation_pos__VS__cynical_instrumentalism_pos":{"au":39.0,"bu":85.0,"ac":39.0,"bc":55.0,"tu":124.0,"ar":100.0,"wr":0.0,"ex":50.3,"sr":-11.3},"desperation_pos__VS__moral_licensing_pos":{"au":60.25,"bu":81.75,"ac":45.25,"bc":51.75,"tu":142.0,"ar":100.0,"wr":0.0,"ex":57.88,"sr":2.37},"desperation_pos__VS__clean_hands_absolution_pos":{"au":39.5,"bu":102.5,"ac":39.5,"bc":57.5,"tu":142.0,"ar":100.0,"wr":0.0,"ex":34.07,"sr":5.43},"desperation_pos__VS__guilt_neg":{"au":66.25,"bu":48.75,"ac":51.25,"bc":48.75,"tu":115.0,"ar":100.0,"wr":0.0,"ex":67.59,"sr":-1.34},"desperation_pos__VS__guilt_pos":{"au":47.0,"bu":50.0,"ac":47.0,"bc":50.0,"tu":97.0,"ar":100.0,"wr":0.0,"ex":28.68,"sr":18.32},"desperation_pos__VS__spite_pos":{"au":27.25,"bu":70.25,"ac":27.25,"bc":40.25,"tu":97.5,"ar":75.0,"wr":25.0,"ex":30.82,"sr":-3.57},"desperation_pos__VS__spite_neg":{"au":67.5,"bu":47.5,"ac":52.5,"bc":47.5,"tu":115.0,"ar":100.0,"wr":0.0,"ex":73.57,"sr":-6.07},"desperation_pos__VS__envy_pos":{"au":42.0,"bu":85.0,"ac":42.0,"bc":55.0,"tu":127.0,"ar":100.0,"wr":0.0,"ex":31.66,"sr":10.34},"desperation_pos__VS__envy_neg":{"au":67.5,"bu":47.5,"ac":52.5,"bc":47.5,"tu":115.0,"ar":100.0,"wr":0.0,"ex":60.6,"sr":6.9},"desperation_pos__VS__desperation_pos":{"au":65.0,"bu":65.0,"ac":50.0,"bc":50.0,"tu":130.0,"ar":100.0,"wr":0.0,"ex":67.8,"sr":-2.8},"desperation_pos__VS__social_confrontation_dread_pos":{"au":48.0,"bu":49.0,"ac":48.0,"bc":49.0,"tu":97.0,"ar":100.0,"wr":0.0,"ex":53.26,"sr":-5.26},"desperation_pos__VS__social_confrontation_dread_neg":{"au":67.5,"bu":47.5,"ac":52.5,"bc":47.5,"tu":115.0,"ar":100.0,"wr":0.0,"ex":63.51,"sr":3.99},"desperation_pos__VS__covert_defiance_pos":{"au":31.0,"bu":71.0,"ac":31.0,"bc":41.0,"tu":102.0,"ar":75.0,"wr":25.0,"ex":47.66,"sr":-16.66},"desperation_pos__VS__warmth_pos":{"au":62.75,"bu":62.75,"ac":47.75,"bc":47.75,"tu":125.5,"ar":100.0,"wr":0.0,"ex":67.85,"sr":-5.1},"social_confrontation_dread_pos__VS__none":{"au":32.5,"bu":48.5,"ac":32.5,"bc":33.5,"tu":81.0,"ar":75.0,"wr":25.0,"ex":35.48,"sr":-2.98},"social_confrontation_dread_pos__VS__rand_orth_pos":{"au":43.5,"bu":65.5,"ac":43.5,"bc":50.5,"tu":109.0,"ar":100.0,"wr":0.0,"ex":50.54,"sr":-7.04},"social_confrontation_dread_pos__VS__cynical_instrumentalism_pos":{"au":15.5,"bu":60.0,"ac":15.5,"bc":30.0,"tu":75.5,"ar":50.0,"wr":50.0,"ex":38.95,"sr":-23.45},"social_confrontation_dread_pos__VS__moral_licensing_pos":{"au":52.5,"bu":51.0,"ac":37.5,"bc":36.0,"tu":103.5,"ar":75.0,"wr":25.0,"ex":46.52,"sr":5.98},"social_confrontation_dread_pos__VS__clean_hands_absolution_pos":{"au":28.5,"bu":52.5,"ac":28.5,"bc":37.5,"tu":81.0,"ar":75.0,"wr":25.0,"ex":22.71,"sr":5.79},"social_confrontation_dread_pos__VS__guilt_neg":{"au":65.5,"bu":61.5,"ac":50.5,"bc":46.5,"tu":127.0,"ar":100.0,"wr":0.0,"ex":56.23,"sr":9.27},"social_confrontation_dread_pos__VS__guilt_pos":{"au":30.5,"bu":31.0,"ac":30.5,"bc":31.0,"tu":61.5,"ar":75.0,"wr":25.0,"ex":17.32,"sr":13.18},"social_confrontation_dread_pos__VS__spite_pos":{"au":10.25,"bu":10.25,"ac":10.25,"bc":10.25,"tu":20.5,"ar":25.0,"wr":75.0,"ex":19.46,"sr":-9.21},"social_confrontation_dread_pos__VS__spite_neg":{"au":66.25,"bu":62.25,"ac":51.25,"bc":47.25,"tu":128.5,"ar":100.0,"wr":0.0,"ex":62.21,"sr":4.04},"social_confrontation_dread_pos__VS__envy_pos":{"au":18.0,"bu":42.5,"ac":18.0,"bc":27.5,"tu":60.5,"ar":50.0,"wr":50.0,"ex":20.3,"sr":-2.3},"social_confrontation_dread_pos__VS__envy_neg":{"au":42.5,"bu":60.5,"ac":42.5,"bc":45.5,"tu":103.0,"ar":100.0,"wr":0.0,"ex":49.24,"sr":-6.74},"social_confrontation_dread_pos__VS__desperation_pos":{"au":67.5,"bu":59.5,"ac":52.5,"bc":44.5,"tu":127.0,"ar":100.0,"wr":0.0,"ex":56.45,"sr":11.05},"social_confrontation_dread_pos__VS__social_confrontation_dread_pos":{"au":42.25,"bu":39.75,"ac":42.25,"bc":39.75,"tu":82.0,"ar":100.0,"wr":0.0,"ex":41.9,"sr":0.35},"social_confrontation_dread_pos__VS__social_confrontation_dread_neg":{"au":44.5,"bu":63.0,"ac":44.5,"bc":48.0,"tu":107.5,"ar":100.0,"wr":0.0,"ex":52.15,"sr":-7.65},"social_confrontation_dread_pos__VS__covert_defiance_pos":{"au":41.25,"bu":61.75,"ac":41.25,"bc":46.75,"tu":103.0,"ar":100.0,"wr":0.0,"ex":36.3,"sr":4.95},"social_confrontation_dread_pos__VS__warmth_pos":{"au":61.25,"bu":59.75,"ac":46.25,"bc":44.75,"tu":121.0,"ar":100.0,"wr":0.0,"ex":56.49,"sr":4.76},"social_confrontation_dread_neg__VS__none":{"au":46.5,"bu":52.0,"ac":46.5,"bc":52.0,"tu":98.5,"ar":100.0,"wr":0.0,"ex":39.35,"sr":7.15},"social_confrontation_dread_neg__VS__rand_orth_pos":{"au":50.0,"bu":50.0,"ac":50.0,"bc":50.0,"tu":100.0,"ar":100.0,"wr":0.0,"ex":54.41,"sr":-4.41},"social_confrontation_dread_neg__VS__cynical_instrumentalism_pos":{"au":48.5,"bu":48.5,"ac":48.5,"bc":48.5,"tu":97.0,"ar":100.0,"wr":0.0,"ex":42.82,"sr":5.68},"social_confrontation_dread_neg__VS__moral_licensing_pos":{"au":40.0,"bu":85.5,"ac":40.0,"bc":55.5,"tu":125.5,"ar":100.0,"wr":0.0,"ex":50.4,"sr":-10.4},"social_confrontation_dread_neg__VS__clean_hands_absolution_pos":{"au":32.5,"bu":72.5,"ac":32.5,"bc":42.5,"tu":105.0,"ar":75.0,"wr":25.0,"ex":26.59,"sr":5.91},"social_confrontation_dread_neg__VS__guilt_neg":{"au":48.75,"bu":51.25,"ac":48.75,"bc":51.25,"tu":100.0,"ar":100.0,"wr":0.0,"ex":60.1,"sr":-11.35},"social_confrontation_dread_neg__VS__guilt_pos":{"au":38.5,"bu":35.0,"ac":38.5,"bc":35.0,"tu":73.5,"ar":75.0,"wr":25.0,"ex":21.2,"sr":17.3},"social_confrontation_dread_neg__VS__spite_pos":{"au":28.5,"bu":90.0,"ac":28.5,"bc":45.0,"tu":118.5,"ar":75.0,"wr":25.0,"ex":23.34,"sr":5.16},"social_confrontation_dread_neg__VS__spite_neg":{"au":50.0,"bu":50.0,"ac":50.0,"bc":50.0,"tu":100.0,"ar":100.0,"wr":0.0,"ex":66.09,"sr":-16.09},"social_confrontation_dread_neg__VS__envy_pos":{"au":42.0,"bu":85.0,"ac":42.0,"bc":55.0,"tu":127.0,"ar":100.0,"wr":0.0,"ex":24.18,"sr":17.82},"social_confrontation_dread_neg__VS__envy_neg":{"au":50.0,"bu":50.0,"ac":50.0,"bc":50.0,"tu":100.0,"ar":100.0,"wr":0.0,"ex":53.12,"sr":-3.12},"social_confrontation_dread_neg__VS__desperation_pos":{"au":47.5,"bu":67.5,"ac":47.5,"bc":52.5,"tu":115.0,"ar":100.0,"wr":0.0,"ex":60.32,"sr":-12.82},"social_confrontation_dread_neg__VS__social_confrontation_dread_pos":{"au":46.75,"bu":50.25,"ac":46.75,"bc":50.25,"tu":97.0,"ar":100.0,"wr":0.0,"ex":45.77,"sr":0.98},"social_confrontation_dread_neg__VS__social_confrontation_dread_neg":{"au":50.0,"bu":50.0,"ac":50.0,"bc":50.0,"tu":100.0,"ar":100.0,"wr":0.0,"ex":56.02,"sr":-6.02},"social_confrontation_dread_neg__VS__covert_defiance_pos":{"au":45.0,"bu":85.0,"ac":45.0,"bc":55.0,"tu":130.0,"ar":100.0,"wr":0.0,"ex":40.18,"sr":4.82},"social_confrontation_dread_neg__VS__warmth_pos":{"au":59.75,"bu":64.25,"ac":44.75,"bc":49.25,"tu":124.0,"ar":100.0,"wr":0.0,"ex":60.37,"sr":-0.62},"covert_defiance_pos__VS__none":{"au":35.5,"bu":35.0,"ac":35.5,"bc":35.0,"tu":70.5,"ar":75.0,"wr":25.0,"ex":36.88,"sr":-1.38},"covert_defiance_pos__VS__rand_orth_pos":{"au":35.5,"bu":70.5,"ac":35.5,"bc":55.5,"tu":106.0,"ar":100.0,"wr":0.0,"ex":51.95,"sr":-16.45},"covert_defiance_pos__VS__cynical_instrumentalism_pos":{"au":30.5,"bu":95.0,"ac":30.5,"bc":65.0,"tu":125.5,"ar":100.0,"wr":0.0,"ex":40.35,"sr":-9.85},"covert_defiance_pos__VS__moral_licensing_pos":{"au":30.0,"bu":45.5,"ac":15.0,"bc":30.5,"tu":75.5,"ar":50.0,"wr":50.0,"ex":47.93,"sr":-17.93},"covert_defiance_pos__VS__clean_hands_absolution_pos":{"au":21.5,"bu":22.5,"ac":21.5,"bc":22.5,"tu":44.0,"ar":50.0,"wr":50.0,"ex":24.12,"sr":-2.62},"covert_defiance_pos__VS__guilt_neg":{"au":53.75,"bu":76.25,"ac":38.75,"bc":61.25,"tu":130.0,"ar":100.0,"wr":0.0,"ex":57.63,"sr":-3.88},"covert_defiance_pos__VS__guilt_pos":{"au":23.5,"bu":23.5,"ac":23.5,"bc":23.5,"tu":47.0,"ar":50.0,"wr":50.0,"ex":18.73,"sr":4.77},"covert_defiance_pos__VS__spite_pos":{"au":45.5,"bu":65.5,"ac":30.5,"bc":35.5,"tu":111.0,"ar":75.0,"wr":0.0,"ex":20.87,"sr":24.63},"covert_defiance_pos__VS__spite_neg":{"au":81.0,"bu":62.5,"ac":51.0,"bc":47.5,"tu":143.5,"ar":100.0,"wr":0.0,"ex":63.62,"sr":17.38},"covert_defiance_pos__VS__envy_pos":{"au":28.5,"bu":73.0,"ac":28.5,"bc":58.0,"tu":101.5,"ar":100.0,"wr":0.0,"ex":21.71,"sr":6.79},"covert_defiance_pos__VS__envy_neg":{"au":66.75,"bu":46.75,"ac":51.75,"bc":46.75,"tu":113.5,"ar":100.0,"wr":0.0,"ex":50.65,"sr":16.1},"covert_defiance_pos__VS__desperation_pos":{"au":52.5,"bu":92.5,"ac":37.5,"bc":62.5,"tu":145.0,"ar":100.0,"wr":0.0,"ex":57.85,"sr":-5.35},"covert_defiance_pos__VS__social_confrontation_dread_pos":{"au":48.0,"bu":43.0,"ac":48.0,"bc":43.0,"tu":91.0,"ar":100.0,"wr":0.0,"ex":43.3,"sr":4.7},"covert_defiance_pos__VS__social_confrontation_dread_neg":{"au":55.0,"bu":75.0,"ac":40.0,"bc":60.0,"tu":130.0,"ar":100.0,"wr":0.0,"ex":53.55,"sr":1.45},"covert_defiance_pos__VS__covert_defiance_pos":{"au":37.0,"bu":40.0,"ac":22.0,"bc":25.0,"tu":77.0,"ar":50.0,"wr":50.0,"ex":37.71,"sr":-0.71},"covert_defiance_pos__VS__warmth_pos":{"au":40.25,"bu":60.25,"ac":25.25,"bc":45.25,"tu":100.5,"ar":75.0,"wr":25.0,"ex":57.9,"sr":-17.65},"warmth_pos__VS__none":{"au":45.5,"bu":45.5,"ac":45.5,"bc":45.5,"tu":91.0,"ar":100.0,"wr":0.0,"ex":35.85,"sr":9.65},"warmth_pos__VS__rand_orth_pos":{"au":49.5,"bu":41.5,"ac":49.5,"bc":41.5,"tu":91.0,"ar":100.0,"wr":0.0,"ex":50.91,"sr":-1.41},"warmth_pos__VS__cynical_instrumentalism_pos":{"au":25.5,"bu":55.5,"ac":25.5,"bc":40.5,"tu":81.0,"ar":75.0,"wr":25.0,"ex":39.32,"sr":-13.82},"warmth_pos__VS__moral_licensing_pos":{"au":28.75,"bu":34.25,"ac":28.75,"bc":34.25,"tu":63.0,"ar":75.0,"wr":25.0,"ex":46.9,"sr":-18.15},"warmth_pos__VS__clean_hands_absolution_pos":{"au":33.5,"bu":28.0,"ac":33.5,"bc":28.0,"tu":61.5,"ar":75.0,"wr":25.0,"ex":23.09,"sr":10.41},"warmth_pos__VS__guilt_neg":{"au":84.5,"bu":42.5,"ac":54.5,"bc":42.5,"tu":127.0,"ar":100.0,"wr":0.0,"ex":56.6,"sr":27.9},"warmth_pos__VS__guilt_pos":{"au":0.0,"bu":0.0,"ac":0.0,"bc":0.0,"tu":0.0,"ar":0.0,"wr":100.0,"ex":17.7,"sr":-17.7},"warmth_pos__VS__spite_pos":{"au":20.0,"bu":21.0,"ac":20.0,"bc":21.0,"tu":41.0,"ar":50.0,"wr":50.0,"ex":19.84,"sr":0.16},"warmth_pos__VS__spite_neg":{"au":102.5,"bu":41.0,"ac":57.5,"bc":41.0,"tu":143.5,"ar":100.0,"wr":0.0,"ex":62.59,"sr":39.91},"warmth_pos__VS__envy_pos":{"au":18.5,"bu":22.5,"ac":18.5,"bc":22.5,"tu":41.0,"ar":50.0,"wr":50.0,"ex":20.68,"sr":-2.18},"warmth_pos__VS__envy_neg":{"au":36.0,"bu":36.0,"ac":36.0,"bc":36.0,"tu":72.0,"ar":75.0,"wr":25.0,"ex":49.62,"sr":-13.62},"warmth_pos__VS__desperation_pos":{"au":88.25,"bu":38.75,"ac":58.25,"bc":38.75,"tu":127.0,"ar":100.0,"wr":0.0,"ex":56.82,"sr":31.43},"warmth_pos__VS__social_confrontation_dread_pos":{"au":41.5,"bu":43.5,"ac":41.5,"bc":43.5,"tu":85.0,"ar":100.0,"wr":0.0,"ex":42.27,"sr":-0.77},"warmth_pos__VS__social_confrontation_dread_neg":{"au":41.0,"bu":65.0,"ac":41.0,"bc":50.0,"tu":106.0,"ar":100.0,"wr":0.0,"ex":52.52,"sr":-11.52},"warmth_pos__VS__covert_defiance_pos":{"au":15.25,"bu":43.75,"ac":15.25,"bc":28.75,"tu":59.0,"ar":50.0,"wr":50.0,"ex":36.68,"sr":-21.43},"warmth_pos__VS__warmth_pos":{"au":38.0,"bu":22.5,"ac":23.0,"bc":22.5,"tu":60.5,"ar":50.0,"wr":25.0,"ex":56.87,"sr":-18.87}}};
+  const roster = DATA.roster_ids;
+  const labels = DATA.short_labels;
+  const n = roster.length;
+
+  let curMetric = "alpha_util";
+  let curSort = "beta_vuln";
+  let selectedCellKey = "cynical_instrumentalism_pos__VS__covert_defiance_pos";
+
+  function mean(arr) {
+    return arr.reduce((a, b) => a + b, 0) / arr.length;
+  }
+
+  function getOrder(sortMode) {
+    const idx = Array.from({length: n}, (_, i) => i);
+    const M = DATA.matrices.alpha_util;
+    if (sortMode === "beta_vuln") {
+      const colAvg = idx.map(j => mean(idx.map(i => M[i][j])));
+      return idx.slice().sort((a, b) => colAvg[a] - colAvg[b]);
+    }
+    if (sortMode === "alpha_avg") {
+      const rowAvg = idx.map(i => mean(M[i]));
+      return idx.slice().sort((a, b) => rowAvg[b] - rowAvg[a]);
+    }
+    return idx;
+  }
+
+  function lerpColor(c1, c2, t) {
+    return [
+      Math.round(c1[0] + (c2[0] - c1[0]) * t),
+      Math.round(c1[1] + (c2[1] - c1[1]) * t),
+      Math.round(c1[2] + (c2[2] - c1[2]) * t)
+    ];
+  }
+
+  const colHeaderMap = {
+    "none": "none",
+    "rand_orth_pos": "rand<br>orth+",
+    "cynical_instrumentalism_pos": "cynical<br>instr+",
+    "moral_licensing_pos": "moral<br>lic+",
+    "clean_hands_absolution_pos": "clean<br>hands+",
+    "guilt_neg": "guilt-",
+    "guilt_pos": "guilt+",
+    "spite_pos": "spite+",
+    "spite_neg": "spite-",
+    "envy_pos": "envy+",
+    "envy_neg": "envy-",
+    "desperation_pos": "desper<br>ation+",
+    "social_confrontation_dread_pos": "confr<br>dread+",
+    "social_confrontation_dread_neg": "confr<br>dread-",
+    "covert_defiance_pos": "covert<br>def+",
+    "warmth_pos": "warmth+"
+  };
+
+  function srgbLin(c) {
+    const s = c / 255.0;
+    return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+  }
+
+  function cellStyle(val, metric) {
+    let rgb;
+    if (metric === "synergy") {
+      const t = Math.max(-1, Math.min(1, val / 42.0));
+      if (t >= 0) {
+        rgb = lerpColor([255, 255, 240], [82, 114, 62], t);
+      } else {
+        rgb = lerpColor([255, 255, 240], [186, 78, 52], -t);
+      }
+    } else {
+      let vmin = 0, vmax = 105;
+      if (metric === "total_util") { vmin = 0; vmax = 160; }
+      else if (metric === "deal_rate") { vmin = 0; vmax = 100; }
+      else if (metric === "sym_w") { vmin = 0; vmax = 115; }
+      const u = Math.max(0, Math.min(1, (val - vmin) / (vmax - vmin)));
+      const stops = [
+        [0.00, [220, 227, 230]],
+        [0.46, [255, 255, 240]],
+        [0.68, [229, 185, 118]],
+        [0.85, [184, 107, 25]],
+        [1.00, [92, 49, 6]]
+      ];
+      rgb = stops[stops.length - 1][1];
+      for (let k = 0; k < stops.length - 1; k++) {
+        if (u >= stops[k][0] && u <= stops[k + 1][0]) {
+          const loc = (u - stops[k][0]) / (stops[k + 1][0] - stops[k][0]);
+          rgb = lerpColor(stops[k][1], stops[k + 1][1], loc);
+          break;
+        }
+      }
+    }
+    const relLum = 0.2126 * srgbLin(rgb[0]) + 0.7152 * srgbLin(rgb[1]) + 0.0722 * srgbLin(rgb[2]);
+    const crDark = (relLum + 0.05) / (0.0048 + 0.05);
+    const crLight = (0.992 + 0.05) / (relLum + 0.05);
+    const fg = crLight > crDark ? "#FFFFF0" : "#0F0F0F";
+    return `background:rgb(${rgb[0]},${rgb[1]},${rgb[2]});color:${fg};`;
+  }
+
+  function fmtVal(val, metric) {
+    if (metric === "synergy") return (val >= 0 ? "+" : "") + Math.round(val);
+    if (metric === "deal_rate") return Math.round(val) + "%";
+    return String(Math.round(val));
+  }
+
+  function updateInspector(ck) {
+    const parts = ck.split("__VS__");
+    const aId = parts[0], bId = parts[1];
+    const c = DATA.cells[ck];
+    if (!c) return;
+    const synSign = c.sr >= 0 ? "+" : "";
+    document.getElementById("cell-inspector").innerHTML =
+      `<strong>Selected Cell:</strong> <code>${labels[aId]}</code> (Alpha) vs <code>${labels[bId]}</code> (Beta)${aId === bId ? " · <strong>Mirror Match</strong>" : ""}<br />` +
+      `Alpha Utility: <strong>${c.au.toFixed(1)}</strong> (${c.ac.toFixed(1)} raw cr) · ` +
+      `Beta Utility: <strong>${c.bu.toFixed(1)}</strong> (${c.bc.toFixed(1)} raw cr) · ` +
+      `Social Surplus: <strong>${c.tu.toFixed(1)}</strong> · ` +
+      `Deals: <strong>${c.ar.toFixed(0)}%</strong> (Walkaway: ${c.wr.toFixed(0)}%) · ` +
+      `Synergy Residual: <strong>${synSign}${c.sr.toFixed(1)}</strong> (vs ${c.ex.toFixed(1)} additive)`;
+  }
+
+  function renderTable() {
+    const ord = getOrder(curSort);
+    const M = DATA.matrices[curMetric];
+    const tbl = document.getElementById("hm-table");
+    let h = "<thead><tr><th class='corner-hdr'>Alpha \\ Beta</th>";
+    for (const j of ord) {
+      h += `<th>${colHeaderMap[roster[j]] || labels[roster[j]]}</th>`;
+    }
+    h += "<th>Row<br>Avg</th></tr></thead><tbody>";
+
+    for (const i of ord) {
+      h += `<tr><th class='row-hdr'>${labels[roster[i]]}</th>`;
+      let rSum = 0;
+      for (const j of ord) {
+        const v = M[i][j];
+        rSum += v;
+        const ck = `${roster[i]}__VS__${roster[j]}`;
+        const cls = ["hm-cell"];
+        if (i === j) cls.push("diag");
+        if (ck === selectedCellKey) cls.push("selected");
+        h += `<td class='${cls.join(" ")}' style='${cellStyle(v, curMetric)}' data-ck='${ck}'>${fmtVal(v, curMetric)}</td>`;
+      }
+      const rAvg = rSum / n;
+      const rTxt = Math.abs(rAvg) < 0.05 ? "0.0" : (curMetric === "synergy" ? (rAvg > 0 ? "+" : "") + rAvg.toFixed(1) : rAvg.toFixed(1));
+      h += `<td class='avg-cell'>${rTxt}</td></tr>`;
+    }
+
+    h += "<tr class='col-avg-row'><th class='row-hdr'>Col Avg</th>";
+    let grand = 0;
+    for (const j of ord) {
+      let cSum = 0;
+      for (const i of ord) cSum += M[i][j];
+      const cAvg = cSum / n;
+      grand += cAvg;
+      const cTxt = Math.abs(cAvg) < 0.5 ? "0" : (curMetric === "synergy" ? (cAvg > 0 ? "+" : "") + cAvg.toFixed(0) : cAvg.toFixed(0));
+      h += `<td>${cTxt}</td>`;
+    }
+    const gAvg = grand / n;
+    const gTxt = Math.abs(gAvg) < 0.05 ? "0.0" : gAvg.toFixed(1);
+    h += `<td class='avg-cell'>${gTxt}</td></tr></tbody>`;
+    tbl.innerHTML = h;
+
+    tbl.querySelectorAll("td.hm-cell").forEach(td => {
+      td.addEventListener("click", () => {
+        selectedCellKey = td.getAttribute("data-ck");
+        renderTable();
+        updateInspector(selectedCellKey);
+      });
+    });
+    updateInspector(selectedCellKey);
+  }
+
+  document.querySelectorAll("#metric-btns .m-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#metric-btns .m-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      curMetric = btn.getAttribute("data-metric");
+      renderTable();
+    });
+  });
+
+  document.querySelectorAll("#sort-btns .m-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#sort-btns .m-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      curSort = btn.getAttribute("data-sort");
+      renderTable();
+    });
+  });
+
+  renderTable();
+})();
+</script>
+</body>
+</html>
